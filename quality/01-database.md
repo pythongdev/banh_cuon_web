@@ -23,7 +23,7 @@ Nguyên tắc: **nếu dữ liệu sai làm hỏng tiền hoặc hỏng nghiệp
 
 | Ràng buộc | Bảng | Vì sao |
 |-----------|------|--------|
-| `UNIQUE` trên cột sinh `open_key` | `table_sessions` | Chặn 2 phiên mở cùng lúc trên 1 bàn — lỗi thu thiếu tiền |
+| `UNIQUE` trên cột sinh `open_key` | `table_sessions` | Chặn 2 phiên **chưa thanh toán xong** cùng lúc trên 1 bàn — lỗi thu thiếu tiền |
 | `UNIQUE(code)` | `orders` | Mã đơn tra cứu phải duy nhất |
 | `UNIQUE(slug)` | `products` | FE route theo slug |
 | `UNIQUE(token)` | `tables` | Token QR trùng = khách bàn này gọi vào bàn kia |
@@ -32,16 +32,23 @@ Nguyên tắc: **nếu dữ liệu sai làm hỏng tiền hoặc hỏng nghiệp
 | `FOREIGN KEY` đầy đủ | tất cả bảng con | Xoá món còn đơn tham chiếu = báo cáo vỡ |
 | `NOT NULL` mặc định | tất cả | Chỉ cho `NULL` khi thật sự "chưa biết" |
 
-Ví dụ cột sinh chặn 2 phiên mở trên 1 bàn:
+Cột sinh chặn 2 phiên chưa thanh toán xong trên 1 bàn — **chép nguyên văn từ
+[000004_fix_open_key.up.sql](../be/migrations/000004_fix_open_key.up.sql)**, đây là bản duy nhất đang chạy:
 
 ```sql
 -- table_sessions
-open_key VARCHAR(64)
-  GENERATED ALWAYS AS (IF(closed_at IS NULL, CONCAT('T', table_id), NULL)) STORED,
-UNIQUE KEY uq_session_open (open_key)
+open_key BIGINT UNSIGNED
+  GENERATED ALWAYS AS (IF(status IN ('open','billing'), table_id, NULL)) STORED,
+UNIQUE KEY uq_session_one_open (open_key)
 ```
 
-Phiên đã đóng → `open_key = NULL` → MySQL cho phép nhiều `NULL` trùng nhau. Phiên đang mở → chỉ một dòng cho mỗi bàn.
+Phiên `closed`/`cancelled` → `open_key = NULL` → MySQL cho phép nhiều `NULL` trùng nhau.
+Phiên `open` hoặc `billing` → chỉ một dòng cho mỗi bàn.
+
+⚠️ Điều kiện phải là `status IN ('open','billing')`, **không phải** `status = 'open'` hay
+`closed_at IS NULL`. Bàn đang `billing` là bàn **còn nợ tiền** — bỏ nó ra khỏi điều kiện thì
+đúng lúc quầy tính tiền, ràng buộc nhả ra và khách gọi thêm sẽ rơi vào hoá đơn thứ hai
+(lỗi F-01, đã vá 2026-08-10). Thêm giá trị mới vào `ENUM status` thì hỏi lại câu đó rồi mới sửa `IN (...)`.
 
 ---
 

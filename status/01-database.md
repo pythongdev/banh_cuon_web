@@ -22,7 +22,7 @@ backend chưa hề dùng tới.
 
 | Ràng buộc | Ở đâu | Chặn được gì |
 |---|---|---|
-| `open_key` generated column + `UNIQUE uq_session_one_open` | [000002:38-42](../be/migrations/000002_tables_staff.up.sql#L38-L42) | **Mỗi bàn tối đa 1 phiên `open`** — chặn race hai máy cùng mở phiên một bàn |
+| `open_key` generated column + `UNIQUE uq_session_one_open` | [000004](../be/migrations/000004_fix_open_key.up.sql) *(thay bản cũ ở [000002:38](../be/migrations/000002_tables_staff.up.sql#L38))* | **Mỗi bàn tối đa 1 phiên chưa thanh toán xong** (`open` **hoặc** `billing`) — chặn race hai máy cùng mở phiên một bàn, và chặn cả việc gọi thêm món lúc quầy đang tính tiền |
 | `chk_order_dinein` | [000003:24-27](../be/migrations/000003_orders.up.sql#L24-L27) | Đơn `dine_in` bắt buộc có `table_session_id`; đơn ship/pickup bắt buộc có `customer_phone` |
 | `chk_pay_target` | [000003:93-95](../be/migrations/000003_orders.up.sql#L93-L95) | Một payment trỏ **đúng một** đích: hoặc `order_id`, hoặc `table_session_id` |
 | `chk_settings_singleton` | [000003:128](../be/migrations/000003_orders.up.sql#L128) | `store_settings` chỉ có duy nhất hàng `id = 1` |

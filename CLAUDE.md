@@ -1,0 +1,153 @@
+# CLAUDE.md — luật + con trỏ
+
+> Cập nhật **2026-08-10**. **File này là bản đồ, không phải lãnh thổ.**
+> Nó **không giữ sự thật nào của dự án**: mỗi dòng hoặc là **luật làm việc**, hoặc là **con trỏ**
+> tới nhà thật. File này lệch nhà thật ⇒ **nhà thật thắng**, dòng ở đây là bug phải sửa ngay.
+> Trần của chính nó ở §12. Gốc của các luật dưới đây: [project_preparation/project_issue.md](project_preparation/project_issue.md).
+
+---
+
+## 1. Định tuyến lane — làm ngay khi đọc prompt, trước khi mở file
+
+Đọc xong prompt thì **việc đầu tiên là chọn lane**, rồi chỉ nạp đúng gói của lane đó.
+Mở lời bằng một dòng khai báo, để owner chặn được ngay nếu định tuyến sai:
+
+```
+Lane: BE · task T-08 · nạp: be/AGENTS.md + quality/02 · biên nhận: make check
+```
+
+| Lane | Prompt nói tới | Lane sở hữu file nào | Nạp đúng gói này | Biên nhận |
+|------|----------------|----------------------|------------------|-----------|
+| **DB** | bảng, cột, index, migration, seed, ràng buộc, `.sql` | `be/migrations/**` | [be/migrations/AGENTS.md](be/migrations/AGENTS.md) + file `.sql` đang chạm + [quality/01](quality/01-database.md) | `make test-int` |
+| **BE** | API, endpoint, handler, service, store, Go, transaction, auth, SSE, tính giá | `be/**` trừ `migrations/` | [be/AGENTS.md](be/AGENTS.md) + [quality/02](quality/02-backend.md) + [status/02](status/02-backend.md) | `make check` |
+| **FE** | trang, giao diện, Next, component, giỏ hàng, màn hình trạm, QR bàn | `fe/**` | [fe/AGENTS.md](fe/AGENTS.md) + [quality/03](quality/03-frontend.md) + `be/api/openapi.yaml` | `npm run build` + `tsc --noEmit` (`make test-fe` gắn ở `T-23`) |
+| **DEVOPS** | docker, compose, Makefile, CI, deploy, Caddy, backup, cổng, biến môi trường | `deploy/**`, `Makefile`, `.env*`, `.github/**` | [deploy/AGENTS.md](deploy/AGENTS.md) + [quality/04](quality/04-devops.md) + [status/04](status/04-devops.md) | `make up && curl -s localhost:8080/healthz && make down` |
+| **NON-CODE** | chốt thiết kế, sửa tài liệu, lập kế hoạch, rà soát, hỏi hiện trạng | `task.md`, `finding.md`, `step.md`, `status/`, `quality/`, `project_preparation/`, `README.md`, `CLAUDE.md` | [project_preparation/AGENTS.md](project_preparation/AGENTS.md) + đúng file sẽ sửa | **lệnh đọc lại** chứng minh chữ khớp code (§8) |
+
+Bốn luật định tuyến:
+
+1. **Một session một lane.** Prompt chạm nhiều lane ⇒ chọn lane của **đầu ra kiểm chứng được**,
+   phần còn lại thành dòng task mới trong [task.md](task.md) ngay lúc đó.
+2. **Không rõ lane ⇒ NON-CODE**, vì lane đó không sửa code: đọc, đối chiếu, hỏi lại một câu gọn.
+3. **Cấm nạp ngoài gói.** Cần file thứ 4 ⇒ nói ra lý do trước khi mở. `step.md` (1.330 dòng) chỉ
+   đọc **đúng mục** dòng task chỉ tên, không đọc trọn.
+4. **Đổi lane giữa chừng = dừng** (§6): commit, ghi sổ, mở task mới. Không kéo lane cũ theo.
+
+## 2. One fact one home
+
+| Sự thật | Nhà duy nhất | Ai thắng khi lệch |
+|---------|--------------|-------------------|
+| Làm gì tiếp, theo thứ tự nào | [task.md](task.md) | task.md |
+| Vấn đề đã biết: mức, trạng thái, cách kiểm chứng | [finding.md](finding.md) | finding.md |
+| Hệ thống **hiện** có gì | [status/](status/README.md) + code | **code** |
+| Xây thế nào, thiết kế chi tiết | [step.md](step.md) | step.md, trừ khi code đã chạy khác ⇒ mở finding |
+| "Đúng" nghĩa là gì, định nghĩa XONG | [quality/](quality/README.md) | quality/ |
+| Phạm vi, bảng giá, menu đã chốt | [00-scope.md](project_preparation/00-scope.md) | scope |
+| Cách chạy + luật nghiệp vụ không được phá | [README.md](README.md) | code ⇒ lệch thì mở finding |
+| Lệnh kiểm tra | [Makefile](Makefile) | Makefile — CI gọi lại `make`, cấm chép lệnh sang chỗ khác |
+| Luật riêng của một tầng | `AGENTS.md` của lane (§1) | lane file |
+
+Bốn hệ quả bắt buộc:
+
+1. **Cấm chép.** Cần lại một sự thật ⇒ đặt **link**, không viết lại. Chép = đẻ nhà thứ hai, và
+   nhà thứ hai luôn trôi trong im lặng.
+2. **Code thắng tài liệu.** Tài liệu ghi "đã sửa" mà code chưa ⇒ finding ⚠️ **MỞ LẠI**, không phải sửa chữ.
+3. **Cấm file chỉ để điều hướng.** File mới phải giữ ít nhất một sự thật chưa có ở đâu khác.
+   Nếu nó chỉ liệt kê link thì nội dung của nó thuộc về file này. Bản đồ duy nhất của repo là CLAUDE.md.
+4. **Mỗi file có đúng một lane sở hữu** (§1). Sửa file của lane khác — kể cả một dòng — là việc
+   của lane đó: mở finding + task, đừng tiện tay.
+
+## 3. Vòng lặp làm việc
+
+```
+ĐỊNH TUYẾN → ĐỊNH VỊ → PLAN → ĐIỂM LÙI → LÀM → TỰ RÀ → KIỂM CHỨNG → GHI SỔ
+```
+
+| Bước | Phải đúng cái gì mới được đi tiếp |
+|------|-----------------------------------|
+| ĐỊNH TUYẾN | §1 — khai lane + gói nạp + biên nhận ngay dòng đầu |
+| ĐỊNH VỊ | **Một task tại một thời điểm**, lấy ở khối đầu [task.md](task.md) (`sed -n '/^## Task tiếp theo/,/^---/p' task.md`) — không mở task thứ hai "cho tiện", không chép mã task / ngày / dấu ✅ sang file khác (§2.1) |
+| PLAN | Nói ra: chạm **file nào** (phải thuộc lane đã khai) + **đầu ra kiểm chứng được** là lệnh gì |
+| ĐIỂM LÙI | `git status --short` sạch, và **commit** trước khi sửa dòng đầu tiên (§11) |
+| LÀM | Chỉ chạm đúng các file đã khai ở PLAN |
+| TỰ RÀ | `git diff --stat` — file lạ hoặc file ngoài lane ⇒ bỏ ra, không "tiện tay sửa luôn" |
+| KIỂM CHỨNG | Biên nhận của lane (§1) xanh **và** lệnh ở cột *Đầu ra kiểm chứng được* của dòng task chạy thật. Sửa lỗi ⇒ test phải **đỏ trên code cũ**, xanh trên code mới, dán cả hai output |
+| GHI SỔ | §4 — chưa ghi sổ thì task chưa xong |
+
+## 4. Đầu ra session — biên nhận, không phải lời khai
+
+- Đánh ✅ cần đủ **ba** thứ: (a) biên nhận lane chạy thật + output, (b) commit chứa thay đổi,
+  (c) dòng [finding.md](finding.md) đổi trạng thái kèm ngày + cách kiểm chứng.
+  Thiếu một ⇒ vẫn là đang làm. "Đã viết code" ≠ "đã chạy".
+- Commit: `git add <đường dẫn cụ thể>` — **cấm `git add -A`**, **cấm `--no-verify`**.
+  Message ghi lane + mã task + finding đã đóng: `BE/T-08: service/order.go, đóng F-16 F-17`.
+- Cuối session ghi vào **đúng nhà**: [task.md](task.md) (khối đầu file + đánh dấu xong) ·
+  [finding.md](finding.md) (đóng / mở mới) · [status/](status/README.md) **của đúng lane**, chỉ khi ảnh chụp đã đổi.
+- Đóng một phần ⇒ ghi rõ **phần còn lại** và task sẽ đóng nốt (mẫu đúng: `F-01` để phần đồng thời ở `T-21`).
+
+## 5. *(bỏ trống — số mục giữ nguyên vì `deploy/AGENTS.md` và `project_preparation/AGENTS.md` trỏ tới §10, §11; đánh số lại là sửa file của lane khác, xem §2.4)*
+
+## 6. Session quá dài
+
+- Một session = **một lane, một task**. Session dài không tạo thêm giá trị, chỉ tạo thêm thay đổi không ai rà.
+- Dấu hiệu phải dừng: **diff đã chạm file ngoài lane** · sửa > 3 file ngoài kế hoạch ·
+  phải cuộn lại để nhớ mình đã quyết gì · hơn 2 lần thử–sai trên cùng một lỗi · context bị tóm tắt giữa chừng.
+- Gặp dấu hiệu ⇒ **dừng ở điểm lùi gần nhất**: commit phần chạy được, ghi sổ (§4), mở task mới
+  cho phần còn lại **kèm lane của nó**, rồi mới nghỉ. **Cấm gánh tiếp cho xong.**
+- Task không vừa một session là task **viết sai kích cỡ** (§9) ⇒ chẻ ngay tại task.md, không phải cố làm.
+
+## 7. Finding / cảnh báo phát hiện giữa chừng
+
+- Thấy vấn đề mới ⇒ **thêm dòng vào [finding.md](finding.md) ngay** (ID kế tiếp, ghi đúng lane ở cột
+  *Khu vực*), rồi quay lại việc đang làm. Không sửa kèm — sửa kèm là cách `git add -A` nuốt file người khác.
+- **finding.md là sổ duy nhất.** Cấm sổ thứ hai trong task.md, trong commit message, hay ở đầu file khác.
+- Đóng finding cần **bằng chứng chạy được**. Đóng vì hết giờ, hết chỗ, hoặc "đọc lại thấy ổn" ⇒ cấm.
+  Bóp nhỏ finding cho vừa cái đã làm cũng cấm: khai 5 vế thì đóng 5 vế, hoặc đóng 3 và ghi 2 vế còn lại.
+- **Quét cuối session:** những gì đã nói trong hội thoại mà chưa thành dòng thì coi như mất — ghi nốt.
+- Finding không có task nào đóng nó ⇒ lỗi của [task.md](task.md), sửa bảng *Đối chiếu finding → task* ở cuối file đó.
+
+## 8. Kỷ luật giữa các lane
+
+- **Mối nối là chỗ hỏng nhất**, nên hợp đồng giữa hai lane phải là **file kiểm chứng được**, không phải
+  lời hứa: DB↔BE = migration + test tích hợp · BE↔FE = `be/api/openapi.yaml` + type sinh tự động ·
+  mọi lane↔DEVOPS = một target trong [Makefile](Makefile).
+- Việc bắc cầu 2 lane ⇒ **hai task**, nối bằng cột *Cần xong trước* trong [task.md](task.md)
+  (mẫu: `T-13` BE sinh OpenAPI → `T-24` FE sinh type).
+- **Lane bị chặn thì đứng lại**, không "tạm mock" bằng lane khác: FE mock BE là cách hai bên trôi
+  khỏi nhau mà không lệnh nào đỏ. Ghi finding, chọn task khác trong lane đang mở.
+- Lane **NON-CODE không có compiler**, nên biên nhận của nó là **lệnh đọc lại**: `grep` ra đúng số
+  hit đã khai, `git log -1 -- <file>`, hoặc `sed` in ra đoạn vừa sửa. Không có lệnh ⇒ chưa xong.
+- `status/0X` của lane nào thì **lane đó cập nhật**, không ghi hộ nhau — ghi hộ là đoán.
+
+## 9. Kích cỡ một task
+
+- Một task = **1 lane · ≤ 3 file · 1 đầu ra kiểm chứng được · vừa một session**.
+- Vượt bất kỳ vế nào ⇒ **chẻ trước khi làm**, đánh số mới trong [task.md](task.md) (mẫu: `T-36` tách khỏi `T-21`).
+- Task giấy tờ (chốt thiết kế) vẫn phải có đầu ra kiểm chứng được: **viết vào file nào, mục nào** —
+  không có thì nó là ý kiến, không phải task.
+- Task đụng 2 lane ⇒ luôn tách theo lane, vì biên nhận của hai lane là hai lệnh khác nhau (§1).
+
+## 10. Chống tài liệu cũ âm thầm
+
+- Mọi file tài liệu có dòng `Cập nhật <ngày>` ở đầu. Sửa nội dung ⇒ **đổi ngày trong cùng commit**.
+- Sửa code làm tài liệu sai ⇒ sửa tài liệu **trong cùng commit**, hoặc mở finding ngay. Không có lựa chọn thứ ba.
+- Nghi tài liệu cũ: so ngày trong file với `git log -1 --format=%ad -- <file>`; lệch ⇒ **kiểm bằng code trước khi tin**.
+- **Con số trong tài liệu hỏng sớm nhất** (số test, số bảng, số cổng — xem `F-13`). Đếm được bằng lệnh
+  thì ghi lệnh, đừng ghi số.
+
+## 11. Điểm lùi & thay đổi ngoài ý muốn
+
+- Điểm lùi = **commit ngay trước khi sửa** (§3). Không có nó thì không được sửa file nào.
+- **Cấm `git add -A`.** Trước mỗi commit: đọc `git status --short` và `git diff --stat` từng dòng;
+  file lạ hoặc file ngoài lane ⇒ `git restore` nó, không commit kèm.
+- Thuộc **owner**, agent không tự chạy: `git reset --hard` · xoá branch · `push --force` ·
+  `docker compose down -v` · `DROP` / `TRUNCATE` trên DB thật.
+  Phát hiện đã sửa nhầm ⇒ **dừng và báo**, đừng tự lùi.
+- Repo **chưa có remote** (`F-22` còn nợ, `F-25`): điểm lùi hiện chỉ nằm trên một ổ cứng ⇒ commit dày tay.
+
+## 12. Trần của chính file này
+
+- **≤ 175 dòng** · mỗi mục ≤ 14 dòng · mỗi dòng ≤ 400 byte (để `grep` thay được `Read`).
+- Thêm luật mới ⇒ **thay hoặc gộp** luật cũ. Không thêm mục thứ 13 — file này phình ra là mọi
+  session sau đều trả tiền.
+- Thêm **sự thật** (số liệu, trạng thái, mô tả thiết kế) vào đây là vi phạm §2: đặt link, không đặt nội dung.

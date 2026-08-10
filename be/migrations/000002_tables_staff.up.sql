@@ -35,6 +35,10 @@ CREATE TABLE table_sessions (
   opened_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   closed_at    TIMESTAMP NULL,
   -- Chặn ở tầng DB: mỗi bàn tối đa 1 phiên đang mở.
+  -- ĐỪNG COPY DÒNG DƯỚI. Bản này có lỗi F-01: chỉ tính 'open' nên bàn chuyển sang
+  -- 'billing' là ràng buộc UNIQUE nhả ra → mở được phiên thứ hai → thu thiếu tiền.
+  -- Giữ nguyên vì migration này đã chạy ở các máy khác; bản đúng
+  -- IF(status IN ('open','billing'), …) nằm ở 000004_fix_open_key.up.sql.
   open_key     BIGINT UNSIGNED GENERATED ALWAYS AS (IF(status = 'open', table_id, NULL)) STORED,
   CONSTRAINT fk_session_table  FOREIGN KEY (table_id)  REFERENCES tables(id),
   CONSTRAINT fk_session_opener FOREIGN KEY (opened_by) REFERENCES staff(id),

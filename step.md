@@ -379,6 +379,13 @@ ALTER TABLE table_sessions
 **Quy tắc nghiệp vụ đi kèm:** bàn đang `billing` thì **khoá gọi thêm món**. FE bàn hiện *"Quầy đang tính tiền — muốn gọi thêm xin báo nhân viên"*. Nếu khách vẫn muốn gọi tiếp, quầy đưa phiên `billing → open` trở lại rồi mới gọi. Không có đường nào khác để thêm món vào phiên đang thanh toán.
 
 Test bắt buộc: mở phiên bàn 5 → chuyển `billing` → thử mở phiên thứ hai trên bàn 5 → phải lỗi duplicate key.
+Đã viết: `TestOpenKeyChanPhienThuHaiKhiBanDangBilling` trong
+[be/internal/store/session_openkey_integration_test.go](be/internal/store/session_openkey_integration_test.go)
+— chạy bằng `make test-int TEST_DB_DSN=…`.
+
+> **Trong repo thật**, `open_key` được tạo *inline* ở [000002](be/migrations/000002_tables_staff.up.sql) với
+> bản cũ (`= 'open'`, có lỗi), rồi vá bằng [000004_fix_open_key](be/migrations/000004_fix_open_key.up.sql).
+> Đoạn `ALTER` ở trên là cách viết gọn cho người đọc lần đầu — muốn biết schema đang chạy thì đọc 000004.
 
 ### 2.4 Migration 3 — Đơn hàng, việc theo trạm, thanh toán
 

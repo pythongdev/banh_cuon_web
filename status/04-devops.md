@@ -1,11 +1,57 @@
 # Trạng thái — DevOps
 
-> Cập nhật 2026-08-10 · Nguồn: [deploy/](../deploy/), [be/Dockerfile](../be/Dockerfile), [.env.example](../.env.example)
+> Cập nhật 2026-08-11 · Nguồn: [deploy/](../deploy/), [be/Dockerfile](../be/Dockerfile), [Makefile](../Makefile), [be/.golangci.yml](../be/.golangci.yml)
 
-**Tóm tắt: ~30%.** Môi trường dev bằng Docker chạy được ngay. Mọi thứ liên quan tới
-*chất lượng tự động* và *production* đều chưa có.
+**Tóm tắt: ~45%.** Môi trường dev bằng Docker chạy được ngay, và **cổng chất lượng đã tồn tại
+thật** — `make check` chạy build → vet → lint → test. Phần *production* (CI, Caddy, backup,
+rollback) vẫn chưa có gì.
+
+Đổi so với ảnh chụp 2026-08-10: đóng [F-22](../finding.md#f-22) (git), [F-23](../finding.md#f-23)
+(Makefile), [F-24](../finding.md#f-24) (lint).
 
 ## Đã có
+
+### Lịch sử git — [F-22](../finding.md#f-22) ✅
+
+7 commit trên `master`, message có tiền tố lane + mã task + finding đã đóng
+(`BE/T-03: be/.golangci.yml + sửa hết cảnh báo, gắn lint vào make check`).
+Commit gốc `b5a7e21` có message `sdfg` — **không rewrite**, đó là gốc lịch sử.
+
+> ⚠️ **Chưa có remote.** Cả 7 commit nằm trên đúng một ổ cứng ⇒ về mặt chống mất dữ liệu
+> vẫn bằng không. Đây là phần còn nợ của F-22, gắn ở `T-06`.
+
+### `make check` — cổng chất lượng duy nhất, [F-23](../finding.md#f-23) ✅
+
+[Makefile](../Makefile) ở gốc repo, 14 target (`make help` liệt kê). Kiểm chứng hôm nay:
+
+```
+$ make check
+cd be && go build ./...
+cd be && go vet ./...
+cd be && golangci-lint run      → 0 issues.
+cd be && go test ./... -race    → ok banhcuon/internal/menu, ok banhcuon/internal/store
+```
+
+`check = build → vet → lint → test`. Hai bước còn thiếu sẽ gắn thêm vào đúng target này,
+mỗi bước một task: `db-test` (`T-05`, [F-26](../finding.md#f-26)) · `test-fe` (`T-23`, [F-30](../finding.md#f-30)).
+**Không viết lại lệnh ở chỗ khác** — CI sau này gọi `make check`, một chỗ định nghĩa.
+
+Target `up`/`down`/`logs`/`ps` đã nhúng sẵn `--env-file .env`, nên ai dùng `make up`
+không dính lỗi cổng ở mục [Lỗi lệch cần sửa](#lỗi-lệch-cần-sửa).
+
+### Lint — [F-24](../finding.md#f-24) ✅
+
+[be/.golangci.yml](../be/.golangci.yml) schema v2 (golangci-lint ≥ 2.0), **10 linter**:
+5 bộ `standard` (`errcheck`, `govet`, `ineffassign`, `staticcheck`, `unused`) + `gosec`,
+`sqlclosecheck`, `rowserrcheck`, `bodyclose`, `contextcheck`. Toàn bộ code hiện sạch: `0 issues.`
+
+Hai lựa chọn cấu hình đáng giữ:
+
+- `max-same-issues: 0` + `max-issues-per-linter: 0` — bỏ mức cắt mặc định (3/loại, 50/linter).
+  Cắt thì *"lint xanh"* thành lời nói dối: lần chạy đầu đã có đúng một chỗ `defer rows.Close()`
+  bị giấu vì trùng loại.
+- `errcheck` bật `check-type-assertions` + `check-blank` — BE là nơi giữ tiền, một `err`
+  bỏ quên trong transaction nghĩa là commit một transaction đã hỏng.
 
 ### `docker-compose.yml` dev — [deploy/docker-compose.yml](../deploy/docker-compose.yml)
 
@@ -45,10 +91,8 @@ Docker healthcheck gọi nó mỗi 10s.
 
 | Việc | Yêu cầu ở | Hệ quả khi thiếu |
 |---|---|---|
-| **`git init`** — repo **chưa phải git repo** | — | ⚠️ **Rủi ro cao nhất hiện tại.** Không có lịch sử, không revert được, không CI được, `.gitignore` đang vô tác dụng |
-| **`Makefile`** | [quality/04-devops.md §1](../quality/04-devops.md) | `make check` là *cổng chất lượng duy nhất* theo tài liệu — mà nó không tồn tại |
-| **`.golangci.yml`** | [quality/02-backend.md](../quality/02-backend.md) | Chưa lint lần nào (code hiện đã có `//nolint:errcheck` viết sẵn, chờ linter) |
-| **CI GitHub Actions** | [quality/04-devops.md §3](../quality/04-devops.md) | Không có gì chặn code hỏng vào nhánh chính |
+| **Remote git** | — | 7 commit nằm cùng một ổ cứng ⇒ ổ hỏng là mất sạch. Phần còn nợ của [F-22](../finding.md#f-22) |
+| **CI GitHub Actions** | [quality/04-devops.md §3](../quality/04-devops.md) | Không có gì chặn code hỏng vào nhánh chính. `make check` đã sẵn sàng để CI gọi — chỉ thiếu chỗ chạy nó tự động |
 | **Pre-commit hook** | [quality/04-devops.md §2](../quality/04-devops.md) | — |
 | **Test migration `up → down → up → seed`** | [quality/04-devops.md](../quality/04-devops.md) | File `.down.sql` đã viết nhưng **chưa từng chạy thử** — rollback migration là thao tác lúc 7h sáng đang cháy |
 | **Log có cấu trúc + `request_id`** | [quality/04-devops.md §4](../quality/04-devops.md) | Logger hiện là plaintext ([main.go:120](../be/cmd/server/main.go#L120)); không truy được một request qua nhiều dòng log |
@@ -69,15 +113,19 @@ Docker healthcheck gọi nó mỗi 10s.
 hướng dẫn theo `3306`/`8080`.
 → Chạy đúng `--env-file ../.env` thì không sao. Quên cờ đó thì service lên ở cổng khác và
 mọi lệnh `curl` trong README đều fail — mất thời gian debug vô ích.
-**Cách sửa:** đổi fallback thành `3306`/`8080` cho khớp, hoặc bỏ hẳn fallback để thiếu env là báo lỗi ngay.
+**Cách sửa đã chốt ở [F-14](../finding.md#f-14):** bỏ hẳn fallback, dùng `${VAR:?thông báo}` để
+Compose dừng ngay kèm câu tiếng Việt — fallback im lặng chính là thứ sinh ra lỗi này.
+Dùng `make up` thì đã miễn nhiễm sẵn, nhưng README vẫn đang bảo người ta gõ `docker compose` thẳng.
 
 ## Thứ tự nên làm
 
-1. **`git init` + commit đầu tiên.** 30 giây, gỡ rủi ro lớn nhất.
-2. **`Makefile`** với `make check` = `go build ./... && go vet ./... && go test ./...`.
-   Có ngay hôm nay, thêm lint/E2E vào sau.
-3. **`.golangci.yml`** + chạy lần đầu, sửa hết cảnh báo lúc code còn ít (1.146 dòng).
-4. **CI GitHub Actions** gọi đúng `make check` — một chỗ định nghĩa, hai nơi dùng.
-5. Sửa cổng fallback trong compose.
+1. **Remote git riêng tư** (`T-06`). Việc còn nợ của [F-22](../finding.md#f-22) — commit dày tay
+   trên một ổ cứng vẫn không phải là chống mất dữ liệu.
+2. **CI GitHub Actions** gọi đúng `make check` — một chỗ định nghĩa, hai nơi dùng.
+   Đi liền sau remote vì không có remote thì không có chỗ chạy CI.
+3. **`make db-test`** (`T-05`): vòng `up → down -all → up → seed → assert`, gắn vào `check`.
+   Bắt được `.down.sql` viết sai — thứ chỉ lộ ra lúc 7h sáng đang cháy.
+4. Sửa cổng fallback trong compose ([F-14](../finding.md#f-14)) — rẻ, gộp vào commit dọn tài liệu.
+5. **Log có cấu trúc + `request_id`** (`T-12`), trước khi có nhiều endpoint để debug.
 6. Phần production (Caddy, compose prod, backup, rollback) — **để sau**, khi đã có frontend
    để deploy. Làm sớm chỉ tạo cấu hình chờ mốc meo.

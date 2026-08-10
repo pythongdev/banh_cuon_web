@@ -48,6 +48,7 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-25](#f-25) | 🟠 | Chưa có CI | DevOps | 🔓 MỞ | — |
 | [F-26](#f-26) | 🟠 | `.down.sql` viết rồi nhưng **chưa từng chạy thử** | DevOps | 🔓 MỞ | Rollback migration |
 | [F-30](#f-30) | 🟠 | Frontend 0% — chưa có thư mục `fe/` | FE | 🔓 MỞ | Toàn bộ trải nghiệm khách |
+| [F-36](#f-36) | 🟠 | Bước ĐIỂM LÙI (§3) không thi hành được: §3 đòi sạch toàn repo, §11 cấm dọn hộ lane khác | Tài liệu | 🔓 MỞ | Mọi session — mỗi phiên tự chế một cách lách |
 | [F-10](#f-10) | 🟡 | Ba phiên bản `open_key` khác nhau ở ba tài liệu | Tài liệu | ✅ ĐÓNG | — |
 | [F-11](#f-11) | 🟡 | Index đề xuất trong `quality/01` lệch index thực tế | Tài liệu | 🔓 MỞ | — |
 | [F-13](#f-13) | 🟡 | README ghi "26 unit test", thực tế **32 case** | Tài liệu | 🔓 MỞ | — |
@@ -67,9 +68,9 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 **Đếm:** `grep -c '^| \[F-' finding.md` cho tổng; `grep -c '✅ ĐÓNG' finding.md` cho số đã đóng.
 Còn **2 🔴 mở**: [F-27](#f-27) backup — và [F-02](#f-02) tuy 🟠 nhưng cùng họ "tiền sai" với F-01.
 
-*Lần cập nhật gần nhất (S8, 2026-08-11): đóng [F-24](#f-24) bằng `be/.golangci.yml` + `make check`
-đã gồm `lint`. Mở [F-34](#f-34) (thước quality/02 chép schema v1) và [F-35](#f-35) (bản vá F-01 chưa vào git).
-Ưu tiên tiếp theo: [F-35](#f-35) rồi [F-12](#f-12).*
+*Lần cập nhật gần nhất (S9, 2026-08-11): mở [F-36](#f-36) — bước ĐIỂM LÙI ở [CLAUDE.md §3](CLAUDE.md)
+đang khoá chéo với §11, nên 4 session gần nhất đều lách theo cách riêng. Trước đó S8 đóng [F-24](#f-24),
+mở [F-34](#f-34) + [F-35](#f-35). Ưu tiên tiếp theo: [F-35](#f-35) (bản vá F-01 chưa vào git) rồi [F-12](#f-12).*
 
 ---
 
@@ -381,6 +382,49 @@ Cùng cảnh: `be/AGENTS.md`, `be/migrations/AGENTS.md`, `deploy/AGENTS.md`,
 **Đóng bằng** (`T-41`, lane DevOps): commit từng nhóm file theo lane (`git add` đường dẫn cụ thể,
 không `-A`). Biên nhận: `git ls-files be/migrations/000004_fix_open_key.up.sql` ra đúng 1 dòng và
 `git status --short | grep -c '^??'` = 0 cho các file kể trên.
+
+---
+
+### F-36
+**🟠 Bước ĐIỂM LÙI của [CLAUDE.md §3](CLAUDE.md) không thi hành được — §3 đòi sạch toàn cục, §11 cấm dọn hộ lane khác** *(S9, 2026-08-11)*
+
+Hai dòng luật, đọc riêng thì đúng, đặt cạnh nhau thì khoá nhau:
+
+```
+CLAUDE.md:71  | ĐIỂM LÙI | `git status --short` sạch, và **commit** trước khi sửa dòng đầu tiên (§11) |
+CLAUDE.md §11 | file lạ hoặc file ngoài lane ⇒ `git restore` nó, không commit kèm.
+```
+
+`git status --short` là **toàn repo**, không lọc theo lane. Nên khi working tree bẩn xuyên lane —
+tình trạng **mặc định** của repo này, không phải ngoại lệ ([F-35](#f-35)) — lane đang mở chỉ có ba đường,
+cả ba đều sai một luật:
+
+| Đường | Vi phạm |
+|---|---|
+| Commit hết cho sạch | §11 — gom file lane khác, đúng thứ `git add -A` bị cấm để chặn |
+| `git restore` file lane khác cho sạch | **Xoá việc người khác chưa commit.** §11 xếp việc lùi vào loại owner tự chạy |
+| Chỉ dọn phần lane mình rồi đi tiếp | §3 — `git status --short` **chưa sạch**, không được sửa dòng đầu tiên |
+
+**Đây không phải giả thuyết** — cả 4 session gần nhất đều chọn đường thứ ba, và đều phải đẻ thêm
+một commit "điểm lùi" chỉ để hợp thức hoá việc của session **trước** mà không ai rà:
+
+```
+git log --oneline -6 | grep -c 'điểm lùi'   → 3/6   (đo 2026-08-11)
+git status --short | wc -l                  → 18    (ngay sau khi vừa commit sạch 2 file NON-CODE)
+```
+
+**Vì sao cắn.** Không phải vì luật xấu, mà vì **luật không thi hành được thì mỗi session tự chế một
+cách lách khác nhau** — và cách lách đang thắng lại đưa công việc chưa ai đọc vào lịch sử dưới tên
+một session không làm ra nó. Đúng thứ §11 sinh ra để chặn, chỉ khác đường vào. Còn thi hành §3 nghiêm
+đúng chữ thì mọi lane đứng im cho tới khi có người dọn sạch toàn repo: **khoá chéo**, và không lệnh
+nào đỏ để báo.
+
+**Đóng bằng** (`T-42`, lane NON-CODE): sửa **đúng một dòng** — `CLAUDE.md:71` — cho phạm vi "sạch"
+bám theo lane đã khai ở §1, ví dụ *"`git status --short` sạch **ở các đường dẫn lane này sở hữu**"*.
+Sửa ở §3 chứ không thêm câu vào §11, vì §3 là chỗ **định nghĩa bước** (§2: một sự thật một nhà).
+Sửa tại chỗ, không thêm dòng — [§12](CLAUDE.md) chặn trần 175 dòng.
+Biên nhận: `sed -n '71p' CLAUDE.md` in ra chữ mới, và `git log --oneline -6 | grep -c 'điểm lùi'` = 0
+sau một session chạy dưới luật mới.
 
 ---
 

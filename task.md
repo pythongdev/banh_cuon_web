@@ -66,6 +66,7 @@ của chúng nằm ở [finding.md](finding.md) — file này **chỉ trỏ tớ
 | **T-05** | `make db-test`: `up → down -all → up → seed → assert 8 món` | [quality/04](quality/04-devops.md) · [01](status/01-database.md#chưa-có) | T-02, T-36 ✅ | [F-23](finding.md#f-23) ✅ | Lệnh chạy trọn vòng, xanh → đóng **[F-26](finding.md#f-26)** |
 | **T-06** | Đẩy repo lên remote riêng tư + CI GitHub Actions gọi **đúng** `make check` | [quality/04 §3](quality/04-devops.md) | T-03, T-05 | [F-23](finding.md#f-23) ✅, [F-24](finding.md#f-24) | Push lên → CI xanh → đóng **[F-25](finding.md#f-25)**, và đóng nốt phần "chưa có remote" còn nợ của [F-22](finding.md#f-22) |
 | **T-41** 🔺 | **Đưa bản vá F-01 vào git**: `000004_fix_open_key.{up,down}.sql` + `session_openkey_integration_test.go` + 5 file luật lane, commit theo từng lane (`git add` đường dẫn cụ thể) | [finding.md F-35](finding.md#f-35) | — | — | `git ls-files be/migrations/000004_fix_open_key.up.sql` ra 1 dòng; `git status --short` không còn `??` cho nhóm file đó → đóng **[F-35](finding.md#f-35)** |
+| **T-42** 🔺 | Sửa **1 dòng** `CLAUDE.md:71` — phạm vi "sạch" của bước ĐIỂM LÙI bám theo lane đã khai ở §1, không phải toàn repo. Sửa tại chỗ, **không thêm dòng** (§12 trần 175 dòng) | [finding.md F-36](finding.md#f-36) | — | — | `sed -n '71p' CLAUDE.md` in ra chữ mới; `wc -l < CLAUDE.md` ≤ 175; session sau chạy xong mà `git log --oneline -6 \| grep -c 'điểm lùi'` = 0 → đóng **[F-36](finding.md#f-36)** |
 | **T-40** | Thay khối YAML `.golangci.yml` chép trong `quality/02 §1` bằng **link** tới `be/.golangci.yml` + lý do chọn bộ linter | [finding.md F-34](finding.md#f-34) | T-03 ✅ | — | `grep -c "linters-settings" quality/02-backend.md` = 0 → đóng **[F-34](finding.md#f-34)** |
 | **T-39** | Sửa **1 dòng** lý do "tự nạp" ở `project_preparation/AGENTS.md:7` — autoload `AGENTS.md` là hành vi của Codex/Cursor, **không** của Claude Code; lý do thật là định tuyến §1 | [finding.md F-33](finding.md#f-33) | — | — | `grep -n "tự nạp" project_preparation/AGENTS.md` ra đúng 1 hit đã sửa; `strings -a <claude.exe> \| grep -ic 'agents\.md'` = 4, cả 4 trong prompt `/init` → đóng **[F-33](finding.md#f-33)** |
 
@@ -198,6 +199,7 @@ Bảng nghịch đảo, để mở [finding.md](finding.md) ra là biết ai đ�
 | [F-33](finding.md#f-33) | **T-39** |
 | [F-34](finding.md#f-34) | **T-40** |
 | [F-35](finding.md#f-35) | **T-41** |
+| [F-36](finding.md#f-36) | **T-42** |
 
 ---
 

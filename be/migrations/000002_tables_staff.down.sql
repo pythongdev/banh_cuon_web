@@ -1,0 +1,3 @@
+DROP TABLE IF EXISTS table_sessions;
+DROP TABLE IF EXISTS staff;
+DROP TABLE IF EXISTS tables;

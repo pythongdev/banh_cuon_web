@@ -1,0 +1,71 @@
+# Trạng thái — Database
+
+> Cập nhật 2026-08-10 · Nguồn: [be/migrations/](../be/migrations/)
+
+**Tóm tắt: đây là phần hoàn thiện nhất của project (~90%).** Toàn bộ mô hình dữ liệu
+cho cả 4 luồng (web, QR bàn, POS, bếp) đã dựng xong và chạy được, kể cả những bảng mà
+backend chưa hề dùng tới.
+
+## Đã có
+
+### 3 migration, đủ cặp up/down
+
+| File | Bảng | Dòng |
+|------|------|------|
+| [000001_menu.up.sql](../be/migrations/000001_menu.up.sql) | `categories`, `products`, `product_option_groups`, `product_options`, `product_components`, `product_stations` | 81 |
+| [000002_tables_staff.up.sql](../be/migrations/000002_tables_staff.up.sql) | `tables`, `staff`, `table_sessions` | 45 |
+| [000003_orders.up.sql](../be/migrations/000003_orders.up.sql) | `orders`, `order_items`, `order_item_options`, `order_tasks`, `payments`, `order_status_history`, `store_settings` | 129 |
+
+**Tổng 16 bảng.** Tất cả `ENGINE=InnoDB`, `utf8mb4_unicode_ci`.
+
+### Ràng buộc đã đẩy xuống tầng DB (đúng nguyên tắc "chặn trước")
+
+| Ràng buộc | Ở đâu | Chặn được gì |
+|---|---|---|
+| `open_key` generated column + `UNIQUE uq_session_one_open` | [000002:38-42](../be/migrations/000002_tables_staff.up.sql#L38-L42) | **Mỗi bàn tối đa 1 phiên `open`** — chặn race hai máy cùng mở phiên một bàn |
+| `chk_order_dinein` | [000003:24-27](../be/migrations/000003_orders.up.sql#L24-L27) | Đơn `dine_in` bắt buộc có `table_session_id`; đơn ship/pickup bắt buộc có `customer_phone` |
+| `chk_pay_target` | [000003:93-95](../be/migrations/000003_orders.up.sql#L93-L95) | Một payment trỏ **đúng một** đích: hoặc `order_id`, hoặc `table_session_id` |
+| `chk_settings_singleton` | [000003:128](../be/migrations/000003_orders.up.sql#L128) | `store_settings` chỉ có duy nhất hàng `id = 1` |
+| `UNIQUE uq_optgroup_product_code`, `uq_option_group_code` | migration 1 | Không trùng mã nhóm/option trong cùng món |
+
+### Tiền là số nguyên ở mọi nơi
+`base_price`, `price_delta`, `subtotal`, `unit_price`, `line_total`, `total`, `amount`
+đều là `INT` / `INT UNSIGNED`, đơn vị VND. **Không có `FLOAT`/`DECIMAL` nào.**
+`price_delta` cố ý để `INT` có dấu để sau này giảm giá option được.
+
+### Cột snapshot đã có sẵn
+`order_items` giữ `product_name`, `base_price`, `options_price`, `unit_price`, `line_total`;
+`order_item_options` giữ `group_name`, `option_name`, `price_delta`.
+→ Tăng giá menu sau này **không làm sai đơn cũ và báo cáo doanh thu**.
+(Lưu ý: bảng đã có cột, nhưng **code ghi vào chưa được viết** — xem [02-backend.md](02-backend.md).)
+
+### Seed thực đơn thật — [seed.sql](../be/migrations/seed.sql) (133 dòng)
+
+- 3 danh mục, 8 món, ID cố định (`id = 7` là combo đầy đủ tái).
+- `product_components`: combo → 3 bánh cuốn + 1 trứng + 1 giò.
+- 2 nhóm option (`nhan`, `luong_nhan`) gắn cho từng món, kèm `price_delta`.
+- `product_stations`: món nào chạy qua trạm nào (`quay`/`trang_banh`/`gap_banh`/`canh`/`don_ban`).
+- 1 hàng `store_settings` (giờ mở 06:00–11:00).
+
+Giá không hardcode trong Go — đổi giá là sửa `base_price`/`price_delta` ở file này.
+
+## Chưa có
+
+| Việc | Ảnh hưởng |
+|------|-----------|
+| **Seed `staff`** — chưa có tài khoản chủ quán nào | Không đăng nhập được ngay cả khi API auth viết xong. Cần 1 hàng `owner` với `password_hash` bcrypt. |
+| **Seed `tables`** — chưa có bàn nào, chưa sinh `qr_token` | Luồng QR chưa test được đầu-cuối |
+| **Index cho báo cáo doanh thu** | `GET /admin/reports/daily` sẽ quét bảng. Hiện `idx_pay_created (created_at)` có rồi, có thể đủ cho quy mô quán — đo trước khi thêm |
+| **Diễn tập `down` → `up` → seed** | [quality/04-devops.md](../quality/04-devops.md) yêu cầu chạy được vòng này trong CI; chưa có ai chạy thật |
+| **Backup + thử restore** | [quality/01-database.md](../quality/01-database.md) yêu cầu "backup phải restore được". Chưa có script `mysqldump`, chưa từng restore thử |
+
+## Rủi ro cần theo dõi
+
+1. **`order_tasks.status` có cả `waiting` lẫn `todo`** — DB cho phép, nhưng chưa có code nào
+   định nghĩa khi nào dùng `waiting`. Phải chốt ý nghĩa trước khi viết luồng nổ combo,
+   nếu không mỗi trạm sẽ hiểu một kiểu.
+2. **`orders.status` có 8 giá trị** nhưng chưa có bảng chuyển trạng thái hợp lệ ở đâu cả.
+   `order_status_history` ghi lại được lịch sử, nhưng **không chặn** bước nhảy sai
+   (ví dụ `pending → completed` bỏ qua bếp). Luật này sẽ phải nằm ở tầng service.
+3. **Múi giờ**: MySQL đã set `--default-time-zone=+07:00` trong compose và `TZ` trong container.
+   Đúng rồi, nhưng nếu sau này chạy MySQL ngoài Docker thì phải set lại thủ công.

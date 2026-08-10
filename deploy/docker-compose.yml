@@ -1,0 +1,76 @@
+name: banhcuon
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      TZ: Asia/Ho_Chi_Minh
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --default-time-zone=+07:00
+    ports: ["${MYSQL_HOST_PORT:-3308}:3306"]
+    volumes: [mysql_data:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Chạy migration rồi thoát. `restart: on-failure` để tự thử lại
+  # nếu MySQL chưa kịp sẵn sàng.
+  migrate:
+    image: migrate/migrate:v4.17.1
+    volumes: ["../be/migrations:/migrations:ro"]
+    command: ["-path", "/migrations", "-database", "${MIGRATE_URL}", "up"]
+    depends_on:
+      mysql: { condition: service_healthy }
+    restart: on-failure
+
+  # Nạp thực đơn thật. Chạy thủ công:
+  #   docker compose --profile tools run --rm seed
+  seed:
+    image: mysql:8.0
+    profiles: ["tools"]
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes: ["../be/migrations/seed.sql:/seed.sql:ro"]
+    entrypoint: ["sh", "-c"]
+    command: ['mysql --default-character-set=utf8mb4 -h mysql -u"$$MYSQL_USER" -p"$$MYSQL_PASSWORD" "$$MYSQL_DATABASE" < /seed.sql && echo "Đã nạp thực đơn."']
+    depends_on:
+      mysql: { condition: service_healthy }
+
+  be:
+    build: ../be
+    environment:
+      APP_ENV: ${APP_ENV}
+      HTTP_PORT: ${HTTP_PORT}
+      TZ: ${TZ}
+      DB_DSN: ${DB_DSN}
+      JWT_SECRET: ${JWT_SECRET}
+      QR_SECRET: ${QR_SECRET}
+      UPLOAD_DIR: ${UPLOAD_DIR}
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID}
+    ports: ["${BE_HOST_PORT:-8081}:8080"]
+    volumes: [uploads_data:/app/uploads]
+    depends_on:
+      mysql: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  mysql_data:
+  uploads_data:

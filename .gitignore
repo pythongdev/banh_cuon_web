@@ -1,0 +1,20 @@
+.env
+.env.local
+*.local
+
+# Go
+be/server
+be/uploads/
+
+# Node
+node_modules/
+fe/.next/
+fe/out/
+*.tsbuildinfo
+
+# Hệ điều hành
+.DS_Store
+
+# Backup
+backups/
+*.sql.gz

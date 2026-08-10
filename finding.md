@@ -1,6 +1,6 @@
 # Finding — tổng hợp toàn bộ phát hiện qua các session
 
-> Cập nhật **2026-08-10**. Gom mọi phát hiện từ 5 session làm việc trên repo này về **một chỗ có ID cố định**,
+> Cập nhật **2026-08-11**. Gom mọi phát hiện từ 5 session làm việc trên repo này về **một chỗ có ID cố định**,
 > để [task.md](task.md) và các tài liệu khác trỏ tới bằng mã (`F-01`, `F-12`…) thay vì mô tả lại.
 >
 > Nguồn: [project_preparation/](project_preparation/00-scope.md) · [quality/](quality/README.md) · [status/](status/README.md) · và một lượt đối chiếu **tài liệu ↔ code thật** chạy hôm nay.
@@ -57,11 +57,12 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-28](#f-28) | 🟡 | Log plaintext, chưa xoay vòng | DevOps | 🔓 MỞ | Ổ đĩa VPS |
 | [F-29](#f-29) | 🟡 | Build tại chỗ, không tag theo git SHA → không rollback 30s | DevOps | 🔓 MỞ | Quy trình deploy |
 | [F-31](#f-31) | 🟡 | Ràng buộc UI đã chốt là **nghiệp vụ**, dễ bị coi là gu thẩm mỹ | FE | 🔓 MỞ | Trang `menu/[slug]` |
+| [F-33](#f-33) | 🟡 | `AGENTS.md` được khai là "tự nạp" — Claude Code 2.1.131 **không** nạp tên file đó | Tài liệu | 🔓 MỞ | Mọi quyết định dựa trên "luật lane tự vào context" |
 | [F-09](#f-09) | 🟢 | Múi giờ đã đúng — giữ test case `23:30 UTC` | Thiết kế | 🔓 MỞ | — |
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | Nội dung | 🔓 MỞ | Trang thanh toán VietQR |
 | [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | Tài liệu | ✅ ĐÓNG | — |
 
-**Đếm:** 32 finding — 3 🔴, 16 🟠, 11 🟡, 2 🟢. Đã đóng **5**
+**Đếm:** `grep -c '^| \[F-' finding.md` — 3 🔴, 16 🟠, 12 🟡, 2 🟢. Đã đóng **5**
 ([F-01](#f-01), [F-04](#f-04), [F-10](#f-10), [F-22](#f-22), [F-23](#f-23)). Còn **2 🔴 mở**: [F-27](#f-27) backup — và
 [F-02](#f-02) tuy 🟠 nhưng cùng họ "tiền sai" với F-01.
 
@@ -292,6 +293,51 @@ Cùng nguyên tắc với [config.go:50-58](be/internal/config/config.go#L50-L58
 **🟡 `FE_HOST_PORT` khai báo nhưng compose không có service `fe`** *(S3)*
 
 Biến ở [.env.example](.env.example) chờ sẵn, chưa có gì dùng. Đóng cùng lúc với [F-30](#f-30).
+
+---
+
+### F-33
+**🟡 `AGENTS.md` được khai là "tự nạp vào lane" — trình đang dùng không có hành vi đó** *(S7, 2026-08-11)*
+
+**Hai chỗ khai:**
+
+- [project_preparation/AGENTS.md](project_preparation/AGENTS.md) dòng 7: *"`AGENTS.md` ở gốc sẽ **tự nạp**
+  vào **mọi** lane"* — câu này đang là **lý do** đặt file lane NON-CODE ở thư mục con thay vì gốc repo.
+- [project_preparation/project_issue.md](project_preparation/project_issue.md) dòng 290 (`F59`):
+  *"đổi tên `AGENTS.md` → `agent_fe.md` ⇒ ra khỏi autoload của Claude Code · Codex · Cursor"*.
+
+**Đo thật** — Claude Code `2.1.131`, binary
+`~/.nvm/versions/node/v24.10.0/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe`:
+
+| Hỏi gì | Lệnh | Trả lời |
+|---|---|---|
+| Binary nhắc `CLAUDE.md` bao nhiêu lần | `strings -a <binary> \| grep -c 'CLAUDE\.md'` | **221** |
+| Nhắc `AGENTS.md` bao nhiêu lần | `strings -a <binary> \| grep -ic 'agents\.md'` | **4** |
+| 4 hit đó ở đâu | `strings -a <binary> \| grep -i 'agents\.md' \| cut -c1-160` | cả 4 nằm trong prompt của `/init` — *"đọc `AGENTS.md` **có sẵn** khi sinh CLAUDE.md"*, không phải logic nạp |
+| Có tên file nhớ nào khác không | `grep -o 'CLAUDE\.local\.md'` → có · `grep -io 'memoryFileName\|useAgentsMd\|agentsMd'` | **0 hit** — không có key setting đổi tên file nhớ |
+
+⇒ Claude Code chỉ tự nạp `CLAUDE.md` / `CLAUDE.local.md` theo thư mục. Năm file `AGENTS.md` của repo
+vào được context **chỉ vì** bảng §1 [CLAUDE.md](CLAUDE.md) bảo agent mở link, không vì tên file.
+Câu khai vẫn **đúng với Codex / Cursor / Copilot** (chuẩn `agents.md`) — nhưng repo chưa có dấu vết nào
+đang dùng ba trình đó, nên nó đang được đọc như luật chung.
+
+**Vì sao cắn — sai theo hai hướng ngược nhau:**
+
+1. Tin "tự nạp" ⇒ tưởng luật lane vào context miễn phí ⇒ bỏ bước nạp gói ở §1 ⇒ session chạy **không có
+   luật lane** mà không lệnh nào đỏ. Đây là loại lệch [F-10](#f-10) đã dạy một lần.
+2. Tin ngược lại ⇒ **từ chối** đổi tên `AGENTS.md` (owner hỏi đúng câu này 2026-08-11) vì sợ mất autoload —
+   sợ một thứ không tồn tại. Cái giá thật của việc đổi tên nằm ở chỗ khác: 23 hit phải sửa
+   (`grep -rc "AGENTS\.md" --include="*.md" .`) và 5 file thuộc **5 lane khác nhau** ⇒ §2.4 bắt tách 5 task.
+
+**Ghi chú về `F59`:** `project_issue.md` là bản rà **một repo khác** — nó khai `HEAD c6e1b32`, mà
+`git cat-file -t c6e1b32` trong repo này trả `fatal: Not a valid object name`; nó cũng trỏ `quality/FE.md`
+và `lanes/FE.md`, hai file không tồn tại ở đây. Nên `F59` nói về `fe/AGENTS.md` của repo đó, **không phải**
+của repo này. Không sửa `project_issue.md` khi đóng finding này — đó là tài liệu nguồn, giữ nguyên trạng.
+
+**Đóng bằng** ([T-39](task.md)): sửa **đúng một dòng** ở `project_preparation/AGENTS.md:7` — nói rõ autoload
+là hành vi của Codex/Cursor chứ không phải Claude Code, và lý do thật khiến file ngồi ở thư mục con là
+định tuyến §1. Biên nhận: `grep -n "tự nạp" project_preparation/AGENTS.md` ra đúng 1 hit với chữ mới,
+kèm lại bảng đo ở trên.
 
 ---
 

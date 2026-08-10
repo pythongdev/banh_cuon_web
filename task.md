@@ -1,6 +1,6 @@
 # task.md — Việc tiếp theo là gì
 
-> Cập nhật **2026-08-10**. File này nối [status/](status/) (đang có gì) với [step.md](step.md)
+> Cập nhật **2026-08-11**. File này nối [status/](status/) (đang có gì) với [step.md](step.md)
 > (định làm gì) thành **một hàng đợi có thứ tự**.
 >
 > - [step.md](step.md) = kế hoạch đầy đủ, không có thứ tự thi công.
@@ -64,6 +64,7 @@ của chúng nằm ở [finding.md](finding.md) — file này **chỉ trỏ tớ
 | **T-04** | Dọn tài liệu một commit: bỏ hẳn fallback cổng compose (`${VAR:?...}`), sửa số test trong README, sửa index đề xuất trong `quality/01` cho khớp migration | [finding.md F-14](finding.md#f-14) · [04](status/04-devops.md#lỗi-lệch-cần-sửa) | — | — | `docker compose up` thiếu `--env-file` → **dừng ngay kèm câu tiếng Việt**, không lên sai cổng → đóng **[F-14](finding.md#f-14)**, **[F-13](finding.md#f-13)**, **[F-11](finding.md#f-11)** |
 | **T-05** | `make db-test`: `up → down -all → up → seed → assert 8 món` | [quality/04](quality/04-devops.md) · [01](status/01-database.md#chưa-có) | T-02, T-36 ✅ | [F-23](finding.md#f-23) ✅ | Lệnh chạy trọn vòng, xanh → đóng **[F-26](finding.md#f-26)** |
 | **T-06** | Đẩy repo lên remote riêng tư + CI GitHub Actions gọi **đúng** `make check` | [quality/04 §3](quality/04-devops.md) | T-03, T-05 | [F-23](finding.md#f-23) ✅, [F-24](finding.md#f-24) | Push lên → CI xanh → đóng **[F-25](finding.md#f-25)**, và đóng nốt phần "chưa có remote" còn nợ của [F-22](finding.md#f-22) |
+| **T-39** | Sửa **1 dòng** lý do "tự nạp" ở `project_preparation/AGENTS.md:7` — autoload `AGENTS.md` là hành vi của Codex/Cursor, **không** của Claude Code; lý do thật là định tuyến §1 | [finding.md F-33](finding.md#f-33) | — | — | `grep -n "tự nạp" project_preparation/AGENTS.md` ra đúng 1 hit đã sửa; `strings -a <claude.exe> \| grep -ic 'agents\.md'` = 4, cả 4 trong prompt `/init` → đóng **[F-33](finding.md#f-33)** |
 
 ### Giai đoạn 1 — Backend đặt đơn (mảnh khoá lớn nhất)
 
@@ -191,6 +192,7 @@ Bảng nghịch đảo, để mở [finding.md](finding.md) ra là biết ai đ�
 | [F-31](finding.md#f-31) | **T-25** + **T-28** |
 | [F-32](finding.md#f-32) | **T-29** |
 | [F-04](finding.md#f-04) ✅ ĐÓNG | — (hệ quả "báo cáo cộng cả 2 nguồn `payments`" nằm ở **T-29**) |
+| [F-33](finding.md#f-33) | **T-39** |
 
 ---
 

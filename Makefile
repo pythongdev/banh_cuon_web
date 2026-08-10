@@ -3,10 +3,11 @@
 # Chỉ cần nhớ một lệnh:  make check
 #
 # `check` hiện gồm: build → vet → test (backend).
-# Sẽ được bổ sung dần, đúng thứ tự trong task.md:
-#   T-03  thêm `lint`     (golangci-lint)          — đóng F-03
-#   T-05  thêm `db-test`  (up → down → up → seed)  — đóng F-13
-#   T-23  thêm `test-fe`  (typecheck + npm test)   — đóng F-12
+# Sẽ được bổ sung dần, đúng thứ tự trong task.md (mã F-xx theo finding.md —
+# sổ finding duy nhất của repo):
+#   T-03  thêm `lint`     (golangci-lint)          — đóng F-24
+#   T-05  thêm `db-test`  (up → down → up → seed)  — đóng F-26
+#   T-23  thêm `test-fe`  (typecheck + npm test)   — đóng F-30
 # Thêm vào đây, KHÔNG viết lại lệnh trong CI: một chỗ định nghĩa, hai nơi dùng.
 
 .PHONY: help check build vet test test-int cover fmt tidy lint up down logs ps

@@ -28,13 +28,13 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 
 | ID | Mức | Finding | Khu vực | Trạng thái | Chặn việc gì |
 |---|---|---|---|---|---|
-| [F-01](#f-01) | 🔴 | `open_key` vẫn chỉ tính `status='open'` trong migration thật | DB | ⚠️ MỞ LẠI | Phiên bàn, POS, checkout |
-| [F-22](#f-22) | 🔴 | Repo có `.git` nhưng **0 commit** | DevOps | 🔓 MỞ | Mọi thứ (không revert được, không CI được) |
+| [F-01](#f-01) | 🔴 | `open_key` vẫn chỉ tính `status='open'` trong migration thật | DB | ✅ ĐÓNG | — |
+| [F-22](#f-22) | 🔴 | Repo có `.git` nhưng **0 commit** | DevOps | ✅ ĐÓNG | — |
 | [F-27](#f-27) | 🔴 | Chưa có backup, chưa từng restore thử | DevOps | 🔓 MỞ | Chạy thật ở quán |
 | [F-02](#f-02) | 🟠 | `session.total` là cache, chưa có `RecalcSession` | Thiết kế | 🔓 MỞ | `service/order.go`, checkout |
 | [F-03](#f-03) | 🟠 | Bàn `free` ⟺ phiên chưa đóng — hai nguồn sự thật (I8) | Thiết kế | 🔓 MỞ | Luồng dọn bàn |
 | [F-05](#f-05) | 🟠 | 3 việc trong scope chưa có thiết kế | Thiết kế | 🔓 MỞ | Luồng ship, quầy sửa/huỷ món |
-| [F-06](#f-06) | 🟠 | `order_tasks.status` có `waiting` chưa ai định nghĩa | DB | 🔓 MỞ | Nổ combo thành việc bếp |
+| [F-06](#f-06) | 🟠 | `order_tasks.status` có `waiting` chưa ai định nghĩa | DB | 🔓 MỞ *(đã có đề xuất chốt)* | Nổ combo thành việc bếp |
 | [F-07](#f-07) | 🟠 | `orders.status` 8 giá trị, không có bảng chuyển trạng thái | BE | 🔓 MỞ | `service/order.go` |
 | [F-08](#f-08) | 🟠 | Ràng buộc ẩn: BE **chỉ chạy 1 instance** vì SSE in-memory | Kiến trúc | 🔓 MỞ | Compose prod |
 | [F-12](#f-12) | 🟠 | `seed.sql` thiếu `staff` và `tables` (không có `qr_token`) | DB | 🔓 MỞ | Auth, toàn bộ luồng QR |
@@ -42,15 +42,15 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-17](#f-17) | 🟠 | Cột snapshot đã có, **code ghi chưa có** | BE | 🔓 MỞ | Đúng đắn báo cáo doanh thu |
 | [F-18](#f-18) | 🟠 | Chưa có test đồng thời chứng minh `open_key` chặn thật | BE | 🔓 MỞ | Nghiệm thu F-01 |
 | [F-20](#f-20) | 🟠 | Chưa có `openapi.yaml` | BE/FE | 🔓 MỞ | Sinh type FE |
-| [F-23](#f-23) | 🟠 | Chưa có `Makefile` — `make check` không tồn tại | DevOps | 🔓 MỞ | Mọi cổng chất lượng |
+| [F-23](#f-23) | 🟠 | Chưa có `Makefile` — `make check` không tồn tại | DevOps | ✅ ĐÓNG | — |
 | [F-24](#f-24) | 🟠 | Chưa có `.golangci.yml`, chưa lint lần nào | DevOps | 🔓 MỞ | — |
 | [F-25](#f-25) | 🟠 | Chưa có CI | DevOps | 🔓 MỞ | — |
 | [F-26](#f-26) | 🟠 | `.down.sql` viết rồi nhưng **chưa từng chạy thử** | DevOps | 🔓 MỞ | Rollback migration |
 | [F-30](#f-30) | 🟠 | Frontend 0% — chưa có thư mục `fe/` | FE | 🔓 MỞ | Toàn bộ trải nghiệm khách |
-| [F-10](#f-10) | 🟡 | Ba phiên bản `open_key` khác nhau ở ba tài liệu | Tài liệu | 🔓 MỞ | — |
+| [F-10](#f-10) | 🟡 | Ba phiên bản `open_key` khác nhau ở ba tài liệu | Tài liệu | ✅ ĐÓNG | — |
 | [F-11](#f-11) | 🟡 | Index đề xuất trong `quality/01` lệch index thực tế | Tài liệu | 🔓 MỞ | — |
 | [F-13](#f-13) | 🟡 | README ghi "26 unit test", thực tế **32 case** | Tài liệu | 🔓 MỞ | — |
-| [F-14](#f-14) | 🟡 | Cổng fallback compose `3308/8081` lệch `.env`/README `3306/8080` | DevOps | 🔓 MỞ | — |
+| [F-14](#f-14) | 🟡 | Cổng fallback compose `3308/8081` lệch `.env`/README `3306/8080` | DevOps | 🔓 MỞ *(đã có bản vá 2 dòng)* | — |
 | [F-15](#f-15) | 🟡 | `FE_HOST_PORT` khai báo nhưng compose không có service `fe` | DevOps | 🔓 MỞ | Chạy FE bằng Docker |
 | [F-19](#f-19) | 🟡 | `JWT_SECRET`/`QR_SECRET`/`TELEGRAM_*` đọc vào config, chưa code nào dùng | BE | 🔓 MỞ | — |
 | [F-21](#f-21) | 🟡 | Chưa có rate limit và `request_id` trong log | BE | 🔓 MỞ | Chống spam QR, debug sự cố |
@@ -61,16 +61,22 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | Nội dung | 🔓 MỞ | Trang thanh toán VietQR |
 | [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | Tài liệu | ✅ ĐÓNG | — |
 
-**Đếm:** 32 finding — 3 🔴, 16 🟠, 11 🟡, 2 🟢. Đã đóng 1, mở lại 1.
+**Đếm:** 32 finding — 3 🔴, 16 🟠, 11 🟡, 2 🟢. Đã đóng **5**
+([F-01](#f-01), [F-04](#f-04), [F-10](#f-10), [F-22](#f-22), [F-23](#f-23)). Còn **2 🔴 mở**: [F-27](#f-27) backup — và
+[F-02](#f-02) tuy 🟠 nhưng cùng họ "tiền sai" với F-01.
+
+*Lần cập nhật gần nhất (S6, 2026-08-10): đóng [F-01](#f-01) bằng migration `000004` + test hồi quy,
+đóng [F-10](#f-10) kèm theo. Lỗi 🔴 mất tiền duy nhất nằm trong code đã hết —
+ưu tiên tiếp theo là [F-23](#f-23)/[F-24](#f-24) rồi [F-12](#f-12).*
 
 ---
 
 ## A. Thiết kế & bất biến
 
 ### F-01
-**🔴 `open_key` vẫn chỉ tính `status='open'` trong migration thật — ⚠️ MỞ LẠI**
+**🔴 `open_key` vẫn chỉ tính `status='open'` trong migration thật — ✅ ĐÓNG 2026-08-10**
 
-*Nguồn: S2 phát hiện · S4 kiểm chứng lại thấy chưa vá ở code.*
+*Nguồn: S2 phát hiện · S4 kiểm chứng lại thấy chưa vá ở code · S5 vá ở code và nghiệm thu.*
 
 `table_sessions.status` có 4 giá trị. Cột sinh chỉ nhìn `'open'`, nên ngay khi quầy bấm thu tiền
 (`open → billing`), `open_key` thành `NULL`, **ràng buộc UNIQUE nhả ra**, mở được phiên thứ hai trên đúng bàn đó.
@@ -78,25 +84,48 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 Kịch bản thật: 7h30 quầy đang tính tiền bàn 5, khách bàn 5 quét QR gọi thêm một suất → suất đó rơi vào
 hoá đơn thứ hai → **thu thiếu tiền**, đúng lỗi mà `open_key` sinh ra để chống.
 
-**Vì sao mở lại:** [step.md §2.3](step.md) đã sửa thành `IN ('open','billing')` và
+**Vì sao từng mở lại:** [step.md §2.3](step.md) đã sửa thành `IN ('open','billing')` và
 [quality/00-system-design.md §4.1](quality/00-system-design.md) đánh dấu ✅ *đã vá 2026-08-10* —
 nhưng file migration thật vẫn là bản cũ:
 
 ```sql
--- be/migrations/000002_tables_staff.up.sql:38  (thực tế đang chạy)
+-- be/migrations/000002_tables_staff.up.sql:38  (bản cũ, có lỗi)
 open_key BIGINT UNSIGNED GENERATED ALWAYS AS (IF(status = 'open', table_id, NULL)) STORED,
 ```
 
 [status/01-database.md](status/01-database.md) cũng ghi ràng buộc này "chặn mỗi bàn tối đa 1 phiên" —
 đúng chữ nhưng bỏ sót đúng lỗ hổng.
 
-**Đóng bằng:**
-1. Migration `000004_fix_open_key.up.sql`: drop cột sinh + unique, tạo lại với `IF(status IN ('open','billing'), table_id, NULL)`. Có `.down.sql`.
-2. Sửa comment ở migration 2 để không ai copy lại bản cũ.
-3. Test: mở phiên → chuyển `billing` → mở phiên thứ hai trên cùng bàn → **phải lỗi duplicate key** (xem [F-18](#f-18)).
-4. Quy tắc nghiệp vụ đi kèm (đã chốt ở `step.md`): bàn `billing` thì **khoá gọi thêm món**; muốn gọi tiếp thì quầy đưa phiên về `open`.
+**Đã đóng bằng:**
+1. [000004_fix_open_key.up.sql](be/migrations/000004_fix_open_key.up.sql) — bỏ `UNIQUE` + cột sinh, tạo lại với
+   `IF(status IN ('open','billing'), table_id, NULL)`. Biểu thức cột sinh STORED không sửa tại chỗ được nên phải
+   drop rồi add. Có [`.down.sql`](be/migrations/000004_fix_open_key.down.sql) quay về bản cũ.
+2. Comment cảnh báo "ĐỪNG COPY DÒNG DƯỚI" ngay tại
+   [000002:38](be/migrations/000002_tables_staff.up.sql#L38) — dòng SQL giữ nguyên vì migration đó đã chạy ở máy khác.
+3. Test `TestOpenKeyChanPhienThuHaiKhiBanDangBilling`
+   ([be/internal/store](be/internal/store/session_openkey_integration_test.go)): mở phiên → `billing` →
+   mở phiên thứ hai **phải** lỗi 1062, rồi `closed` → mở lại **phải** được. Test tự tạo bàn tạm và dọn sau
+   (`seed.sql` chưa có bàn nào — [F-12](#f-12)). Đây là phần tuần tự; phần đồng thời vẫn là [F-18](#f-18).
+4. Ba tài liệu về một bản duy nhất → đóng luôn [F-10](#f-10).
+5. Quy tắc nghiệp vụ đi kèm (đã chốt ở `step.md`): bàn `billing` thì **khoá gọi thêm món**; muốn gọi tiếp thì quầy đưa phiên về `open`.
+   Phần này chưa có code vì chưa có tầng service ([F-16](#f-16)) — nhưng DB đã chặn, nên quên làm ở FE cũng không mất tiền, chỉ là báo lỗi xấu.
+
+**Kiểm chứng** (2026-08-10, MySQL 8.0 trong `banhcuon-mysql-1`):
+
+| Việc | Lệnh | Kết quả |
+|---|---|---|
+| Migration lên DB dev | `docker compose --env-file .env -f deploy/docker-compose.yml run --rm migrate` | `4/u fix_open_key (78ms)`, `schema_migrations = 4, dirty = 0` |
+| Biểu thức thật trong DB | `SHOW CREATE TABLE table_sessions` | `if((status in ('open','billing')), table_id, NULL)` |
+| Vòng rollback | up → down → up trên DB nháp | schema đổi đúng hai chiều, dữ liệu còn nguyên |
+| Test | `make test-int TEST_DB_DSN=…` | PASS |
+| **Chứng minh test bắt được lỗi** | chạy đúng test đó trên DB đã `down` về bản cũ | **FAIL** đúng câu "mở được phiên thứ hai trên bàn đang 'billing'" |
+
+Dòng cuối là thứ đáng giá nhất: test xanh trên schema mới chưa chứng minh gì cả nếu nó cũng xanh trên schema cũ.
 
 > Nếu sau này thêm giá trị mới vào `ENUM status` (ví dụ `on_hold`), hỏi lại: giá trị đó có nghĩa "bàn còn nợ tiền" không? Nếu có, thêm vào `IN (...)`. Đây là chỗ dễ tái phát nhất.
+>
+> Còn một việc chưa làm, không chặn ai: `ALTER` này rebuild bảng (`ALGORITHM=COPY`). Bảng đang trống nên chạy 78ms;
+> khi quán đã chạy thật và bảng có vài chục nghìn phiên thì nó **khoá bảng** — migration kiểu này chạy ngoài giờ bán 6h–11h.
 
 ### F-02
 **🟠 `session.subtotal/total` là cache, chưa có gì đảm bảo nó đúng** *(bất biến I2 — S2)*
@@ -140,11 +169,31 @@ và theo `order_id`. Query chỉ `JOIN table_sessions` sẽ báo thiếu toàn b
 Chốt hai dòng đầu ngay (rẻ), đẩy gộp/tách phiếu sang roadmap v2.
 
 ### F-06
-**🟠 `order_tasks.status` có cả `waiting` lẫn `todo`, chưa ai định nghĩa** *(S3)*
+**🟠 `order_tasks.status` có cả `waiting` lẫn `todo`, chưa ai định nghĩa** *(S3, S5 bổ sung đề xuất chốt)*
 
 [000003_orders.up.sql:67](be/migrations/000003_orders.up.sql#L67) cho phép cả hai, nhưng chưa có code nào
-nói khi nào dùng `waiting`. Nhiều khả năng ý định là: đơn `qr_table` chưa quầy duyệt thì task ở `waiting`.
-Phải **chốt trước khi viết luồng nổ combo**, nếu không mỗi trạm hiểu một kiểu.
+nói khi nào dùng `waiting`. Phải **chốt trước khi viết luồng nổ combo** ([F-16](#f-16)), nếu không mỗi
+trạm hiểu một kiểu — và đây là loại lệch **không có test nào bắt được**, vì cả hai cách hiểu đều chạy.
+
+**Đề xuất chốt** — suy ra từ quy tắc #5 trong [README](README.md#quy-tắc-không-được-phá)
+(*"Đơn từ QR phải được quầy duyệt trước khi xuống bếp"*), là quy tắc duy nhất trong repo cần tới
+một trạng thái "đã sinh việc nhưng chưa được làm":
+
+| `orders.channel` | `orders.status` | Task sinh ra ở | Khi nào lên `todo` |
+|---|---|---|---|
+| `qr_table` | `pending` (chờ quầy duyệt) | **`waiting`** | Quầy bấm duyệt → `PATCH /staff/orders/:id/confirm` chuyển **toàn bộ** task của đơn `waiting → todo` |
+| `web` (ship/pickup) | `confirmed` | `todo` ngay | — |
+| `staff_pos` (quầy đặt hộ) | `confirmed` | `todo` ngay | — |
+
+Hai hệ quả bắt buộc đi kèm, thiếu một cái là hỏng cả luật:
+
+1. **Màn hình trạm chỉ query `status IN ('todo','doing')`.** Nếu lỡ query `!= 'done'` thì task `waiting`
+   hiện lên bếp — tức là đơn QR xuống bếp mà chưa ai duyệt, phá đúng quy tắc #5.
+2. **Đồng hồ chờ của trạm đếm từ lúc lên `todo`**, không phải `created_at`. Đếm từ `created_at` thì đơn QR
+   nằm chờ duyệt 5 phút sẽ hiện **đỏ ngay khi vừa được duyệt** — màu cảnh báo mất hết ý nghĩa
+   (xem quy tắc màu ở [F-31](#f-31)).
+
+Chốt xong thì ghi thẳng vào comment của `ENUM` trong migration, chỗ người viết code nhìn thấy đầu tiên.
 
 ### F-07
 **🟠 `orders.status` có 8 giá trị nhưng không có bảng chuyển trạng thái hợp lệ** *(S3)*
@@ -175,15 +224,16 @@ Giữ **test `23:30 UTC` (= 06:30 VN hôm sau) → quán MỞ** — đây là ca
 ## B. Lệch giữa tài liệu và code
 
 ### F-10
-**🟡 Ba phiên bản `open_key` khác nhau ở ba tài liệu** *(S4)*
+**🟡 Ba phiên bản `open_key` khác nhau ở ba tài liệu — ✅ ĐÓNG 2026-08-10** *(S4, đóng cùng [F-01](#f-01))*
 
-| Nơi | Bản đang ghi |
-|---|---|
-| [be/migrations/000002:38](be/migrations/000002_tables_staff.up.sql#L38) | `BIGINT`, `IF(status = 'open', table_id, NULL)` ← đang chạy, có lỗi [F-01](#f-01) |
-| [step.md §2.3](step.md) | `BIGINT`, `IF(status IN ('open','billing'), …)` ← bản đúng |
-| [quality/01-database.md §2](quality/01-database.md) | `VARCHAR(64)`, `IF(closed_at IS NULL, CONCAT('T', table_id), NULL)` ← bản thứ ba, không khớp cái nào |
+| Nơi | Bản từng ghi | Bây giờ |
+|---|---|---|
+| [be/migrations/000002:38](be/migrations/000002_tables_staff.up.sql#L38) | `BIGINT`, `IF(status = 'open', table_id, NULL)` ← có lỗi [F-01](#f-01) | giữ nguyên SQL (đã chạy ở máy khác) + comment "ĐỪNG COPY", trỏ sang 000004 |
+| [step.md §2.3](step.md) | `BIGINT`, `IF(status IN ('open','billing'), …)` ← bản đúng | giữ, thêm ghi chú schema thật nằm ở 000004 |
+| [quality/01-database.md §2](quality/01-database.md) | `VARCHAR(64)`, `IF(closed_at IS NULL, CONCAT('T', table_id), NULL)` ← bản thứ ba | chép nguyên văn từ 000004, kèm cảnh báo vì sao không được dùng `closed_at IS NULL` |
 
-Ai đọc `quality/01` rồi copy sẽ tạo ra schema thứ ba. **Đóng cùng lúc với [F-01](#f-01):** sửa cả ba về một bản.
+Nguồn duy nhất bây giờ là [000004_fix_open_key.up.sql](be/migrations/000004_fix_open_key.up.sql); ba nơi còn lại đều trỏ về nó.
+Điều kiện `closed_at IS NULL` ở bản `quality/01` cũ **cũng sai kiểu khác**: phiên `cancelled` chưa set `closed_at` sẽ tiếp tục khoá bàn.
 
 ### F-11
 **🟡 Index đề xuất lệch index thực tế** *(S4)*
@@ -218,7 +268,25 @@ Sửa [README.md:15](README.md#L15).
 đều theo `3306`/`8080`. Chạy đúng `--env-file ../.env` thì không sao; quên cờ đó thì mọi lệnh `curl` trong
 README đều fail — mất thời gian debug vô ích.
 
-**Đóng bằng:** đổi fallback thành `3306`/`8080`, hoặc bỏ hẳn fallback để thiếu env là báo lỗi ngay.
+**Đóng bằng** — chọn *bỏ hẳn fallback*, không phải sửa số. Fallback im lặng là thứ sinh ra lỗi này:
+nó biến "quên `--env-file`" từ lỗi rõ ràng thành một service chạy ở cổng lạ mà không ai báo gì.
+
+```diff
+- ports: ["${MYSQL_HOST_PORT:-3308}:3306"]
++ ports: ["${MYSQL_HOST_PORT:?thiếu MYSQL_HOST_PORT — chạy kèm --env-file ../.env}:3306"]
+
+- ports: ["${BE_HOST_PORT:-8081}:8080"]
++ ports: ["${BE_HOST_PORT:?thiếu BE_HOST_PORT — chạy kèm --env-file ../.env}:8080"]
+```
+
+Cú pháp `${VAR:?thông báo}` của Compose làm lệnh **dừng ngay kèm câu tiếng Việt**, thay vì lên sai cổng.
+Cùng nguyên tắc với [config.go:50-58](be/internal/config/config.go#L50-L58) — fail fast lúc khởi động,
+đã áp dụng cho `JWT_SECRET`/`CORS_ORIGINS` rồi, chỉ là chưa áp dụng cho cổng.
+
+**Đỡ được hẳn khi có [Makefile](Makefile):** target `up`/`down`/`logs`/`ps` đã nhúng sẵn
+`--env-file .env`, nên ai dùng `make up` thì không bao giờ gặp lỗi này. Vẫn nên vá compose —
+`make` không chặn được người gõ `docker compose` thẳng, và hướng dẫn trong
+[README](README.md) đang bảo họ gõ đúng như thế.
 
 ### F-15
 **🟡 `FE_HOST_PORT` khai báo nhưng compose không có service `fe`** *(S3)*
@@ -286,17 +354,46 @@ FE sẽ gõ tay và lệch BE — lỗi tích hợp phổ biến nhất. Viết 
 ## D. DevOps
 
 ### F-22
-**🔴 Repo có `.git` nhưng 0 commit** *(S3, S4 kiểm lại)*
+**🔴 Repo có `.git` nhưng 0 commit — ✅ ĐÓNG 2026-08-10** *(S3, S4 kiểm lại, S5 đóng)*
 
-`git rev-list --count --all` = **0**. File đã `git add` nhưng chưa commit lần nào: không có lịch sử,
-không revert được, không CI được, một lệnh xoá nhầm là mất sạch. **Việc 30 giây, rủi ro cao nhất hiện tại.**
+Trạng thái cũ: file đã `git add` nhưng chưa commit lần nào — không có lịch sử, không revert được,
+không CI được, một lệnh xoá nhầm là mất sạch.
+
+**Kiểm chứng lúc đóng** (`git log --all --oneline`, `git ls-tree -r --name-only HEAD | wc -l`):
+
+| Commit | Nội dung | Số file trong cây |
+|---|---|---|
+| `b5a7e21` | `sdfg` — commit gốc, toàn bộ repo | 37 |
+| `c30b193` | `docs: đưa task.md + finding.md vào git, đóng F-01` | 39 |
+
+Con số 37 file mà [task.md](task.md) ghi ở dòng F-01 **khớp với cây thật của `b5a7e21`** — claim đó
+kiểm chứng được, không phải ghi ước lượng.
+
+**Ba việc còn lại, không chặn ai nhưng đừng quên:**
+
+1. Commit gốc có message `sdfg`. **Không rewrite** — đó là gốc lịch sử, sửa nó đổi mọi SHA phía sau
+   và làm hỏng mọi tham chiếu SHA trong tài liệu. Bù lại bằng kỷ luật message từ commit thứ ba trở đi.
+2. Chưa có remote. Repo nằm đúng một chỗ trên máy này ⇒ **về mặt chống mất dữ liệu vẫn bằng không**.
+   Ổ cứng hỏng là mất cả 2 commit. Đẩy lên remote riêng tư mới thực sự đóng được rủi ro gốc.
+3. Chưa có `.gitattributes`, chưa có quy ước nhánh. Chỉ cần khi có người thứ hai vào repo.
+
+> Bài học giữ lại: F-22 được ghi 🔴 MỞ trong chính file này *trong khi* [task.md](task.md) đã ghi
+> nó đóng ở `b5a7e21`. Hai sổ theo dõi cùng một sự việc thì sổ nào cũng có lúc sai — đó là lý do
+> hai sổ đã gộp làm một, xem [Đã gộp về một sổ](#-đã-gộp-về-một-sổ-2026-08-10).
 
 ### F-23
-**🟠 Chưa có `Makefile`** *(S3)*
+**🟠 Chưa có `Makefile` — ✅ ĐÓNG 2026-08-10** *(S3, S5 đóng)*
 
 [quality/README.md](quality/README.md) đặt `make check` làm **cổng chất lượng duy nhất** — mà file đó không tồn tại.
-Tiêu chuẩn chưa thực thi được thì chưa tính là có. Bắt đầu tối thiểu:
-`make check = go build ./... && go vet ./... && go test ./... -race`, thêm lint/E2E sau.
+Tiêu chuẩn chưa thực thi được thì chưa tính là có.
+
+**Đã đóng bằng** [Makefile](Makefile) ở gốc repo: `check = go build ./... → go vet ./... → go test ./... -race`,
+`make help` liệt kê 14 target. Kiểm chứng: `make check` chạy xanh (`ok banhcuon/internal/menu`,
+`ok banhcuon/internal/store`).
+
+**Chưa gồm ba bước sẽ gắn thêm vào `check`**, mỗi bước đi kèm một task trong [task.md](task.md):
+`lint` ([F-24](#f-24), T-03) · `db-test` ([F-26](#f-26), T-05) · `test-fe` ([F-30](#f-30), T-23).
+Target `up`/`down`/`logs`/`ps` đã nhúng sẵn `--env-file .env` nên ai dùng `make up` không dính [F-14](#f-14).
 
 ### F-24
 **🟠 Chưa có `.golangci.yml`, chưa lint lần nào** *(S3)*
@@ -371,9 +468,9 @@ Chọn theo *rủi ro trên mỗi phút bỏ ra*, không theo độ khó:
 
 | Ưu tiên | Finding | Vì sao trước |
 |---|---|---|
-| 1 | [F-22](#f-22) `git commit` | 30 giây, gỡ rủi ro mất sạch |
-| 2 | [F-01](#f-01) + [F-10](#f-10) migration `open_key` | Lỗi mất tiền đang nằm trong code, tài liệu lại ghi đã sửa |
-| 3 | [F-23](#f-23) `Makefile` + [F-24](#f-24) lint | Cổng chất lượng phải tồn tại trước khi code nhiều lên |
+| ~~1~~ | ~~[F-22](#f-22) `git commit`~~ | ✅ **ĐÓNG** — còn lại: đẩy lên remote riêng tư, vì 2 commit nằm cùng một ổ cứng thì vẫn chưa chống được mất dữ liệu |
+| ~~2~~ | ~~[F-01](#f-01) + [F-10](#f-10) migration `open_key`~~ | ✅ **ĐÓNG** — migration `000004` đã chạy, test hồi quy chứng minh bắt được lỗi. Còn lại: phần đồng thời [F-18](#f-18), và khoá gọi thêm món ở FE khi bàn `billing` |
+| 3 | ~~[F-23](#f-23) `Makefile`~~ ✅ + [F-24](#f-24) lint | Cổng chất lượng phải tồn tại trước khi code nhiều lên. `make check` đã có; còn thiếu `lint` trong đó |
 | 4 | [F-12](#f-12) seed `staff` + `tables` | Không có nó thì auth và QR không test được đầu-cuối |
 | 5 | [F-06](#f-06) chốt `waiting`, [F-07](#f-07) bảng chuyển trạng thái | Phải chốt **trước** khi viết `service/order.go` |
 | 6 | [F-16](#f-16) + [F-17](#f-17) + [F-02](#f-02) service đặt đơn | Mảnh khoá — mở đường cho QR bàn, POS, bếp |
@@ -401,3 +498,44 @@ Chọn theo *rủi ro trên mỗi phút bỏ ra*, không theo độ khó:
 - Tài liệu ghi "đã sửa" mà code chưa sửa thì trạng thái là ⚠️ **MỞ LẠI**, không phải đóng.
   [F-01](#f-01) là ví dụ: đúng lỗi đó suýt trôi qua vì ba tài liệu đều ghi đã vá.
 - Phát hiện mới: thêm vào cuối bảng tổng hợp với ID kế tiếp, ghi rõ session nguồn.
+
+### ✅ Đã gộp về một sổ (2026-08-10)
+
+Trước đây có **hai hệ đánh số `F-xx` chạy song song**: một ở file này, một trong mục *Sổ Finding* của
+[task.md](task.md). Cùng mã, khác nội dung — `F-02` ở đây là `session.total` là cache, còn `F-02` bên kia
+là "chưa có `Makefile`". Nói "làm F-02" là mơ hồ, và nguy hiểm hơn: dễ tưởng một lỗi 🔴 đã xong.
+
+**Đã chốt phương án gộp:**
+
+- Mục *Sổ Finding* trong [task.md](task.md) **đã bỏ**. File này là sổ finding duy nhất.
+- [task.md](task.md) chỉ trỏ tới bằng mã, qua hai cột `Finding phải đóng` (điều kiện bắt đầu task)
+  và `Đầu ra` (task này đóng finding nào), cộng một bảng **đối chiếu finding → task** ở cuối file đó.
+- Comment trong [Makefile](Makefile) đã đổi sang mã của file này: `F-24` (lint), `F-26` (db-test),
+  `F-30` (test-fe) — trước đó ghi `F-03`/`F-13`/`F-12` theo số cũ của task.md, tra sang đây ra ba
+  finding hoàn toàn khác.
+
+Ánh xạ số cũ của task.md → số ở đây, phòng khi đọc lại commit hoặc ghi chú cũ:
+
+| Số cũ trong task.md | Ở file này |
+|---|---|
+| `F-01` chưa có commit | [F-22](#f-22) |
+| `F-02` chưa có `Makefile` | [F-23](#f-23) |
+| `F-03` chưa có `.golangci.yml` | [F-24](#f-24) |
+| `F-04` cổng fallback compose | [F-14](#f-14) |
+| `F-05` README sai số test | [F-13](#f-13) |
+| `F-08` + `F-09` chưa seed `staff`/`tables` | [F-12](#f-12) *(một finding, không phải hai)* |
+| `F-10` chưa có `internal/service/` | [F-16](#f-16) |
+| `F-11` chưa có `openapi.yaml` | [F-20](#f-20) |
+| `F-12` chưa có `fe/` | [F-30](#f-30) |
+| `F-13` `.down.sql` chưa chạy thử | [F-26](#f-26) |
+| `F-14` log thiếu `request_id` | [F-21](#f-21) + [F-28](#f-28) |
+| `F-15` chưa có backup | [F-27](#f-27) |
+| `F-16` chưa có CI | [F-25](#f-25) |
+| `F-17` chưa có rate limit | [F-21](#f-21) |
+| `F-19` chưa gửi Telegram | [F-19](#f-19) *(trùng số, trùng nghĩa — tình cờ)* |
+
+`F-06`, `F-07`, `F-18` vốn đã trùng cả số lẫn nghĩa ở hai file, nên không cần đổi.
+
+Đây là biến thể của bài học ở [F-04](#f-04) và [F-10](#f-10): **cùng một sự thật ghi ở hai nơi
+thì sớm muộn cũng lệch.** [F-22](#f-22) là ví dụ sống — file này từng ghi 🔴 MỞ trong khi `task.md`
+đã ghi đóng; [F-23](#f-23) lặp lại đúng lỗi đó và chỉ được phát hiện khi dọn hai sổ này.

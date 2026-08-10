@@ -1,0 +1,44 @@
+# .golangci.yml — bộ linter của lane BE. Thước: quality/02-backend.md §1.
+#
+# Định dạng schema v2 (golangci-lint >= 2.0). quality/02 §1 chép bản v1 —
+# xem finding F-34. Cài: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.6.0
+#
+# Chạy qua Makefile, đừng gõ tay:  make lint   (đã nằm trong `make check`)
+
+version: "2"
+
+run:
+  timeout: 3m
+
+issues:
+  # Mặc định golangci-lint cắt còn 3 lần cho mỗi loại cảnh báo và 50 cho mỗi
+  # linter. Cắt như vậy thì "lint xanh" là lời nói dối: lần đầu chạy đã có
+  # đúng 1 chỗ `defer rows.Close()` bị giấu vì trùng loại. Không cắt.
+  max-same-issues: 0
+  max-issues-per-linter: 0
+
+linters:
+  # `standard` = errcheck + govet + ineffassign + staticcheck + unused,
+  # đúng 5 cái đầu trong danh sách ở quality/02 §1.
+  default: standard
+  enable:
+    - gosec # SQL injection, hardcoded credential
+    - sqlclosecheck # rows chưa Close → cạn connection pool
+    - rowserrcheck # bỏ quên rows.Err()
+    - bodyclose # HTTP response body chưa đóng
+    - contextcheck # context không truyền xuống
+
+  settings:
+    errcheck:
+      # BE là nơi giữ tiền: một `err` bỏ quên trong transaction = commit
+      # một transaction đã hỏng. Bắt cả `_ = f()` và type assertion trần.
+      check-type-assertions: true
+      check-blank: true
+
+  exclusions:
+    rules:
+      # Test được phép `defer db.Close()` trần và dựng DSN từ biến môi trường.
+      - path: _test\.go
+        linters:
+          - gosec
+          - errcheck

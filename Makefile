@@ -2,10 +2,9 @@
 #
 # Chỉ cần nhớ một lệnh:  make check
 #
-# `check` hiện gồm: build → vet → test (backend).
+# `check` hiện gồm: build → vet → lint → test (backend).
 # Sẽ được bổ sung dần, đúng thứ tự trong task.md (mã F-xx theo finding.md —
 # sổ finding duy nhất của repo):
-#   T-03  thêm `lint`     (golangci-lint)          — đóng F-24
 #   T-05  thêm `db-test`  (up → down → up → seed)  — đóng F-26
 #   T-23  thêm `test-fe`  (typecheck + npm test)   — đóng F-30
 # Thêm vào đây, KHÔNG viết lại lệnh trong CI: một chỗ định nghĩa, hai nơi dùng.
@@ -18,12 +17,16 @@ COMPOSE := docker compose --env-file .env -f deploy/docker-compose.yml
 # DSN cho test tích hợp (be/internal/store). Không đặt thì các test đó tự bỏ qua.
 TEST_DB_DSN ?=
 
+# `go install` bỏ binary vào $(go env GOPATH)/bin, chỗ đó thường KHÔNG có trong
+# PATH — nên chỉ dựa vào PATH là `make check` đỏ trên máy vừa cài xong.
+GOLANGCI := $(shell command -v golangci-lint 2>/dev/null || echo "$(shell go env GOPATH)/bin/golangci-lint")
+
 ## help: liệt kê các lệnh có sẵn
 help:
 	@grep -E '^## ' $(MAKEFILE_LIST) | sed 's/^## /  make /'
 
 ## check: cổng chính — chạy trước mỗi lần commit/merge
-check: build vet test
+check: build vet lint test
 
 ## build: biên dịch toàn bộ backend
 build:
@@ -53,11 +56,13 @@ fmt:
 tidy:
 	cd be && go mod tidy
 
-## lint: golangci-lint (chưa vào `check` — sẽ gắn ở T-03)
+## lint: golangci-lint theo be/.golangci.yml — đã nằm trong `check`
 lint:
-	@command -v golangci-lint >/dev/null 2>&1 || { \
-		echo "Chưa cài golangci-lint. Xem task T-03 trong task.md."; exit 1; }
-	cd be && golangci-lint run
+	@[ -x "$(GOLANGCI)" ] || { \
+		echo "Chưa cài golangci-lint. Cài đúng một lệnh:"; \
+		echo "  go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.6.0"; \
+		exit 1; }
+	cd be && "$(GOLANGCI)" run
 
 ## up: bật MySQL + migrate + backend
 up:

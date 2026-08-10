@@ -173,7 +173,7 @@ func (s *Store) loadCategories(ctx context.Context) ([]menu.Category, error) {
 	if err != nil {
 		return nil, fmt.Errorf("đọc categories: %w", err)
 	}
-	defer rows.Close()
+	defer rows.Close() //nolint:errcheck // Close trả đúng lỗi mà rows.Err() bên dưới đã bắt
 
 	var out []menu.Category
 	for rows.Next() {
@@ -195,7 +195,7 @@ func (s *Store) loadProducts(ctx context.Context) ([]menu.Product, error) {
 	if err != nil {
 		return nil, fmt.Errorf("đọc products: %w", err)
 	}
-	defer rows.Close()
+	defer rows.Close() //nolint:errcheck // Close trả đúng lỗi mà rows.Err() bên dưới đã bắt
 
 	var out []menu.Product
 	for rows.Next() {
@@ -221,7 +221,7 @@ func (s *Store) attachOptions(ctx context.Context, byID map[int64]*menu.Product)
 	if err != nil {
 		return fmt.Errorf("đọc product_option_groups: %w", err)
 	}
-	defer groupRows.Close()
+	defer groupRows.Close() //nolint:errcheck // Close trả đúng lỗi mà groupRows.Err() bên dưới đã bắt
 
 	// Giữ mỗi group ở một struct cấp phát riêng. KHÔNG lưu con trỏ trỏ vào
 	// phần tử của slice: lần append sau sẽ cấp phát lại mảng và con trỏ cũ
@@ -262,7 +262,7 @@ func (s *Store) attachOptions(ctx context.Context, byID map[int64]*menu.Product)
 	if err != nil {
 		return fmt.Errorf("đọc product_options: %w", err)
 	}
-	defer optRows.Close()
+	defer optRows.Close() //nolint:errcheck // Close trả đúng lỗi mà optRows.Err() bên dưới đã bắt
 
 	for optRows.Next() {
 		var o menu.Option
@@ -298,7 +298,7 @@ func (s *Store) attachComponents(ctx context.Context, byID map[int64]*menu.Produ
 	if err != nil {
 		return fmt.Errorf("đọc product_components: %w", err)
 	}
-	defer rows.Close()
+	defer rows.Close() //nolint:errcheck // Close trả đúng lỗi mà rows.Err() bên dưới đã bắt
 
 	for rows.Next() {
 		var comboID int64
@@ -321,7 +321,7 @@ func (s *Store) attachStations(ctx context.Context, byID map[int64]*menu.Product
 	if err != nil {
 		return fmt.Errorf("đọc product_stations: %w", err)
 	}
-	defer rows.Close()
+	defer rows.Close() //nolint:errcheck // Close trả đúng lỗi mà rows.Err() bên dưới đã bắt
 
 	stations := map[int64][]string{}
 	for rows.Next() {

@@ -37,7 +37,13 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	defer db.Close()
+	defer func() {
+		// Đóng lỗi lúc tắt máy vẫn phải thấy trong log: nó thường là dấu hiệu
+		// còn transaction chưa kết thúc, không phải chuyện vô hại.
+		if err := db.Close(); err != nil {
+			log.Printf("đóng kết nối MySQL: %v", err)
+		}
+	}()
 
 	if cfg.IsProduction() {
 		gin.SetMode(gin.ReleaseMode)
@@ -113,7 +119,7 @@ func openDB(dsn string) (*sql.DB, error) {
 		log.Printf("chờ MySQL (lần %d/15): %v", i, lastErr)
 		time.Sleep(2 * time.Second)
 	}
-	db.Close()
+	db.Close() //nolint:errcheck,gosec // đang trả lastErr của ping; lỗi đóng không thêm thông tin
 	return nil, lastErr
 }
 

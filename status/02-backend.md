@@ -1,6 +1,6 @@
 # Trạng thái — Backend (Go + Gin)
 
-> Cập nhật 2026-08-10 · Nguồn: [be/](../be/) · Go 1.25, Gin v1.12, go-sql-driver/mysql v1.10
+> Cập nhật 2026-08-11 · Nguồn: [be/](../be/) · Go 1.25, Gin v1.12, go-sql-driver/mysql v1.10
 
 **Tóm tắt: ~20%.** Phần *khó nhất về nghiệp vụ* (công thức giá) đã xong và có test dày.
 Phần *nhiều việc nhất* (đặt đơn, POS, auth, admin) chưa bắt đầu.
@@ -49,12 +49,16 @@ nghiệp vụ — mọi phép tính tiền nằm ở package menu"*, và code gi
 - `PriceRange` tính khoảng giá cho thẻ menu, **tính riêng theo từng nhân** để không ra
   mức giá không tồn tại trên thực đơn.
 
-### Test — đã chạy, pass
+### Test + lint — đã chạy, pass
 
 ```
-go build ./...   → OK
-go test ./...    → ok banhcuon/internal/menu ; ok banhcuon/internal/store
+make check   → build → vet → lint → test, EXIT=0
 ```
+
+Lint đã bật từ 2026-08-11 ([T-03](../task.md), đóng [F-24](../finding.md#f-24)):
+[be/.golangci.yml](../be/.golangci.yml) schema v2, 10 linter, `0 issues.`
+Đếm test bằng lệnh, đừng chép số vào đây ([F-13](../finding.md#f-13)):
+`cd be && go test ./... -v 2>&1 | grep -c '^=== RUN'`.
 
 - **13 hàm test / 32 case pass** trong [pricing_test.go](../be/internal/menu/pricing_test.go),
   gồm `TestBangGiaChinhThuc` với 15 case đối chiếu **bảng giá thật của quán**.

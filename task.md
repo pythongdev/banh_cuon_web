@@ -15,20 +15,21 @@
 
 ```
 ┌──────────────────────────────────────────────────────────────────┐
-│  T-03  `.golangci.yml` + sửa hết cảnh báo                        │
-│  T-02 XONG: có Makefile, `make check` = build → vet → test,      │
-│  chạy xanh. Nhưng `check` CHƯA có lint — `lint` là target rời,   │
-│  thiếu golangci-lint thì báo lỗi rõ ràng.                        │
-│  Finding phải đóng: F-23 ✅ (Makefile, đóng 2026-08-10)          │
-│  Mất: ~1 giờ (1.146 dòng code chưa từng qua linter)              │
+│  T-41  Đưa bản vá F-01 vào git — nó đang KHÔNG ở trong lịch sử   │
+│  T-03 XONG: `make check` = build → vet → lint → test, EXIT=0.    │
+│  Nhưng `git ls-files be/migrations/` không có `000004_*.sql`:    │
+│  migration + test đóng lỗi mất tiền nặng nhất repo vẫn là `??`.  │
+│  Finding phải đóng: F-35 🟠 (mở 2026-08-11)                      │
+│  Mất: ~20 phút, và nó rẻ hơn mọi task khác đang chờ              │
 └──────────────────────────────────────────────────────────────────┘
 ```
 
-**T-36 (vá `open_key`) đã xong** — [F-01](finding.md#f-01) và [F-10](finding.md#f-10) đóng ngày
-2026-08-10 bằng migration `000004` + test hồi quy. Lỗi mất tiền nặng nhất trong repo đã ra khỏi
-đường găng; T-18/T-20 (QR bàn, POS) không còn bị nó chặn.
+**T-03 (lint) đã xong** — [F-24](finding.md#f-24) đóng 2026-08-11. Lần chạy đầu ra 7 cảnh báo,
+tất cả là `err` bỏ quên ở `Close()`, đã sửa hết. Hai finding mới mở từ chính lần chạy đó:
+[F-34](finding.md#f-34) (thước `quality/02` chép config schema v1) → `T-40`, và
+[F-35](finding.md#f-35) (bản vá F-01 chưa vào git) → `T-41`.
 
-Ba task nền còn lại (T-04 → T-06) phải xong **trước khi viết dòng code nghiệp vụ nào**,
+Hai task nền còn lại (T-04, T-05) rồi mới tới T-06, phải xong **trước khi viết dòng code nghiệp vụ nào**,
 vì [quality/](quality/README.md) lấy `make check` làm cổng chất lượng duy nhất.
 
 ---
@@ -59,11 +60,13 @@ của chúng nằm ở [finding.md](finding.md) — file này **chỉ trỏ tớ
 |---|------|-----------|----------------|-------------------|------------------------|
 | ~~**T-01**~~ ✅ | `git commit` mốc hiện tại | [04](status/04-devops.md#thứ-tự-nên-làm) | — | — | `git log --oneline` ra ≥ 1 dòng → **đã đóng [F-22](finding.md#f-22)** (2026-08-10, `b5a7e21`). Còn nợ: **chưa có remote** — 2 commit cùng một ổ cứng thì chưa chống được mất dữ liệu |
 | ~~**T-02**~~ ✅ | `Makefile`: `check = go build && go vet && go test -race` | [quality/04 §1](quality/04-devops.md) · [04](status/04-devops.md#chưa-có) | T-01 | — | `make check` xanh, `make help` liệt kê 14 target → đóng **[F-23](finding.md#f-23)** (2026-08-10) |
-| **T-03** | `.golangci.yml` + sửa hết cảnh báo trên 1.146 dòng | [quality/02](quality/02-backend.md) | T-02 | [F-23](finding.md#f-23) ✅ | `make check` gồm cả lint, vẫn xanh → đóng **[F-24](finding.md#f-24)** |
+| ~~**T-03**~~ ✅ | `.golangci.yml` + sửa hết cảnh báo | [quality/02](quality/02-backend.md) | T-02 | [F-23](finding.md#f-23) ✅ | `make lint` 7 issues → `0 issues.`; `make check` = build → vet → lint → test, EXIT=0 → đóng **[F-24](finding.md#f-24)** (2026-08-11, `783bbe2`) |
 | ~~**T-36**~~ ✅ | **Migration `000004_fix_open_key`**: `IF(status IN ('open','billing'), table_id, NULL)` + `.down.sql` + comment "ĐỪNG COPY" ở migration 2 + ba tài liệu về **một bản duy nhất** | [finding.md F-01](finding.md#f-01) | T-02 | — | Test `TestOpenKeyChanPhienThuHaiKhiBanDangBilling` PASS trên schema mới và **FAIL trên schema cũ**; `SHOW CREATE TABLE` ra `in ('open','billing')` → đóng **[F-01](finding.md#f-01)**, **[F-10](finding.md#f-10)** (2026-08-10). Phần đồng thời vẫn là [F-18](finding.md#f-18) ở T-21 |
 | **T-04** | Dọn tài liệu một commit: bỏ hẳn fallback cổng compose (`${VAR:?...}`), sửa số test trong README, sửa index đề xuất trong `quality/01` cho khớp migration | [finding.md F-14](finding.md#f-14) · [04](status/04-devops.md#lỗi-lệch-cần-sửa) | — | — | `docker compose up` thiếu `--env-file` → **dừng ngay kèm câu tiếng Việt**, không lên sai cổng → đóng **[F-14](finding.md#f-14)**, **[F-13](finding.md#f-13)**, **[F-11](finding.md#f-11)** |
 | **T-05** | `make db-test`: `up → down -all → up → seed → assert 8 món` | [quality/04](quality/04-devops.md) · [01](status/01-database.md#chưa-có) | T-02, T-36 ✅ | [F-23](finding.md#f-23) ✅ | Lệnh chạy trọn vòng, xanh → đóng **[F-26](finding.md#f-26)** |
 | **T-06** | Đẩy repo lên remote riêng tư + CI GitHub Actions gọi **đúng** `make check` | [quality/04 §3](quality/04-devops.md) | T-03, T-05 | [F-23](finding.md#f-23) ✅, [F-24](finding.md#f-24) | Push lên → CI xanh → đóng **[F-25](finding.md#f-25)**, và đóng nốt phần "chưa có remote" còn nợ của [F-22](finding.md#f-22) |
+| **T-41** 🔺 | **Đưa bản vá F-01 vào git**: `000004_fix_open_key.{up,down}.sql` + `session_openkey_integration_test.go` + 5 file luật lane, commit theo từng lane (`git add` đường dẫn cụ thể) | [finding.md F-35](finding.md#f-35) | — | — | `git ls-files be/migrations/000004_fix_open_key.up.sql` ra 1 dòng; `git status --short` không còn `??` cho nhóm file đó → đóng **[F-35](finding.md#f-35)** |
+| **T-40** | Thay khối YAML `.golangci.yml` chép trong `quality/02 §1` bằng **link** tới `be/.golangci.yml` + lý do chọn bộ linter | [finding.md F-34](finding.md#f-34) | T-03 ✅ | — | `grep -c "linters-settings" quality/02-backend.md` = 0 → đóng **[F-34](finding.md#f-34)** |
 | **T-39** | Sửa **1 dòng** lý do "tự nạp" ở `project_preparation/AGENTS.md:7` — autoload `AGENTS.md` là hành vi của Codex/Cursor, **không** của Claude Code; lý do thật là định tuyến §1 | [finding.md F-33](finding.md#f-33) | — | — | `grep -n "tự nạp" project_preparation/AGENTS.md` ra đúng 1 hit đã sửa; `strings -a <claude.exe> \| grep -ic 'agents\.md'` = 4, cả 4 trong prompt `/init` → đóng **[F-33](finding.md#f-33)** |
 
 ### Giai đoạn 1 — Backend đặt đơn (mảnh khoá lớn nhất)
@@ -132,7 +135,7 @@ của chúng nằm ở [finding.md](finding.md) — file này **chỉ trỏ tớ
 
 ```
 T-01 commit ✅
-  └─ T-02 Makefile ✅ ─┬─ T-03 lint ────────────┐
+  └─ T-02 Makefile ✅ ─┬─ T-03 lint ✅ ─────────┐
                        ├─ T-36 vá open_key ✅ ┐ │
                        ├─ T-05 db-test ←──────┘ │
                        └───────────────────────┴─ T-06 remote + CI ───────── T-34 rollback
@@ -182,7 +185,7 @@ Bảng nghịch đảo, để mở [finding.md](finding.md) ra là biết ai đ�
 | [F-21](finding.md#f-21) | **T-12** (`request_id`) + **T-19** (rate limit) |
 | [F-22](finding.md#f-22) ✅ | **T-01** — còn phần remote ở **T-06** |
 | [F-23](finding.md#f-23) ✅ | **T-02** ✅ 2026-08-10 |
-| [F-24](finding.md#f-24) | **T-03** |
+| [F-24](finding.md#f-24) ✅ | **T-03** ✅ 2026-08-11 |
 | [F-25](finding.md#f-25) | **T-06** |
 | [F-26](finding.md#f-26) | **T-05** |
 | [F-27](finding.md#f-27) 🔴 | **T-33** |
@@ -193,6 +196,8 @@ Bảng nghịch đảo, để mở [finding.md](finding.md) ra là biết ai đ�
 | [F-32](finding.md#f-32) | **T-29** |
 | [F-04](finding.md#f-04) ✅ ĐÓNG | — (hệ quả "báo cáo cộng cả 2 nguồn `payments`" nằm ở **T-29**) |
 | [F-33](finding.md#f-33) | **T-39** |
+| [F-34](finding.md#f-34) | **T-40** |
+| [F-35](finding.md#f-35) | **T-41** |
 
 ---
 

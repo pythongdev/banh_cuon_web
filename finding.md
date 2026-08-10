@@ -43,7 +43,8 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-18](#f-18) | 🟠 | Chưa có test đồng thời chứng minh `open_key` chặn thật | BE | 🔓 MỞ | Nghiệm thu F-01 |
 | [F-20](#f-20) | 🟠 | Chưa có `openapi.yaml` | BE/FE | 🔓 MỞ | Sinh type FE |
 | [F-23](#f-23) | 🟠 | Chưa có `Makefile` — `make check` không tồn tại | DevOps | ✅ ĐÓNG | — |
-| [F-24](#f-24) | 🟠 | Chưa có `.golangci.yml`, chưa lint lần nào | DevOps | 🔓 MỞ | — |
+| [F-24](#f-24) | 🟠 | Chưa có `.golangci.yml`, chưa lint lần nào | DevOps | ✅ ĐÓNG | — |
+| [F-35](#f-35) | 🟠 | Migration + test đóng [F-01](#f-01) **chưa vào git**, chỉ nằm trên working tree | DevOps | 🔓 MỞ | Mất bản vá lỗi mất tiền nếu dọn nhầm |
 | [F-25](#f-25) | 🟠 | Chưa có CI | DevOps | 🔓 MỞ | — |
 | [F-26](#f-26) | 🟠 | `.down.sql` viết rồi nhưng **chưa từng chạy thử** | DevOps | 🔓 MỞ | Rollback migration |
 | [F-30](#f-30) | 🟠 | Frontend 0% — chưa có thư mục `fe/` | FE | 🔓 MỞ | Toàn bộ trải nghiệm khách |
@@ -58,17 +59,17 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-29](#f-29) | 🟡 | Build tại chỗ, không tag theo git SHA → không rollback 30s | DevOps | 🔓 MỞ | Quy trình deploy |
 | [F-31](#f-31) | 🟡 | Ràng buộc UI đã chốt là **nghiệp vụ**, dễ bị coi là gu thẩm mỹ | FE | 🔓 MỞ | Trang `menu/[slug]` |
 | [F-33](#f-33) | 🟡 | `AGENTS.md` được khai là "tự nạp" — Claude Code 2.1.131 **không** nạp tên file đó | Tài liệu | 🔓 MỞ | Mọi quyết định dựa trên "luật lane tự vào context" |
+| [F-34](#f-34) | 🟡 | [quality/02 §1](quality/02-backend.md) chép mẫu `.golangci.yml` **schema v1**, file thật là v2 | Tài liệu | 🔓 MỞ | Ai chép theo thước sẽ được config linter không chạy |
 | [F-09](#f-09) | 🟢 | Múi giờ đã đúng — giữ test case `23:30 UTC` | Thiết kế | 🔓 MỞ | — |
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | Nội dung | 🔓 MỞ | Trang thanh toán VietQR |
 | [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | Tài liệu | ✅ ĐÓNG | — |
 
-**Đếm:** `grep -c '^| \[F-' finding.md` — 3 🔴, 16 🟠, 12 🟡, 2 🟢. Đã đóng **5**
-([F-01](#f-01), [F-04](#f-04), [F-10](#f-10), [F-22](#f-22), [F-23](#f-23)). Còn **2 🔴 mở**: [F-27](#f-27) backup — và
-[F-02](#f-02) tuy 🟠 nhưng cùng họ "tiền sai" với F-01.
+**Đếm:** `grep -c '^| \[F-' finding.md` cho tổng; `grep -c '✅ ĐÓNG' finding.md` cho số đã đóng.
+Còn **2 🔴 mở**: [F-27](#f-27) backup — và [F-02](#f-02) tuy 🟠 nhưng cùng họ "tiền sai" với F-01.
 
-*Lần cập nhật gần nhất (S6, 2026-08-10): đóng [F-01](#f-01) bằng migration `000004` + test hồi quy,
-đóng [F-10](#f-10) kèm theo. Lỗi 🔴 mất tiền duy nhất nằm trong code đã hết —
-ưu tiên tiếp theo là [F-23](#f-23)/[F-24](#f-24) rồi [F-12](#f-12).*
+*Lần cập nhật gần nhất (S8, 2026-08-11): đóng [F-24](#f-24) bằng `be/.golangci.yml` + `make check`
+đã gồm `lint`. Mở [F-34](#f-34) (thước quality/02 chép schema v1) và [F-35](#f-35) (bản vá F-01 chưa vào git).
+Ưu tiên tiếp theo: [F-35](#f-35) rồi [F-12](#f-12).*
 
 ---
 
@@ -341,6 +342,48 @@ kèm lại bảng đo ở trên.
 
 ---
 
+### F-34
+**🟡 [quality/02 §1](quality/02-backend.md) chép mẫu `.golangci.yml` theo schema v1, file thật là v2** *(S8, 2026-08-11)*
+
+Thước ghi một khối YAML dùng `linters.enable` + `linters-settings` + `issues.exclude-rules` — đó là
+schema **v1**. golangci-lint từ `2.0` bắt buộc `version: "2"` và đổi chỗ: `linters.settings`,
+`linters.exclusions.rules`. Chép nguyên khối trong thước vào máy có bản v2 ⇒ lỗi schema, không chạy được.
+
+Thước cũng thiếu hai dòng mà lần chạy đầu chứng minh là bắt buộc: `issues.max-same-issues: 0` +
+`max-issues-per-linter: 0`. Không có chúng thì báo cáo bị cắt còn 3 lần mỗi loại và "lint xanh" không
+còn nghĩa là "hết cảnh báo" (chi tiết ở [F-24](#f-24)).
+
+Cùng một họ với [F-04](#f-04)/[F-10](#f-10): **sự thật ghi ở hai nơi thì sớm muộn cũng lệch.** Cách chữa
+gốc là thước **trỏ** sang `be/.golangci.yml` chứ đừng chép lại nội dung nó (§2.1).
+
+**Đóng bằng** (`T-40`, lane NON-CODE): thay khối YAML trong quality/02 §1 bằng link tới
+[be/.golangci.yml](be/.golangci.yml) + một câu giải thích *vì sao* chọn bộ linter đó. Biên nhận:
+`grep -c "linters-settings" quality/02-backend.md` = 0.
+
+---
+
+### F-35
+**🟠 Bản vá đóng [F-01](#f-01) chưa vào git — chỉ nằm trên working tree** *(S8, 2026-08-11)*
+
+`git ls-files be/migrations/` không có `000004_fix_open_key.up.sql` / `.down.sql`, và
+`be/internal/store/session_openkey_integration_test.go` cũng chưa được theo dõi. Cả ba đang là `??`
+trong `git status --short`.
+
+Nghĩa là: finding này ghi F-01 **✅ ĐÓNG**, nhưng thứ đóng nó không có trong lịch sử repo. Một
+`git clean -fd`, một lần clone sang máy khác, hay đúng cái ổ cứng này hỏng ([F-22](#f-22) còn nợ phần
+remote) là **lỗi mất tiền nặng nhất repo quay lại**, trong khi tài liệu vẫn ghi đã vá. Đây chính là
+kiểu lệch "tài liệu nói đã sửa mà code chưa" mà [CLAUDE.md §2.2](CLAUDE.md) bắt mở lại finding —
+lần này lệch không phải ở code mà ở **chỗ code được lưu**.
+
+Cùng cảnh: `be/AGENTS.md`, `be/migrations/AGENTS.md`, `deploy/AGENTS.md`,
+`project_preparation/AGENTS.md`, `CLAUDE.md` — toàn bộ luật lane cũng chưa vào git.
+
+**Đóng bằng** (`T-41`, lane DevOps): commit từng nhóm file theo lane (`git add` đường dẫn cụ thể,
+không `-A`). Biên nhận: `git ls-files be/migrations/000004_fix_open_key.up.sql` ra đúng 1 dòng và
+`git status --short | grep -c '^??'` = 0 cho các file kể trên.
+
+---
+
 ## C. Backend
 
 ### F-16
@@ -442,12 +485,35 @@ Tiêu chuẩn chưa thực thi được thì chưa tính là có.
 Target `up`/`down`/`logs`/`ps` đã nhúng sẵn `--env-file .env` nên ai dùng `make up` không dính [F-14](#f-14).
 
 ### F-24
-**🟠 Chưa có `.golangci.yml`, chưa lint lần nào** *(S3)*
+**🟠 Chưa có `.golangci.yml`, chưa lint lần nào — ✅ ĐÓNG 2026-08-11**
+
+*Nguồn: S3 phát hiện · S8 vá và nghiệm thu (T-03).*
 
 Code đã có sẵn `//nolint:errcheck` viết chờ linter mà linter chưa chạy bao giờ. Chạy lần đầu lúc code còn ít
-(1.146 dòng) là rẻ nhất. Bộ linter tối thiểu: `errcheck`, `govet`, `staticcheck`, `gosec`, `sqlclosecheck`,
+là rẻ nhất. Bộ linter tối thiểu: `errcheck`, `govet`, `staticcheck`, `gosec`, `sqlclosecheck`,
 `rowserrcheck`, `bodyclose`, `contextcheck` — `errcheck` một mình bắt hết chỗ bỏ quên `err`, mà một `err`
 bị bỏ quên trong transaction nghĩa là commit một transaction đã hỏng.
+
+**Đã đóng bằng:**
+1. [be/.golangci.yml](be/.golangci.yml) — đủ 10 linter trên, `errcheck` bật `check-type-assertions`
+   + `check-blank`. Đặt ở `be/` chứ không phải gốc repo, đúng như [quality/02 §1](quality/02-backend.md)
+   chỉ định (nhưng **schema v2**, không phải v1 như bản chép trong thước — [F-34](#f-34)).
+2. [Makefile](Makefile): `check = build → vet → lint → test`. `lint` tự tìm binary ở
+   `$(go env GOPATH)/bin` vì `go install` bỏ nó ở chỗ không nằm trong `PATH` — chỉ dựa vào `PATH`
+   thì `make check` đỏ ngay trên máy vừa cài xong.
+3. Bảy cảnh báo lần chạy đầu, **tất cả** là `err` bị bỏ quên ở `Close()`:
+   `cmd/server/main.go` 2 chỗ, `internal/store/store.go` 5 chỗ. `db.Close()` lúc tắt máy nay
+   **ghi log** nếu lỗi (đóng lỗi thường nghĩa là còn transaction chưa kết thúc); 6 chỗ
+   `defer rows.Close()` để `//nolint:errcheck` kèm lý do — `Close` trả đúng lỗi mà `rows.Err()`
+   ngay dưới đã bắt.
+
+**Bẫy đã trả giá ngay trong lần chạy đầu:** golangci-lint mặc định cắt còn **3 lần cho mỗi loại
+cảnh báo** (`max-same-issues`), nên lần chạy đầu báo 5 chỗ `rows.Close` trong khi thật ra có 6 —
+[store.go:324](be/internal/store/store.go) bị giấu. "Sửa hết cảnh báo" dựa trên một báo cáo bị cắt
+là lời nói dối. Config đã tắt cả `max-same-issues` lẫn `max-issues-per-linter`.
+
+**Kiểm chứng:** `make lint` — 7 issues trên commit `d02035e`, `0 issues.` trên `783bbe2`;
+`make check` EXIT=0.
 
 ### F-25
 **🟠 Chưa có CI** *(S3)* — không có gì chặn code hỏng vào nhánh chính. CI phải gọi đúng `make check`: một chỗ định nghĩa, hai nơi dùng.

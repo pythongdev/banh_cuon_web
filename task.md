@@ -14,12 +14,12 @@
 
 ```
 ┌──────────────────────────────────────────────────────────────────┐
-│  T-02  Makefile — `make check`                                   │
-│  T-01 XONG: 37 file đã nằm trong git (`b5a7e21`), F-01 ĐÓNG.     │
-│  Giờ `make check` được nhắc khắp quality/ nhưng file chưa tồn    │
-│  tại — chưa có cổng chất lượng nào cả.                           │
-│  Finding phải đóng trước: F-01 ✅                                │
-│  Mất: ~20 phút                                                   │
+│  T-03  `.golangci.yml` + sửa hết cảnh báo                        │
+│  T-02 XONG: có Makefile, `make check` = build → vet → test,      │
+│  chạy xanh. F-02 ĐÓNG. Nhưng `check` CHƯA có lint — `lint` là    │
+│  target rời, thiếu golangci-lint thì báo lỗi rõ ràng.            │
+│  Finding phải đóng trước: F-02 ✅                                │
+│  Mất: ~1 giờ (1.146 dòng code chưa từng qua linter)              │
 └──────────────────────────────────────────────────────────────────┘
 ```
 
@@ -36,7 +36,7 @@ Finding = **thứ đã biết là sai/thiếu, chặn việc khác**. Task nào 
 | ID | Finding | Nguồn | Mức | Đóng khi |
 |----|---------|-------|-----|----------|
 | **F-01** | Repo chưa có commit nào (`git log` báo *does not have any commits yet*) | [status/04](status/04-devops.md#chưa-có) | ✅ ĐÓNG (2026-08-10, `b5a7e21`) | `git log --oneline` ra ≥ 1 dòng — 37 file đã vào git; message commit là `sdfg`, xấu nhưng **không rewrite** vì đó là gốc lịch sử |
-| **F-02** | Không có `Makefile` — `make check` được nhắc khắp [quality/](quality/README.md) nhưng không tồn tại | [status/04](status/04-devops.md#chưa-có) | 🔴 Chặn | `make check` chạy được và xanh |
+| **F-02** | Không có `Makefile` — `make check` được nhắc khắp [quality/](quality/README.md) nhưng không tồn tại | [status/04](status/04-devops.md#chưa-có) | ✅ ĐÓNG (2026-08-10) | `make check` chạy được và xanh — [Makefile](Makefile) ở gốc repo, `check = build → vet → test -race`. **Chưa gồm** `lint` (T-03), `db-test` (T-05), `test-fe` (T-23); mỗi task đó gắn thêm một bước vào `check` |
 | **F-03** | Không có `.golangci.yml`; code đã viết sẵn `//nolint:errcheck` chờ linter chưa từng chạy | [status/04](status/04-devops.md#chưa-có) | 🟠 Cao | `golangci-lint run` sạch, gắn vào `make check` |
 | **F-04** | Cổng fallback compose là `3308`/`8081`, trong khi `.env` và README dùng `3306`/`8080` | [status/04](status/04-devops.md#lỗi-lệch-cần-sửa) | 🟡 Vừa | Fallback trong [docker-compose.yml](deploy/docker-compose.yml) khớp README, hoặc bỏ hẳn fallback |
 | **F-05** | README ghi "26 unit test", thực tế **32 case** pass | [status/README](status/README.md#hai-điểm-lệch-nhỏ-giữa-tài-liệu-và-thực-tế) | 🟢 Thấp | Sửa số trong [README.md](README.md) |
@@ -69,7 +69,7 @@ Cột **Finding phải đóng** là điều kiện tiên quyết: còn finding n
 | # | Task | Kế hoạch | Trạng thái hiện tại | Finding phải đóng | Đầu ra kiểm chứng được |
 |---|------|----------|---------------------|-------------------|------------------------|
 | ~~**T-01**~~ ✅ | `git commit` mốc hiện tại | — | [04](status/04-devops.md#thứ-tự-nên-làm) | — | `git log --oneline` ra 1 dòng → **đã đóng F-01** (2026-08-10) |
-| **T-02** | `Makefile`: `check = go build && go vet && go test` | [quality/04 §1](quality/04-devops.md) | [04](status/04-devops.md#chưa-có) | F-01 | `make check` xanh → đóng **F-02** |
+| ~~**T-02**~~ ✅ | `Makefile`: `check = go build && go vet && go test` | [quality/04 §1](quality/04-devops.md) | [04](status/04-devops.md#chưa-có) | F-01 ✅ | `make check` xanh → **đã đóng F-02** (2026-08-10). `make help` liệt kê 14 target |
 | **T-03** | `.golangci.yml` + sửa hết cảnh báo trên 1.146 dòng | [quality/02](quality/02-backend.md) | [04](status/04-devops.md#chưa-có) | F-02 | `make check` gồm cả lint, vẫn xanh → đóng **F-03** |
 | **T-04** | Sửa cổng fallback compose về `3306`/`8080` | — | [04](status/04-devops.md#lỗi-lệch-cần-sửa) | F-01 | `docker compose up` **không** `--env-file` vẫn ra đúng cổng README → đóng **F-04**, **F-05** |
 | **T-05** | `make db-test`: `up → down → up → seed` | [quality/04](quality/04-devops.md) | [01](status/01-database.md#chưa-có) | F-02 | Lệnh chạy trọn vòng, xanh → đóng **F-13** |

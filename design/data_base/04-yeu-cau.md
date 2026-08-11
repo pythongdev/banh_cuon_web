@@ -1,7 +1,11 @@
-# AGENTS.md — lane DB
+# 04 — Yêu cầu khi làm việc với Database (AGENTS.md của lane DB)
 
-> Cập nhật **2026-08-10**. Luật chung ở [/CLAUDE.md](../../CLAUDE.md) — không chép về đây.
-> Thước: [quality/01-database.md](../../quality/01-database.md) · Ảnh chụp: [status/01-database.md](../../status/01-database.md)
+> Cập nhật **2026-08-12** · Lane sở hữu: **DB** · Dời từ `be/migrations/AGENTS.md` (`git log --follow`).
+> Luật chung ở [/CLAUDE.md](../../CLAUDE.md) — không chép về đây.
+> Sự thật DB khác: [thiết kế](01-thiet-ke.md) · [luật](02-luat.md) · [hiện trạng](03-hien-trang.md).
+
+**Chạm bất kỳ file nào trong `be/migrations/` thì nạp file này trước.** Nó là gói bắt buộc của
+lane DB ở [CLAUDE.md §1](../../CLAUDE.md).
 
 ## Biên nhận của lane này
 
@@ -25,7 +29,7 @@ Tới lúc đó, vòng down/up phải chạy tay và **dán output** vào biên 
 6. **Múi giờ `Asia/Ho_Chi_Minh`** ở cả MySQL và Go — quán bán 06:00–11:00, lệch múi giờ là hỏng
    toàn bộ logic mở/đóng cửa. Test biên `23:30 UTC` (`F-09`) phải giữ.
 7. **Sửa `seed.sql` là sửa giá thật.** Đổi `base_price`/`price_delta` ⇒ cập nhật bảng test ở
-   [be/internal/menu/pricing_test.go](../internal/menu/pricing_test.go) trong cùng commit.
+   [be/internal/menu/pricing_test.go](../../be/internal/menu/pricing_test.go) trong cùng commit.
 8. Migration trên DB thật: backup trước · chạy sau 11h · bảng lớn dùng `ALGORITHM=INPLACE`.
 
 ## Bẫy đã trả giá

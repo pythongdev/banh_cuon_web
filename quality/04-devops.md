@@ -1,6 +1,6 @@
 # 04 — Chất lượng DevOps (Docker + CI + VPS)
 
-> Liên quan: [step.md — Bước 5, 6, 7](../step.md), [01-database.md](01-database.md)
+> Liên quan: [step.md — Bước 5, 6, 7](../step.md), [design/data_base/02-luat.md](../design/data_base/02-luat.md)
 
 Mục tiêu không phải "hạ tầng đẹp". Mục tiêu là: **7h30 sáng quán đông, có sự cố, bạn biết trong 1 phút và quay lại bản cũ trong 30 giây.**
 

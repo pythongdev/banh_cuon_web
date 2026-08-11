@@ -1,6 +1,8 @@
-# Trạng thái — Database
+# 03 — Hiện trạng Database
 
-> Cập nhật 2026-08-11 · Nguồn: [be/migrations/](../be/migrations/)
+> Cập nhật **2026-08-12** · Lane sở hữu: **DB** · Dời từ `status/01-database.md` (`git log --follow`).
+> Nguồn sự thật: [be/migrations/](../../be/migrations/) — **code thắng file này khi lệch** ([CLAUDE.md §2](../../CLAUDE.md)).
+> Sự thật DB khác: [thiết kế](01-thiet-ke.md) · [luật](02-luat.md) · [yêu cầu khi làm việc](04-yeu-cau.md).
 
 **Tóm tắt: đây là phần hoàn thiện nhất của project (~90%).** Toàn bộ mô hình dữ liệu
 cho cả 4 luồng (web, QR bàn, POS, bếp) đã dựng xong và chạy được, kể cả những bảng mà
@@ -12,10 +14,10 @@ backend chưa hề dùng tới.
 
 | File | Bảng | Dòng |
 |------|------|------|
-| [000001_menu.up.sql](../be/migrations/000001_menu.up.sql) | `categories`, `products`, `product_option_groups`, `product_options`, `product_components`, `product_stations` | 81 |
-| [000002_tables_staff.up.sql](../be/migrations/000002_tables_staff.up.sql) | `tables`, `staff`, `table_sessions` | 45 |
-| [000003_orders.up.sql](../be/migrations/000003_orders.up.sql) | `orders`, `order_items`, `order_item_options`, `order_tasks`, `payments`, `order_status_history`, `store_settings` | 129 |
-| [000004_fix_open_key.up.sql](../be/migrations/000004_fix_open_key.up.sql) | *(không thêm bảng)* — vá [F-01](../finding.md#f-01): `open_key` tính cả `billing` | 30 |
+| [000001_menu.up.sql](../../be/migrations/000001_menu.up.sql) | `categories`, `products`, `product_option_groups`, `product_options`, `product_components`, `product_stations` | 81 |
+| [000002_tables_staff.up.sql](../../be/migrations/000002_tables_staff.up.sql) | `tables`, `staff`, `table_sessions` | 45 |
+| [000003_orders.up.sql](../../be/migrations/000003_orders.up.sql) | `orders`, `order_items`, `order_item_options`, `order_tasks`, `payments`, `order_status_history`, `store_settings` | 129 |
+| [000004_fix_open_key.up.sql](../../be/migrations/000004_fix_open_key.up.sql) | *(không thêm bảng)* — vá [F-01](../../finding.md#f-01): `open_key` tính cả `billing` | 30 |
 
 **Tổng 16 bảng** (`grep -h 'CREATE TABLE' be/migrations/*.up.sql | wc -l`).
 Tất cả `ENGINE=InnoDB`, `utf8mb4_unicode_ci`.
@@ -28,10 +30,10 @@ Tất cả `ENGINE=InnoDB`, `utf8mb4_unicode_ci`.
 
 | Ràng buộc | Ở đâu | Chặn được gì |
 |---|---|---|
-| `open_key` generated column + `UNIQUE uq_session_one_open` | [000004](../be/migrations/000004_fix_open_key.up.sql) *(thay bản cũ ở [000002:38](../be/migrations/000002_tables_staff.up.sql#L38))* | **Mỗi bàn tối đa 1 phiên chưa thanh toán xong** (`open` **hoặc** `billing`) — chặn race hai máy cùng mở phiên một bàn, và chặn cả việc gọi thêm món lúc quầy đang tính tiền |
-| `chk_order_dinein` | [000003:24-27](../be/migrations/000003_orders.up.sql#L24-L27) | Đơn `dine_in` bắt buộc có `table_session_id`; đơn ship/pickup bắt buộc có `customer_phone` |
-| `chk_pay_target` | [000003:93-95](../be/migrations/000003_orders.up.sql#L93-L95) | Một payment trỏ **đúng một** đích: hoặc `order_id`, hoặc `table_session_id` |
-| `chk_settings_singleton` | [000003:128](../be/migrations/000003_orders.up.sql#L128) | `store_settings` chỉ có duy nhất hàng `id = 1` |
+| `open_key` generated column + `UNIQUE uq_session_one_open` | [000004](../../be/migrations/000004_fix_open_key.up.sql) *(thay bản cũ ở [000002:38](../../be/migrations/000002_tables_staff.up.sql#L38))* | **Mỗi bàn tối đa 1 phiên chưa thanh toán xong** (`open` **hoặc** `billing`) — chặn race hai máy cùng mở phiên một bàn, và chặn cả việc gọi thêm món lúc quầy đang tính tiền |
+| `chk_order_dinein` | [000003:24-27](../../be/migrations/000003_orders.up.sql#L24-L27) | Đơn `dine_in` bắt buộc có `table_session_id`; đơn ship/pickup bắt buộc có `customer_phone` |
+| `chk_pay_target` | [000003:93-95](../../be/migrations/000003_orders.up.sql#L93-L95) | Một payment trỏ **đúng một** đích: hoặc `order_id`, hoặc `table_session_id` |
+| `chk_settings_singleton` | [000003:128](../../be/migrations/000003_orders.up.sql#L128) | `store_settings` chỉ có duy nhất hàng `id = 1` |
 | `UNIQUE uq_optgroup_product_code`, `uq_option_group_code` | migration 1 | Không trùng mã nhóm/option trong cùng món |
 
 ### Tiền là số nguyên ở mọi nơi
@@ -43,9 +45,9 @@ Tất cả `ENGINE=InnoDB`, `utf8mb4_unicode_ci`.
 `order_items` giữ `product_name`, `base_price`, `options_price`, `unit_price`, `line_total`;
 `order_item_options` giữ `group_name`, `option_name`, `price_delta`.
 → Tăng giá menu sau này **không làm sai đơn cũ và báo cáo doanh thu**.
-(Lưu ý: bảng đã có cột, nhưng **code ghi vào chưa được viết** — xem [02-backend.md](02-backend.md).)
+(Lưu ý: bảng đã có cột, nhưng **code ghi vào chưa được viết** — xem [02-backend.md](../../status/02-backend.md).)
 
-### Seed thực đơn thật — [seed.sql](../be/migrations/seed.sql) (133 dòng)
+### Seed thực đơn thật — [seed.sql](../../be/migrations/seed.sql) (133 dòng)
 
 - 3 danh mục, 8 món, ID cố định (`id = 7` là combo đầy đủ tái).
 - `product_components`: combo → 3 bánh cuốn + 1 trứng + 1 giò.
@@ -62,18 +64,18 @@ Giá không hardcode trong Go — đổi giá là sửa `base_price`/`price_delt
 | **Seed `staff`** — chưa có tài khoản chủ quán nào | Không đăng nhập được ngay cả khi API auth viết xong. Cần 1 hàng `owner` với `password_hash` bcrypt. |
 | **Seed `tables`** — chưa có bàn nào, chưa sinh `qr_token` | Luồng QR chưa test được đầu-cuối |
 | **Index cho báo cáo doanh thu** | `GET /admin/reports/daily` sẽ quét bảng. Hiện `idx_pay_created (created_at)` có rồi, có thể đủ cho quy mô quán — đo trước khi thêm |
-| **Diễn tập `down` → `up` → seed** | [quality/04-devops.md](../quality/04-devops.md) yêu cầu chạy được vòng này trong CI; chưa có ai chạy thật |
-| **Backup + thử restore** | [quality/01-database.md](../quality/01-database.md) yêu cầu "backup phải restore được". Chưa có script `mysqldump`, chưa từng restore thử |
+| **Diễn tập `down` → `up` → seed** | [quality/04-devops.md](../../quality/04-devops.md) yêu cầu chạy được vòng này trong CI; chưa có ai chạy thật |
+| **Backup + thử restore** | [02-luat.md §6](02-luat.md) yêu cầu "backup phải restore được". Chưa có script `mysqldump`, chưa từng restore thử |
 
 ## Rủi ro cần theo dõi
 
 1. **`order_tasks.status` có cả `waiting` lẫn `todo`** — DB cho phép, chưa code nào định nghĩa
-   khi nào dùng `waiting`. [F-06](../finding.md#f-06) đã có phương án chốt (đơn `qr_table` sinh
+   khi nào dùng `waiting`. [F-06](../../finding.md#f-06) đã có phương án chốt (đơn `qr_table` sinh
    task ở `waiting`, quầy duyệt thì chuyển cả lô sang `todo`) nhưng **chưa được chốt chính thức**.
    Phải xong trước khi viết luồng nổ combo — đây là loại lệch không test nào bắt được,
    vì cả hai cách hiểu đều chạy.
 2. **`orders.status` có 8 giá trị** nhưng chưa có bảng chuyển trạng thái hợp lệ ở đâu cả
-   ([F-07](../finding.md#f-07)). `order_status_history` ghi lại được lịch sử, nhưng **không chặn**
+   ([F-07](../../finding.md#f-07)). `order_status_history` ghi lại được lịch sử, nhưng **không chặn**
    bước nhảy sai (ví dụ `pending → completed` bỏ qua bếp). Luật này sẽ phải nằm ở tầng service.
 3. **Múi giờ**: MySQL đã set `--default-time-zone=+07:00` trong compose và `TZ` trong container.
    Đúng rồi, nhưng nếu sau này chạy MySQL ngoài Docker thì phải set lại thủ công.

@@ -1,6 +1,6 @@
 # Trạng thái — DevOps
 
-> Cập nhật 2026-08-11 · Nguồn: [deploy/](../deploy/), [be/Dockerfile](../be/Dockerfile), [Makefile](../Makefile), [be/.golangci.yml](../be/.golangci.yml)
+> Cập nhật 2026-08-12 · Nguồn: [deploy/](../deploy/), [be/Dockerfile](../be/Dockerfile), [Makefile](../Makefile), [be/.golangci.yml](../be/.golangci.yml)
 
 **Tóm tắt: ~45%.** Môi trường dev bằng Docker chạy được ngay, và **cổng chất lượng đã tồn tại
 thật** — `make check` chạy build → vet → lint → test. Phần *production* (CI, Caddy, backup,
@@ -101,7 +101,7 @@ Docker healthcheck gọi nó mỗi 10s.
 | **Caddyfile** | [step.md §6.4](../step.md) | Chưa có HTTPS, chưa có reverse proxy |
 | **`docker-compose.prod.yml`** | [step.md §6.5](../step.md) | Chưa deploy được |
 | **Service `fe` trong compose** | — | `FE_HOST_PORT` khai báo rồi nhưng không có service dùng |
-| **Script backup + diễn tập restore** | [step.md §6.7](../step.md), [quality/01-database.md](../quality/01-database.md) | Backup chưa restore thử = chưa có backup |
+| **Script backup + diễn tập restore** | [step.md §6.7](../step.md), [design/data_base/02-luat.md](../design/data_base/02-luat.md) | Backup chưa restore thử = chưa có backup |
 | **Tag image theo git SHA + rollback 30s** | [quality/04-devops.md §6](../quality/04-devops.md) | Đang build tại chỗ, không rollback được |
 | **Báo động ra điện thoại** | [quality/04-devops.md §5c](../quality/04-devops.md) | `TELEGRAM_*` đã có trong env, chưa có code |
 

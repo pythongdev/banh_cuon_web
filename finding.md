@@ -1,6 +1,6 @@
 # Finding — tổng hợp toàn bộ phát hiện qua các session
 
-> Cập nhật **2026-08-11**. Gom mọi phát hiện từ 5 session làm việc trên repo này về **một chỗ có ID cố định**,
+> Cập nhật **2026-08-12**. Gom mọi phát hiện từ 5 session làm việc trên repo này về **một chỗ có ID cố định**,
 > để [task.md](task.md) và các tài liệu khác trỏ tới bằng mã (`F-01`, `F-12`…) thay vì mô tả lại.
 >
 > Nguồn: [project_preparation/](project_preparation/00-scope.md) · [quality/](quality/README.md) · [status/](status/README.md) · và một lượt đối chiếu **tài liệu ↔ code thật** chạy hôm nay.
@@ -32,7 +32,7 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-22](#f-22) | 🔴 | Repo có `.git` nhưng **0 commit** | DEVOPS | ✅ ĐÓNG | — | — |
 | [F-27](#f-27) | 🔴 | Chưa có backup, chưa từng restore thử | DEVOPS | 🔓 MỞ | Chạy thật ở quán | **Nạp:** [quality/04](quality/04-devops.md) · [step.md Bước 6](step.md) · **Đã chốt:** 3 việc bắt buộc khi có backup, liệt kê ở [mục F-27](#f-27) · **Đóng đúng:** restore **thật** vào DB tạm rồi đối chiếu số đơn + doanh thu với sổ giấy; dump `gzip -t` xanh, size > 10KB, **nằm ngoài VPS** · **Bẫy:** viết xong script mà chưa restore lần nào = chưa đóng |
 | [F-02](#f-02) | 🟠 | `session.total` là cache, chưa có `RecalcSession` | BE | 🔓 MỞ | `service/order.go`, checkout | **Nạp:** [quality/00 §1 bất biến I2](quality/00-system-design.md) · [F-16](#f-16) · **Đã chốt:** 3 lớp phải làm **cả ba**, mô tả ở [mục F-02](#f-02) · **Đóng đúng:** đúng **một** hàm `RecalcSession(ctx, tx, sessionID)` ghi `subtotal/discount/total`, checkout tính lại từ đầu không tin cache, query đối chiếu I2 ra **0 phiên lệch** sau test huỷ/sửa món |
-| [F-03](#f-03) | 🟠 | Bàn `free` ⟺ phiên chưa đóng — hai nguồn sự thật (I8) | NON-CODE+BE ⚠️ | 🔓 MỞ | Luồng dọn bàn | **Nạp:** [quality/00 §1 bất biến I8](quality/00-system-design.md) · [000002_tables_staff.up.sql](be/migrations/000002_tables_staff.up.sql) · **Đã chốt:** hai hướng đã liệt kê ở [mục F-03](#f-03), việc còn lại là **chọn một** · **Đóng đúng:** hướng đã chọn ghi vào [step.md Bước 2](step.md), code theo đúng nó, query đối chiếu I8 ra **0 bàn lệch** |
+| [F-03](#f-03) | 🟠 | Bàn `free` ⟺ phiên chưa đóng — hai nguồn sự thật (I8) | NON-CODE+BE ⚠️ | 🔓 MỞ | Luồng dọn bàn | **Nạp:** [quality/00 §1 bất biến I8](quality/00-system-design.md) · [000002_tables_staff.up.sql](be/migrations/000002_tables_staff.up.sql) · **Đã chốt:** hai hướng đã liệt kê ở [mục F-03](#f-03), việc còn lại là **chọn một** · **Đóng đúng:** hướng đã chọn ghi vào [design/data_base/01-thiet-ke.md](design/data_base/01-thiet-ke.md), code theo đúng nó, query đối chiếu I8 ra **0 bàn lệch** |
 | [F-05](#f-05) | 🟠 | 3 việc trong scope chưa có thiết kế | NON-CODE | 🔓 MỞ | Luồng ship, quầy sửa/huỷ món | **Nạp:** [00-scope.md](project_preparation/00-scope.md) · bảng 3 dòng ở [mục F-05](#f-05) · **Đã chốt:** cả 3 việc đã có đề xuất sẵn — không phải nghĩ lại từ đầu · **Đóng đúng:** 2 việc đầu (đóng gói, sửa/huỷ món) thành mục thật trong [step.md Bước 3](step.md) đủ chi tiết để code thẳng; việc gộp/tách phiếu ghi rõ **hoãn sang v2** |
 | [F-06](#f-06) | 🟠 | `order_tasks.status` có `waiting` chưa ai định nghĩa | NON-CODE+DB ⚠️ | 🔓 MỞ *(đã có đề xuất chốt)* | Nổ combo thành việc bếp | **Nạp:** [README quy tắc #5](README.md#quy-tắc-không-được-phá) · [000003_orders.up.sql:67](be/migrations/000003_orders.up.sql#L67) · **Đã chốt:** bảng `channel → task sinh ở đâu` + 2 hệ quả nằm sẵn ở [mục F-06](#f-06) · **Đóng đúng:** bảng đó thành **comment của `ENUM` trong migration**, kèm màn trạm query `IN ('todo','doing')` và đồng hồ chờ đếm từ lúc lên `todo` · **Bẫy:** chốt xong chỉ ghi vào tài liệu thì người viết code không thấy |
 | [F-07](#f-07) | 🟠 | `orders.status` 8 giá trị, không có bảng chuyển trạng thái | BE | 🔓 MỞ | `service/order.go` | **Nạp:** [000003_orders.up.sql](be/migrations/000003_orders.up.sql) (8 giá trị `ENUM`) · [status/02](status/02-backend.md) · **Đóng đúng:** map `from → []to` ở tầng service + test chứng minh bước nhảy sai bị **chặn** (`pending → completed` phải lỗi) · **Bẫy:** `order_status_history` chỉ ghi lịch sử, không chặn — ghi log rồi cho qua là chưa đóng |
@@ -52,7 +52,7 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-42](#f-42) | 🟠 | **Nhiều session cùng ghi một cây làm việc** — không luật nào cấm, không lệnh nào bắt | NON-CODE | 🔓 MỞ | Mọi session: điểm lùi (§3) và `git add` từng đường dẫn (§11) đều mất tác dụng | **Nạp:** [CLAUDE.md §6](CLAUDE.md) + [§11](CLAUDE.md) — đúng 2 mục · 3 ca đã đo ở [mục F-42](#f-42) · **Đã chốt:** đây là **nguyên nhân** của `F-35` và của tỉ lệ sổ/code, không phải hệ quả — chẩn đoán ở [project_issue.md](project_preparation/project_issue.md) `P-14` · **Đóng đúng:** một luật thi hành được (một session một cây, **hoặc** worktree riêng mỗi lane) **và** một lệnh phát hiện được vi phạm; rồi 10 commit liên tiếp không ca nào tái diễn · **Bẫy:** luật tự giác không đóng được finding này — chính §6/§11 đã cấm sẵn mà 3 ca vẫn xảy ra |
 | [F-39](#f-39) | 🟠 | §4 bắt chép **một** sự thật vào 4–7 nơi, mâu thuẫn §2.1 — sổ ăn 80% mọi thay đổi | NON-CODE | ✅ ĐÓNG | — | — |
 | [F-10](#f-10) | 🟡 | Ba phiên bản `open_key` khác nhau ở ba tài liệu | NON-CODE | ✅ ĐÓNG | — | — |
-| [F-11](#f-11) | 🟡 | Index đề xuất trong `quality/01` lệch index thực tế | NON-CODE | 🔓 MỞ | — | **Nạp:** [quality/01](quality/01-database.md) · `SHOW INDEX FROM <bảng>` trên DB đang chạy · **Đóng đúng:** mỗi index trong tài liệu khớp migration thật, **hoặc** bị thay bằng lệnh đọc ra index · **Bẫy:** danh sách chép tay hỏng ngay ở migration sau (§10) |
+| [F-11](#f-11) | 🟡 | Index đề xuất trong `design/data_base/02-luat.md` lệch index thực tế | NON-CODE | 🔓 MỞ | — | **Nạp:** [02-luat](design/data_base/02-luat.md) · `SHOW INDEX FROM <bảng>` trên DB đang chạy · **Đóng đúng:** mỗi index trong tài liệu khớp migration thật, **hoặc** bị thay bằng lệnh đọc ra index · **Bẫy:** danh sách chép tay hỏng ngay ở migration sau (§10) |
 | [F-13](#f-13) | 🟡 | README ghi "26 unit test", thực tế **32 case** | NON-CODE | 🔓 MỞ | — | **Nạp:** [README §Test](README.md#test) · số thật lấy bằng lệnh đếm · **Đóng đúng:** README ghi **lệnh đếm** thay cho con số (§10) · **Bẫy:** sửa 26 → 32 là đóng sai — tuần sau lại lệch và finding phải mở lại |
 | [F-14](#f-14) | 🟡 | Cổng fallback compose `3308/8081` lệch `.env`/README `3306/8080` | DEVOPS | ✅ ĐÓNG | — | — |
 | [F-15](#f-15) | 🟡 | `FE_HOST_PORT` khai báo nhưng compose không có service `fe` | DEVOPS | 🔓 MỞ | Chạy FE bằng Docker | **Nạp:** [deploy/docker-compose.yml](deploy/docker-compose.yml) · [.env.example:17](.env.example#L17) · **Đóng đúng:** có service `fe` dùng thật biến đó và `make up` mở được trang, **hoặc** gỡ biến khỏi `.env.example` · **Bẫy:** chặn bởi [F-30](#f-30) — chưa có FE thì chọn vế gỡ biến, đừng viết service rỗng |
@@ -67,6 +67,8 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-38](#f-38) | 🟡 | Nâng `mysql:8.0` → `8.4` là **một chiều**; mới diễn tập trên volume dev, chưa trên dữ liệu thật | DEVOPS | 🔓 MỞ | Ngày nâng MySQL trên VPS | **Nạp:** [deploy/docker-compose.yml](deploy/docker-compose.yml) · ghi chú ở [mục F-38](#f-38) · **Đóng đúng:** diễn tập nâng trên **bản sao dữ liệu thật**, giữ dump 8.0 làm đường lùi, chạy ngoài giờ bán 6h–11h · **Bẫy:** volume dev rỗng nâng trơn tru không chứng minh được gì; hạ cấp ngược thì không có đường |
 | [F-40](#f-40) | 🟡 | [status/02-backend.md:3](status/02-backend.md#L3) ghi `Go 1.25`, [be/go.mod](be/go.mod) là `1.26.0` — file **sửa cùng ngày** ở `T-45` mà vẫn lệch | BE | 🔓 MỞ | — | **Nạp:** [status/02-backend.md:3](status/02-backend.md#L3) — đúng 1 dòng · `awk '/^go /{print $2}' be/go.mod` · **Đã chốt:** `make status` đã có sẵn phép đối chiếu này, không cần nghĩ lại cách đo · **Đóng đúng:** `make status` mục *LỆCH PHIÊN BẢN* ra `✅` · **Bẫy:** sửa `1.25 → 1.26` là đóng sai, lần nâng Go sau lại lệch — bỏ hẳn số version khỏi dòng đó, ai cần thì đọc `go.mod` (§10) |
 | [F-41](#f-41) | 🟡 | Biên nhận dạng *"grep ra 0 hit danh sách chuỗi cũ"* không chứng minh được đồng bộ — nó là **allowlist**, chỉ phủ những chuỗi đã nghĩ ra | NON-CODE | 🔓 MỞ | Mọi task dọn tài liệu hàng loạt | **Nạp:** biên nhận `T-45` trong [task.md](task.md) · [scripts/status.sh](scripts/status.sh) mục *LỆCH PHIÊN BẢN* · **Đã chốt:** ca cụ thể là [F-40](#f-40) — `T-45` grep `golang:1\.25` (chuỗi image) nên `Go 1.25` (văn xuôi) sống sót, biên nhận vẫn báo **0 hit** · **Đóng đúng:** hai kiểm tra của `make status` (*lời khai* + *lệch phiên bản*) chạy trong `make check` và **đỏ được**: cố ý ghi sai một dòng → `make check` exit ≠ 0 · **Bẫy:** thêm chuỗi mới vào danh sách grep là vá đúng cái đang hỏng — phải đổi sang **derive từ nguồn thật** |
+| [F-43](#f-43) | 🟡 | [be/AGENTS.md:5](be/AGENTS.md#L5) trỏ `migrations/AGENTS.md` — file đã dời sang [design/data_base/04-yeu-cau.md](design/data_base/04-yeu-cau.md) (2026-08-12), link **gãy** | BE | 🔓 MỞ | Lane BE mở gói làm việc, không tìm ra luật lane DB | **Nạp:** [be/AGENTS.md:5](be/AGENTS.md#L5) — đúng 1 dòng · **Đã chốt:** nhà mới là `design/data_base/04-yeu-cau.md`, đường dẫn tương đối từ `be/` là `../design/data_base/04-yeu-cau.md` · **Đóng đúng:** `make status` mục *KIỂM TRA LỜI KHAI* không còn dòng `be/AGENTS.md → migrations/AGENTS.md` · **Bẫy:** NON-CODE gây ra nhưng **không được tự sửa** — `be/AGENTS.md` là file lane BE (§2.4), sửa hộ là đúng thói quen đã sinh ra [F-42](#f-42) |
+| [F-44](#f-44) | 🟡 | Dời 4 file DB xong nhưng `be/migrations/` **không còn `AGENTS.md`** — mất cơ chế "vào thư mục nào nạp luật thư mục đó" | NON-CODE | 🔓 MỞ | Mọi session lane DB | **Nạp:** [CLAUDE.md §1 dòng DB](CLAUDE.md) · [design/data_base/04-yeu-cau.md](design/data_base/04-yeu-cau.md) · **Đã chốt:** đây là **giá phải trả có ý thức** của việc gom 4 sự thật DB về một nhà — không phải sơ suất · **Đóng đúng:** hoặc chứng minh §1 đủ để lane DB nạp đúng gói (một session thật, giống [F-33](#f-33)), hoặc dựng lại lối vào ở `be/migrations/` mà **không** đẻ nhà thứ hai (§2.3 cấm file chỉ điều hướng) · **Bẫy:** đặt lại một `AGENTS.md` chỉ chứa 1 dòng link là vi phạm §2.3 — cần cách khác |
 | [F-09](#f-09) | 🟢 | Múi giờ đã đúng — giữ test case `23:30 UTC` | BE | 🔓 MỞ | — | **Nạp:** test giờ mở cửa hiện có trong [be/internal](be/internal) · **Đây là finding canh gác**, không phải việc phải làm · **Đóng đúng:** chỉ khi ràng buộc hết ý nghĩa (vd bỏ MySQL khỏi Docker) · **Bẫy:** ai xoá case `23:30 UTC` (= 06:30 VN hôm sau) → quán **MỞ** thì mở lại finding, đừng sửa test cho vừa code |
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | owner | 🔓 MỞ | Trang thanh toán VietQR | **Nạp:** — **không lane nào tự đóng được**, phải chờ owner cấp 5 mẩu · **Đóng đúng:** đã nhập qua Admin › Cài đặt và trang thanh toán sinh QR **quét được bằng app ngân hàng thật** · **Bẫy:** chỉ STK chặn thật; 4 mẩu còn lại không chặn code, đừng lấy chúng làm cớ dừng việc |
 | [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | NON-CODE | ✅ ĐÓNG | — | — |
@@ -126,7 +128,7 @@ nhưng file migration thật vẫn là bản cũ:
 open_key BIGINT UNSIGNED GENERATED ALWAYS AS (IF(status = 'open', table_id, NULL)) STORED,
 ```
 
-[status/01-database.md](status/01-database.md) cũng ghi ràng buộc này "chặn mỗi bàn tối đa 1 phiên" —
+[design/data_base/03-hien-trang.md](design/data_base/03-hien-trang.md) cũng ghi ràng buộc này "chặn mỗi bàn tối đa 1 phiên" —
 đúng chữ nhưng bỏ sót đúng lỗ hổng.
 
 **Đã đóng bằng** (2026-08-10):
@@ -263,7 +265,7 @@ Giữ **test `23:30 UTC` (= 06:30 VN hôm sau) → quán MỞ** — đây là ca
 |---|---|---|
 | [be/migrations/000002:38](be/migrations/000002_tables_staff.up.sql#L38) | `BIGINT`, `IF(status = 'open', table_id, NULL)` ← có lỗi [F-01](#f-01) | giữ nguyên SQL (đã chạy ở máy khác) + comment "ĐỪNG COPY", trỏ sang 000004 |
 | [step.md §2.3](step.md) | `BIGINT`, `IF(status IN ('open','billing'), …)` ← bản đúng | giữ, thêm ghi chú schema thật nằm ở 000004 |
-| [quality/01-database.md §2](quality/01-database.md) | `VARCHAR(64)`, `IF(closed_at IS NULL, CONCAT('T', table_id), NULL)` ← bản thứ ba | chép nguyên văn từ 000004, kèm cảnh báo vì sao không được dùng `closed_at IS NULL` |
+| [design/data_base/02-luat.md §2](design/data_base/02-luat.md) | `VARCHAR(64)`, `IF(closed_at IS NULL, CONCAT('T', table_id), NULL)` ← bản thứ ba | chép nguyên văn từ 000004, kèm cảnh báo vì sao không được dùng `closed_at IS NULL` |
 
 Nguồn duy nhất bây giờ là [000004_fix_open_key.up.sql](be/migrations/000004_fix_open_key.up.sql); ba nơi còn lại đều trỏ về nó.
 Điều kiện `closed_at IS NULL` ở bản `quality/01` cũ **cũng sai kiểu khác**: phiên `cancelled` chưa set `closed_at` sẽ tiếp tục khoá bàn.
@@ -271,7 +273,7 @@ Nguồn duy nhất bây giờ là [000004_fix_open_key.up.sql](be/migrations/000
 ### F-11
 **🟡 Index đề xuất lệch index thực tế** *(S4)*
 
-[quality/01-database.md §5](quality/01-database.md) đề xuất `table_sessions(closed_at, table_id)`,
+[design/data_base/02-luat.md §5](design/data_base/02-luat.md) đề xuất `table_sessions(closed_at, table_id)`,
 trong khi migration thật tạo `idx_session_table_status (table_id, status)`. Query POS lọc theo `status`,
 nên index thực tế mới là index đúng — sửa tài liệu, không sửa code.
 
@@ -409,7 +411,7 @@ remote) là **lỗi mất tiền nặng nhất repo quay lại**, trong khi tài
 kiểu lệch "tài liệu nói đã sửa mà code chưa" mà [CLAUDE.md §2.2](CLAUDE.md) bắt mở lại finding —
 lần này lệch không phải ở code mà ở **chỗ code được lưu**.
 
-Cùng cảnh: `be/AGENTS.md`, `be/migrations/AGENTS.md`, `deploy/AGENTS.md`,
+Cùng cảnh: `be/AGENTS.md`, `design/data_base/04-yeu-cau.md`, `deploy/AGENTS.md`,
 `project_preparation/AGENTS.md`, `CLAUDE.md` — toàn bộ luật lane cũng chưa vào git.
 
 **Đóng bằng** (`T-41`, lane DevOps): commit từng nhóm file theo lane (`git add` đường dẫn cụ thể,
@@ -421,7 +423,7 @@ không `-A`). Biên nhận: `git ls-files be/migrations/000004_fix_open_key.up.s
 ```
 git ls-files be/migrations/000004_fix_open_key.up.sql   → 1 dòng
 git ls-files be/internal/store/session_openkey_integration_test.go → 1 dòng
-git ls-files CLAUDE.md be/AGENTS.md be/migrations/AGENTS.md deploy/AGENTS.md \
+git ls-files CLAUDE.md be/AGENTS.md design/data_base/04-yeu-cau.md deploy/AGENTS.md \
              fe/AGENTS.md project_preparation/AGENTS.md   → 6 dòng
 ```
 
@@ -699,6 +701,43 @@ thì thấy ngay: một cây một session, hoặc `git worktree` riêng mỗi l
 > file**, không phải ở cây làm việc, nên `git worktree` riêng mỗi lane **không** chặn được nó —
 > `T-57` chốt cơ chế cần tính thêm vế này.
 > Dò lại bất cứ lúc nào: `grep -o '^| ~*\**T-[0-9]*' task.md | grep -o 'T-[0-9]*' | sort | uniq -d`
+
+### F-43
+
+Phát hiện 2026-08-12, ngay trong session dời 4 file DB về `design/data_base/`.
+`git mv be/migrations/AGENTS.md design/data_base/04-yeu-cau.md` làm gãy dòng 5 của `be/AGENTS.md`:
+dòng đó trỏ tới `migrations/AGENTS.md`, đường dẫn không còn tồn tại.
+
+Mọi link khác trong repo đã được đổi trong cùng commit (§10). Dòng này **cố ý để nguyên**:
+`be/AGENTS.md` thuộc lane BE, và §2.4 nói sửa file lane khác — kể cả một dòng — là việc của lane đó.
+Sửa hộ chính là thói quen mà [F-42](#f-42) đang đo.
+
+Bản vá 1 dòng, lane BE chỉ việc dán:
+
+```
+> Lane DB có file riêng: [design/data_base/04-yeu-cau.md](../design/data_base/04-yeu-cau.md).
+```
+
+Kiểm chứng: `make status` mục *KIỂM TRA LỜI KHAI* hết dòng `be/AGENTS.md → migrations/AGENTS.md`.
+
+### F-44
+
+Cùng session, cùng nguyên nhân, nhưng đây là **đánh đổi thiết kế** chứ không phải link gãy.
+
+Trước 2026-08-12, `be/migrations/AGENTS.md` nằm ngay cạnh các file `.sql`. Ai mở thư mục đó
+là thấy luật của thư mục đó. Sau khi dời, `be/migrations/` chỉ còn `.sql` + `seed.sql`, và
+lối vào duy nhất là bảng §1 của [CLAUDE.md](CLAUDE.md).
+
+Cái được: 4 sự thật DB (thiết kế · luật · hiện trạng · yêu cầu) ở chung một nhà, khớp §2 —
+trước đó chúng nằm rải ở `step.md`, `quality/`, `status/`, `be/migrations/`, và mỗi lần muốn
+biết "DB thế nào" phải mở 4 chỗ.
+
+Cái mất: cơ chế **cục bộ** — vào thư mục nào nạp luật thư mục đó. Nó phụ thuộc hoàn toàn vào
+việc §1 có thật sự được đọc hay không, mà đúng câu hỏi đó đang mở ở [F-33](#f-33).
+
+Nên hai finding này gắn nhau: `F-33` xanh thì `F-44` đóng được bằng một session thật;
+`F-33` đỏ thì `F-44` phải dựng lại lối vào ở `be/migrations/` bằng cách **không** vi phạm §2.3
+(một file chỉ chứa link là file điều hướng, đã bị cấm).
 
 ---
 

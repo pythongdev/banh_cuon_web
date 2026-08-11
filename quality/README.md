@@ -17,7 +17,7 @@ Ba hệ quả:
 | File | Phần | Nội dung chính |
 |------|------|----------------|
 | [00-system-design.md](00-system-design.md) | Thiết kế | Bất biến của hệ thống, ràng buộc kiến trúc, múi giờ, ADR, **4 lỗ hổng thiết kế đã tìm thấy** |
-| [01-database.md](01-database.md) | DB | Kỷ luật migration, ràng buộc ở DB, tiền là số nguyên, backup phải restore được |
+| **↗ [design/data_base/02-luat.md](../design/data_base/02-luat.md)** | DB | Kỷ luật migration, ràng buộc ở DB, tiền là số nguyên, backup phải restore được — **đã dời khỏi thư mục này 2026-08-12**, cùng nhà với thiết kế/hiện trạng/yêu cầu DB |
 | [02-backend.md](02-backend.md) | BE (Go) | golangci-lint, 3 tầng test, test đồng thời, hợp đồng API |
 | [03-frontend.md](03-frontend.md) | FE (Next.js) | TypeScript strict, types sinh từ OpenAPI, 3 luồng E2E, test trên thiết bị quán |
 | [04-devops.md](04-devops.md) | DevOps | Makefile, CI, log có cấu trúc, healthcheck, rollback, diễn tập restore |
@@ -30,14 +30,14 @@ Ba hệ quả:
 | Tuần | Việc của `step.md` | Lớp chất lượng thêm vào | File |
 |------|--------------------|--------------------------|------|
 | **0** | Trước khi viết migration đầu tiên | Rà thiết kế: 4 lỗ hổng — **2 đã vá**, còn `session.total` cache (4.2) và 3 việc trong scope chưa thiết kế (4.4) | [00](00-system-design.md) |
-| 1 | Thiết kế DB, migration, seed | `Makefile`, CI chạy migration up→down→up | [01](01-database.md), [04](04-devops.md) |
+| 1 | Thiết kế DB, migration, seed | `Makefile`, CI chạy migration up→down→up | [02-luat](../design/data_base/02-luat.md), [04](04-devops.md) |
 | 2 | `pricing.go` + API menu | golangci-lint, 11 test giá, coverage gate cho `service/` | [02](02-backend.md) |
 | 3 | Đặt món, phiên bàn, nổ combo | Integration test với MySQL thật | [02](02-backend.md) |
 | 4 | Auth, POS, thu tiền, SSE | Test đồng thời (2 người cùng chốt 1 bàn), `-race` | [02](02-backend.md) |
 | 5 | FE web khách + QR bàn | `tsc --noEmit` vào CI, types sinh từ OpenAPI | [03](03-frontend.md) |
 | 6 | FE POS + màn hình trạm | 3 test Playwright, test trên tablet thật | [03](03-frontend.md) |
 | 7 | FE admin | Log có cấu trúc + `request_id`, healthcheck | [04](04-devops.md) |
-| 8 | Docker, VPS, deploy | Backup + **diễn tập restore thật một lần**, uptime monitor | [01](01-database.md), [04](04-devops.md) |
+| 8 | Docker, VPS, deploy | Backup + **diễn tập restore thật một lần**, uptime monitor | [02-luat](../design/data_base/02-luat.md), [04](04-devops.md) |
 
 Lý do không làm sớm hơn: tuần 1 chưa có gì chạy thì monitor không có gì để nhìn, và test E2E viết trước khi UI ổn định thì tuần nào cũng phải sửa lại.
 
@@ -60,6 +60,6 @@ Xếp theo mức thiệt hại, không phải theo độ khó:
 |---|--------|-----------|
 | 1 | **Tính sai giá** — combo, option, snapshot giá | 11 test bảng ở [02-backend.md](02-backend.md) |
 | 2 | **Hai phiên mở trên một bàn** — hoá đơn tách đôi, thu thiếu | `UNIQUE(open_key)` ở DB + test đồng thời |
-| 3 | **Mất dữ liệu** — không có backup, hoặc backup không restore được | Diễn tập restore hàng tháng, [01-database.md](01-database.md) |
+| 3 | **Mất dữ liệu** — không có backup, hoặc backup không restore được | Diễn tập restore hàng tháng, [design/data_base/02-luat.md §6](../design/data_base/02-luat.md) |
 
 Nếu chỉ đủ sức làm ba việc, làm ba việc này.

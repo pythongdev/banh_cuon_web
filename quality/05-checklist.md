@@ -1,6 +1,6 @@
 # 05 — Checklist tổng hợp
 
-> In ra dán lên tường. Đây là bản rút gọn của [01](01-database.md), [02](02-backend.md), [03](03-frontend.md), [04](04-devops.md).
+> In ra dán lên tường. Đây là bản rút gọn của [02-luat](../design/data_base/02-luat.md), [02](02-backend.md), [03](03-frontend.md), [04](04-devops.md).
 
 ---
 
@@ -62,7 +62,7 @@ Thứ tự này quan trọng — làm sai thứ tự là mất dữ liệu:
 
 ## E. Hàng tháng
 
-- [ ] **Diễn tập restore backup** — restore vào DB tạm trên máy cá nhân, đối chiếu số đơn và doanh thu ([01-database.md](01-database.md) mục 6)
+- [ ] **Diễn tập restore backup** — restore vào DB tạm trên máy cá nhân, đối chiếu số đơn và doanh thu ([design/data_base/02-luat.md](../design/data_base/02-luat.md) mục 6)
 - [ ] Tải một bản backup về máy cá nhân (backup nằm cùng VPS không phải backup)
 - [ ] Kiểm tra dung lượng ổ VPS: `df -h`
 - [ ] Chạy `EXPLAIN` lại cho query phiên bàn và việc theo trạm (dữ liệu lớn dần)

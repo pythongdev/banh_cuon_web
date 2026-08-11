@@ -1,6 +1,6 @@
 # CLAUDE.md — luật + con trỏ
 
-> Cập nhật **2026-08-11**. **File này là bản đồ, không phải lãnh thổ.**
+> Cập nhật **2026-08-12**. **File này là bản đồ, không phải lãnh thổ.**
 > Nó **không giữ sự thật nào của dự án**: mỗi dòng hoặc là **luật làm việc**, hoặc là **con trỏ**
 > tới nhà thật. File này lệch nhà thật ⇒ **nhà thật thắng**, dòng ở đây là bug phải sửa ngay.
 > Trần của chính nó ở §12. Gốc của các luật dưới đây: [project_preparation/project_issue.md](project_preparation/project_issue.md).
@@ -18,7 +18,7 @@ Lane: BE · task T-08 · nạp: be/AGENTS.md + quality/02 · biên nhận: make 
 
 | Lane | Prompt nói tới | Lane sở hữu file nào | Nạp đúng gói này | Biên nhận |
 |------|----------------|----------------------|------------------|-----------|
-| **DB** | bảng, cột, index, migration, seed, ràng buộc, `.sql` | `be/migrations/**` | [be/migrations/AGENTS.md](be/migrations/AGENTS.md) + file `.sql` đang chạm + [quality/01](quality/01-database.md) | `make test-int` |
+| **DB** | bảng, cột, index, migration, seed, ràng buộc, `.sql` | `be/migrations/**`, `design/data_base/**` | [design/data_base/04-yeu-cau.md](design/data_base/04-yeu-cau.md) + file `.sql` đang chạm + [02-luat](design/data_base/02-luat.md) | `make test-int` |
 | **BE** | API, endpoint, handler, service, store, Go, transaction, auth, SSE, tính giá | `be/**` trừ `migrations/` | [be/AGENTS.md](be/AGENTS.md) + [quality/02](quality/02-backend.md) + [status/02](status/02-backend.md) | `make check` |
 | **FE** | trang, giao diện, Next, component, giỏ hàng, màn hình trạm, QR bàn | `fe/**` | [fe/AGENTS.md](fe/AGENTS.md) + [quality/03](quality/03-frontend.md) + `be/api/openapi.yaml` | `npm run build` + `tsc --noEmit` (`make test-fe` gắn ở `T-23`) |
 | **DEVOPS** | docker, compose, Makefile, CI, deploy, Caddy, backup, cổng, biến môi trường | `deploy/**`, `Makefile`, `.env*`, `.github/**` | [deploy/AGENTS.md](deploy/AGENTS.md) + [quality/04](quality/04-devops.md) + [status/04](status/04-devops.md) | `make up && curl -s localhost:8080/healthz && make down` |
@@ -39,9 +39,10 @@ Bốn luật định tuyến:
 |---------|--------------|-------------------|
 | Làm gì tiếp, theo thứ tự nào | [task.md](task.md) | task.md |
 | Vấn đề đã biết: mức, trạng thái, cách kiểm chứng | [finding.md](finding.md) | finding.md |
-| Hệ thống **hiện** có gì | [status/](status/README.md) + code | **code** |
-| Xây thế nào, thiết kế chi tiết | [step.md](step.md) | step.md, trừ khi code đã chạy khác ⇒ mở finding |
-| "Đúng" nghĩa là gì, định nghĩa XONG | [quality/](quality/README.md) | quality/ |
+| Hệ thống **hiện** có gì | [status/](status/README.md) + code · DB: [design/data_base/03](design/data_base/03-hien-trang.md) | **code** |
+| Xây thế nào, thiết kế chi tiết | [step.md](step.md) · DB: [design/data_base/01](design/data_base/01-thiet-ke.md) | step.md, trừ khi code đã chạy khác ⇒ mở finding |
+| "Đúng" nghĩa là gì, định nghĩa XONG | [quality/](quality/README.md) · DB: [design/data_base/02](design/data_base/02-luat.md) | quality/ |
+| **Mọi sự thật về DB** (4 file: thiết kế · luật · hiện trạng · yêu cầu) | [design/data_base/](design/data_base/01-thiet-ke.md) | code trong `be/migrations/` |
 | Phạm vi, bảng giá, menu đã chốt | [00-scope.md](project_preparation/00-scope.md) | scope |
 | Cách chạy + luật nghiệp vụ không được phá | [README.md](README.md) | code ⇒ lệch thì mở finding |
 | Lệnh kiểm tra | [Makefile](Makefile) | Makefile — CI gọi lại `make`, cấm chép lệnh sang chỗ khác |

@@ -1,6 +1,11 @@
-# 01 — Chất lượng Database (MySQL 8.4 LTS)
+# 02 — Luật Database (MySQL 8.4 LTS)
 
-> Liên quan: [step.md — Bước 2](../step.md), [04-devops.md](04-devops.md) (backup, CI)
+> Cập nhật **2026-08-12** · Lane sở hữu: **DB** · Dời từ `quality/01-database.md` (`git log --follow`).
+> Sự thật DB khác: [thiết kế](01-thiet-ke.md) · [hiện trạng](03-hien-trang.md) · [yêu cầu khi làm việc](04-yeu-cau.md).
+> Ngoài thư mục này: [quality/04-devops.md](../../quality/04-devops.md) (backup, CI).
+
+File này định nghĩa **"đúng" nghĩa là gì** ở tầng DB — thước đo, không phải ảnh chụp.
+Hệ thống *hiện* có gì thì đọc [03-hien-trang.md](03-hien-trang.md) và `be/migrations/`.
 
 DB là tầng cuối cùng còn giữ được dữ liệu đúng khi BE có bug. Mọi ràng buộc quan trọng phải nằm ở đây, không chỉ ở Go.
 
@@ -8,7 +13,7 @@ DB là tầng cuối cùng còn giữ được dữ liệu đúng khi BE có bug
 
 ## 1. Bốn quy tắc bất di bất dịch
 
-Đã có ở `step.md` mục 2.6, nhắc lại vì vi phạm là hỏng dữ liệu thật:
+Nhà gốc: [01-thiet-ke.md mục 2.6](01-thiet-ke.md#26-bốn-quy-tắc-phải-nhớ). Nhắc lại ở đây vì vi phạm là hỏng dữ liệu thật:
 
 1. **`utf8mb4_unicode_ci` cho mọi bảng.** `utf8` (3 byte) làm hỏng tiếng Việt và emoji.
 2. **Migration chỉ thêm mới.** Đổi cột → tạo file `000004_...` mới. Tuyệt đối không sửa file đã chạy trên production.
@@ -33,7 +38,7 @@ Nguyên tắc: **nếu dữ liệu sai làm hỏng tiền hoặc hỏng nghiệp
 | `NOT NULL` mặc định | tất cả | Chỉ cho `NULL` khi thật sự "chưa biết" |
 
 Cột sinh chặn 2 phiên chưa thanh toán xong trên 1 bàn — **chép nguyên văn từ
-[000004_fix_open_key.up.sql](../be/migrations/000004_fix_open_key.up.sql)**, đây là bản duy nhất đang chạy:
+[000004_fix_open_key.up.sql](../../be/migrations/000004_fix_open_key.up.sql)**, đây là bản duy nhất đang chạy:
 
 ```sql
 -- table_sessions
@@ -114,7 +119,7 @@ mysql "$DB" -e "SELECT COUNT(*) FROM products" | grep -q 8
 
 ### Migration trên production
 
-1. **Chạy trên staging trước** (staging = DB restore từ backup production, xem [04-devops.md](04-devops.md)).
+1. **Chạy trên staging trước** (staging = DB restore từ backup production, xem [04-devops.md](../../quality/04-devops.md)).
 2. Backup ngay trước khi chạy: `./deploy/backup.sh`.
 3. Chạy ngoài giờ bán — quán mở 6h–10h, nên deploy sau 11h.
 4. Migration thêm cột vào bảng lớn (`orders`, `order_items`) → dùng `ALGORITHM=INPLACE` để không khoá bảng.

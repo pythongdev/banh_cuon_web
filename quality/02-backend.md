@@ -1,6 +1,6 @@
 # 02 — Chất lượng Backend (Go + Gin + sqlc)
 
-> Liên quan: [step.md — Bước 3](../step.md), [01-database.md](01-database.md), [04-devops.md](04-devops.md)
+> Liên quan: [step.md — Bước 3](../step.md), [design/data_base/02-luat.md](../design/data_base/02-luat.md), [04-devops.md](04-devops.md)
 
 BE là nơi giữ tiền. Frontend có thể bị sửa, DB có thể bị query sai, nhưng **giá luôn phải tính lại ở BE từ dữ liệu trong DB**.
 
@@ -176,7 +176,7 @@ func TestOpenSession_Concurrent(t *testing.T) {
 }
 ```
 
-Chống bằng `UNIQUE(open_key)` ở DB (xem [01-database.md](01-database.md)) — BE bắt lỗi duplicate key và trả về phiên đang mở, không tạo mới.
+Chống bằng `UNIQUE(open_key)` ở DB (xem [design/data_base/02-luat.md](../design/data_base/02-luat.md)) — BE bắt lỗi duplicate key và trả về phiên đang mở, không tạo mới.
 
 ### b. Hai trạm cùng cập nhật một task
 

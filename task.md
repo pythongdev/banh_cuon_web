@@ -15,19 +15,24 @@
 
 ```
 ┌──────────────────────────────────────────────────────────────────┐
-│  T-41  Đưa bản vá F-01 vào git — nó đang KHÔNG ở trong lịch sử   │
-│  T-03 XONG: `make check` = build → vet → lint → test, EXIT=0.    │
-│  Nhưng `git ls-files be/migrations/` không có `000004_*.sql`:    │
-│  migration + test đóng lỗi mất tiền nặng nhất repo vẫn là `??`.  │
-│  Finding phải đóng: F-35 🟠 (mở 2026-08-11)                      │
-│  Mất: ~20 phút, và nó rẻ hơn mọi task khác đang chờ              │
+│  T-42  Sửa 1 dòng CLAUDE.md:71 — phạm vi "sạch" của ĐIỂM LÙI     │
+│  T-41 XONG: bản vá F-01 đã vào git (`c61765e`), F-35 đóng.       │
+│  Nhưng nó vào git bằng CÁCH LÁCH THỨ HAI của F-36 — giờ lịch sử  │
+│  có 2 kiểu "điểm lùi" khác nhau, không đọc message thì không rõ. │
+│  Finding phải đóng: F-36 🟠 (cắn 5 session liên tiếp)            │
+│  Mất: ~15 phút. Rẻ nhất bảng, và nó chặn MỌI session sau         │
 └──────────────────────────────────────────────────────────────────┘
 ```
 
-**T-03 (lint) đã xong** — [F-24](finding.md#f-24) đóng 2026-08-11. Lần chạy đầu ra 7 cảnh báo,
-tất cả là `err` bỏ quên ở `Close()`, đã sửa hết. Hai finding mới mở từ chính lần chạy đó:
-[F-34](finding.md#f-34) (thước `quality/02` chép config schema v1) → `T-40`, và
-[F-35](finding.md#f-35) (bản vá F-01 chưa vào git) → `T-41`.
+**T-41 đã xong** — [F-35](finding.md#f-35) đóng 2026-08-11 tại commit `c61765e`, nhưng **lệch cách
+làm**: gom một commit thay vì chia theo lane. Lý do và phần không đạt ghi ở [F-35](finding.md#f-35),
+đừng đọc dấu ✅ rồi tưởng kịch bản đã chạy đúng.
+
+**T-43 + T-44 + T-45 (nâng stack) đã xong** — toàn bộ stack lên bản official mới nhất:
+Go 1.26.5, alpine 3.24, MySQL 8.4 LTS, migrate 4.19.1, golangci-lint 2.12.2, và tài liệu khớp lại.
+Hai finding mới mở từ chính lần nâng đó: [F-37](finding.md#f-37) (`make lint` không ghim version
+linter) → `T-46`, và [F-38](finding.md#f-38) (nâng MySQL là một chiều, chưa diễn tập trên dữ liệu
+thật) → `T-47`. `T-47` phải chờ [F-27](finding.md#f-27) 🔴 (backup chưa restore thử) ở `T-33`.
 
 Hai task nền còn lại (T-04, T-05) rồi mới tới T-06, phải xong **trước khi viết dòng code nghiệp vụ nào**,
 vì [quality/](quality/README.md) lấy `make check` làm cổng chất lượng duy nhất.
@@ -65,9 +70,14 @@ của chúng nằm ở [finding.md](finding.md) — file này **chỉ trỏ tớ
 | **T-04** | Dọn tài liệu một commit: bỏ hẳn fallback cổng compose (`${VAR:?...}`), sửa số test trong README, sửa index đề xuất trong `quality/01` cho khớp migration | [finding.md F-14](finding.md#f-14) · [04](status/04-devops.md#lỗi-lệch-cần-sửa) | — | — | `docker compose up` thiếu `--env-file` → **dừng ngay kèm câu tiếng Việt**, không lên sai cổng → đóng **[F-14](finding.md#f-14)**, **[F-13](finding.md#f-13)**, **[F-11](finding.md#f-11)** |
 | **T-05** | `make db-test`: `up → down -all → up → seed → assert 8 món` | [quality/04](quality/04-devops.md) · [01](status/01-database.md#chưa-có) | T-02, T-36 ✅ | [F-23](finding.md#f-23) ✅ | Lệnh chạy trọn vòng, xanh → đóng **[F-26](finding.md#f-26)** |
 | **T-06** | Đẩy repo lên remote riêng tư + CI GitHub Actions gọi **đúng** `make check` | [quality/04 §3](quality/04-devops.md) | T-03, T-05 | [F-23](finding.md#f-23) ✅, [F-24](finding.md#f-24) | Push lên → CI xanh → đóng **[F-25](finding.md#f-25)**, và đóng nốt phần "chưa có remote" còn nợ của [F-22](finding.md#f-22) |
-| **T-41** 🔺 | **Đưa bản vá F-01 vào git**: `000004_fix_open_key.{up,down}.sql` + `session_openkey_integration_test.go` + 5 file luật lane, commit theo từng lane (`git add` đường dẫn cụ thể) | [finding.md F-35](finding.md#f-35) | — | — | `git ls-files be/migrations/000004_fix_open_key.up.sql` ra 1 dòng; `git status --short` không còn `??` cho nhóm file đó → đóng **[F-35](finding.md#f-35)** |
+| ~~**T-41**~~ ✅ | **Đưa bản vá F-01 vào git**: `000004_fix_open_key.{up,down}.sql` + `session_openkey_integration_test.go` + 5 file luật lane, commit theo từng lane (`git add` đường dẫn cụ thể) | [finding.md F-35](finding.md#f-35) | — | — | `git ls-files be/migrations/000004_fix_open_key.up.sql` ra 1 dòng → đóng **[F-35](finding.md#f-35)** (2026-08-11, `c61765e`). ⚠️ **Lệch kịch bản**: gom 1 commit thay vì chia theo lane — xem [F-35](finding.md#f-35) |
 | **T-42** 🔺 | Sửa **1 dòng** `CLAUDE.md:71` — phạm vi "sạch" của bước ĐIỂM LÙI bám theo lane đã khai ở §1, không phải toàn repo. Sửa tại chỗ, **không thêm dòng** (§12 trần 175 dòng) | [finding.md F-36](finding.md#f-36) | — | — | `sed -n '71p' CLAUDE.md` in ra chữ mới; `wc -l < CLAUDE.md` ≤ 175; session sau chạy xong mà `git log --oneline -6 \| grep -c 'điểm lùi'` = 0 → đóng **[F-36](finding.md#f-36)** |
 | **T-40** | Thay khối YAML `.golangci.yml` chép trong `quality/02 §1` bằng **link** tới `be/.golangci.yml` + lý do chọn bộ linter | [finding.md F-34](finding.md#f-34) | T-03 ✅ | — | `grep -c "linters-settings" quality/02-backend.md` = 0 → đóng **[F-34](finding.md#f-34)** |
+| ~~**T-43**~~ ✅ | **BE — nâng Go lên bản official mới nhất**: `go.mod` `go 1.26.0` + `toolchain go1.26.5`, `go get -u ./... && go mod tidy`, `.golangci.yml` ghi lệnh cài v2.12.2 kèm `GOTOOLCHAIN` | [be/go.mod](be/go.mod) | T-03 ✅ | — | `make check` xanh: build + vet + `0 issues.` + test `-race` (2026-08-11, `05ebb9e`). 3 dep trực tiếp đã là bản mới nhất, 20 dep gián tiếp lên mới |
+| ~~**T-44**~~ ✅ | **DEVOPS — nâng image lên bản official mới nhất**: `golang:1.26-alpine`, `alpine:3.24`, `mysql:8.4` LTS, `migrate/migrate:v4.19.1`, `Makefile` sửa lệnh cài linter | [deploy/docker-compose.yml](deploy/docker-compose.yml) · [04](status/04-devops.md) | T-43 ✅ | — | `make up && make ps && curl -s localhost:8080/healthz` → `{"status":"ok",...}`; `SELECT VERSION()` → `8.4.11`; `/etc/alpine-release` → `3.24.1`; `make test-int` xanh (2026-08-11, `383dc91`). Mở **[F-38](finding.md#f-38)** |
+| ~~**T-45**~~ ✅ | **NON-CODE — đồng bộ version trong tài liệu** với stack thật: `step.md` §Stack + §4.1 + compose mẫu, `quality/01`, `quality/03`, `quality/04` | [finding.md §10](finding.md) | T-44 ✅ | — | `grep -rnE "mysql:8\.0\|golang:1\.25\|alpine:3\.20\|migrate:v4\.17\|Next\.js 14\|caddy:2-alpine\|@v2\.6\.0" --include="*.md" --include="*.yml" --include=Dockerfile --include=Makefile .` = **0 hit** (2026-08-11, `4e9575e`) |
+| **T-46** | `make lint` **tự đối chiếu version** golangci-lint: đọc `GOLANGCI_VERSION` từ một chỗ duy nhất trong `Makefile`, lệch thì đỏ kèm lệnh cài đúng | [finding.md F-37](finding.md#f-37) | T-44 ✅ | — | Cài cố ý bản khác → `make lint` **đỏ**; cài đúng bản → xanh. Dán cả hai output → đóng **[F-37](finding.md#f-37)** |
+| **T-47** | **Diễn tập nâng MySQL 8.0 → 8.4 trên bản sao dữ liệu thật**: restore dump vào 8.0, dựng 8.4 lên đúng volume, bấm giờ, rồi chứng minh restore ngược 8.0 chạy được | [finding.md F-38](finding.md#f-38) | **T-33** (F-27 backup) | [F-27](finding.md#f-27) 🔴 | Thời gian nâng đo được (phải lọt ngoài 6h–11h) + `SELECT VERSION()` cả hai chiều → đóng **[F-38](finding.md#f-38)** |
 | **T-39** | Sửa **1 dòng** lý do "tự nạp" ở `project_preparation/AGENTS.md:7` — autoload `AGENTS.md` là hành vi của Codex/Cursor, **không** của Claude Code; lý do thật là định tuyến §1 | [finding.md F-33](finding.md#f-33) | — | — | `grep -n "tự nạp" project_preparation/AGENTS.md` ra đúng 1 hit đã sửa; `strings -a <claude.exe> \| grep -ic 'agents\.md'` = 4, cả 4 trong prompt `/init` → đóng **[F-33](finding.md#f-33)** |
 
 ### Giai đoạn 1 — Backend đặt đơn (mảnh khoá lớn nhất)
@@ -198,8 +208,10 @@ Bảng nghịch đảo, để mở [finding.md](finding.md) ra là biết ai đ�
 | [F-04](finding.md#f-04) ✅ ĐÓNG | — (hệ quả "báo cáo cộng cả 2 nguồn `payments`" nằm ở **T-29**) |
 | [F-33](finding.md#f-33) | **T-39** |
 | [F-34](finding.md#f-34) | **T-40** |
-| [F-35](finding.md#f-35) | **T-41** |
+| [F-35](finding.md#f-35) ✅ ĐÓNG | **T-41** ✅ (lệch kịch bản — xem [F-35](finding.md#f-35)) |
 | [F-36](finding.md#f-36) | **T-42** |
+| [F-37](finding.md#f-37) | **T-46** |
+| [F-38](finding.md#f-38) | **T-47** (chờ **T-33** / [F-27](finding.md#f-27) 🔴) |
 
 ---
 

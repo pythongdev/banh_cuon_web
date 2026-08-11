@@ -44,7 +44,7 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-20](#f-20) | 🟠 | Chưa có `openapi.yaml` | BE/FE | 🔓 MỞ | Sinh type FE |
 | [F-23](#f-23) | 🟠 | Chưa có `Makefile` — `make check` không tồn tại | DevOps | ✅ ĐÓNG | — |
 | [F-24](#f-24) | 🟠 | Chưa có `.golangci.yml`, chưa lint lần nào | DevOps | ✅ ĐÓNG | — |
-| [F-35](#f-35) | 🟠 | Migration + test đóng [F-01](#f-01) **chưa vào git**, chỉ nằm trên working tree | DevOps | 🔓 MỞ | Mất bản vá lỗi mất tiền nếu dọn nhầm |
+| [F-35](#f-35) | 🟠 | Migration + test đóng [F-01](#f-01) **chưa vào git**, chỉ nằm trên working tree | DevOps | ✅ ĐÓNG | — |
 | [F-25](#f-25) | 🟠 | Chưa có CI | DevOps | 🔓 MỞ | — |
 | [F-26](#f-26) | 🟠 | `.down.sql` viết rồi nhưng **chưa từng chạy thử** | DevOps | 🔓 MỞ | Rollback migration |
 | [F-30](#f-30) | 🟠 | Frontend 0% — chưa có thư mục `fe/` | FE | 🔓 MỞ | Toàn bộ trải nghiệm khách |
@@ -61,6 +61,8 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-31](#f-31) | 🟡 | Ràng buộc UI đã chốt là **nghiệp vụ**, dễ bị coi là gu thẩm mỹ | FE | 🔓 MỞ | Trang `menu/[slug]` |
 | [F-33](#f-33) | 🟡 | `AGENTS.md` được khai là "tự nạp" — Claude Code 2.1.131 **không** nạp tên file đó | Tài liệu | 🔓 MỞ | Mọi quyết định dựa trên "luật lane tự vào context" |
 | [F-34](#f-34) | 🟡 | [quality/02 §1](quality/02-backend.md) chép mẫu `.golangci.yml` **schema v1**, file thật là v2 | Tài liệu | 🔓 MỞ | Ai chép theo thước sẽ được config linter không chạy |
+| [F-37](#f-37) | 🟡 | `make lint` chỉ kiểm golangci-lint **có tồn tại**, không ghim version → hai máy "lint xanh" bằng hai bộ linter khác nhau | DevOps | 🔓 MỞ | Ý nghĩa của `make check` |
+| [F-38](#f-38) | 🟡 | Nâng `mysql:8.0` → `8.4` là **một chiều**; mới diễn tập trên volume dev, chưa trên dữ liệu thật | DevOps | 🔓 MỞ | Ngày nâng MySQL trên VPS |
 | [F-09](#f-09) | 🟢 | Múi giờ đã đúng — giữ test case `23:30 UTC` | Thiết kế | 🔓 MỞ | — |
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | Nội dung | 🔓 MỞ | Trang thanh toán VietQR |
 | [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | Tài liệu | ✅ ĐÓNG | — |
@@ -68,9 +70,11 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 **Đếm:** `grep -c '^| \[F-' finding.md` cho tổng; `grep -c '✅ ĐÓNG' finding.md` cho số đã đóng.
 Còn **2 🔴 mở**: [F-27](#f-27) backup — và [F-02](#f-02) tuy 🟠 nhưng cùng họ "tiền sai" với F-01.
 
-*Lần cập nhật gần nhất (S9, 2026-08-11): mở [F-36](#f-36) — bước ĐIỂM LÙI ở [CLAUDE.md §3](CLAUDE.md)
-đang khoá chéo với §11, nên 4 session gần nhất đều lách theo cách riêng. Trước đó S8 đóng [F-24](#f-24),
-mở [F-34](#f-34) + [F-35](#f-35). Ưu tiên tiếp theo: [F-35](#f-35) (bản vá F-01 chưa vào git) rồi [F-12](#f-12).*
+*Lần cập nhật gần nhất (S10, 2026-08-11): session nâng stack (`T-43`/`T-44`/`T-45`) **đóng
+[F-35](#f-35)** — bản vá F-01 + toàn bộ file luật lane đã vào git ở commit `c61765e`; mở
+[F-37](#f-37) + [F-38](#f-38). [F-36](#f-36) cắn thêm một lần nữa, xem ghi chú cuối mục đó.
+Trước đó S9 mở [F-36](#f-36); S8 đóng [F-24](#f-24), mở [F-34](#f-34) + [F-35](#f-35).
+Ưu tiên tiếp theo: [F-36](#f-36) (`T-42`, sửa 1 dòng, chặn mọi session) rồi [F-12](#f-12).*
 
 ---
 
@@ -383,6 +387,21 @@ Cùng cảnh: `be/AGENTS.md`, `be/migrations/AGENTS.md`, `deploy/AGENTS.md`,
 không `-A`). Biên nhận: `git ls-files be/migrations/000004_fix_open_key.up.sql` ra đúng 1 dòng và
 `git status --short | grep -c '^??'` = 0 cho các file kể trên.
 
+**✅ ĐÓNG 2026-08-11** (S10, commit `c61765e`). Biên nhận:
+
+```
+git ls-files be/migrations/000004_fix_open_key.up.sql   → 1 dòng
+git ls-files be/internal/store/session_openkey_integration_test.go → 1 dòng
+git ls-files CLAUDE.md be/AGENTS.md be/migrations/AGENTS.md deploy/AGENTS.md \
+             fe/AGENTS.md project_preparation/AGENTS.md   → 6 dòng
+```
+
+> **Đóng lệch cách làm, ghi ra để không ai tưởng `T-41` đã chạy đúng kịch bản.** `T-41` yêu cầu
+> **commit từng nhóm file theo lane**; S10 gom tất cả vào **một** commit `c61765e` vì nó cần một
+> điểm lùi *trước khi* sửa `go.mod` chứ không phải để làm nốt T-41. Vế "chưa vào git" — thứ duy
+> nhất F-35 khai — đã hết. Vế "chia theo lane" thì **không đạt và không đáng làm lại**: chia lại
+> bây giờ phải rewrite lịch sử, đắt hơn hẳn cái nó mua. Đây là ca mẫu của [F-36](#f-36).
+
 ---
 
 ### F-36
@@ -423,6 +442,65 @@ nào đỏ để báo.
 bám theo lane đã khai ở §1, ví dụ *"`git status --short` sạch **ở các đường dẫn lane này sở hữu**"*.
 Sửa ở §3 chứ không thêm câu vào §11, vì §3 là chỗ **định nghĩa bước** (§2: một sự thật một nhà).
 Sửa tại chỗ, không thêm dòng — [§12](CLAUDE.md) chặn trần 175 dòng.
+
+> **Lần cắn thứ 5 (S10, 2026-08-11).** Session nâng stack mở ra đã thấy 9 file `M` + 10 file `??`
+> của các session trước. Nó chọn **đường thứ nhất** (commit hết, `c61765e`) — đường mà bảng trên
+> xếp là vi phạm §11 — chứ không phải đường thứ ba như 4 lần trước. Tức là bây giờ đã có **hai**
+> cách lách cùng tồn tại trong lịch sử, và không đọc commit message thì không biết session nào
+> theo cách nào. Chi tiết ở [F-35](#f-35). `T-42` càng để lâu càng đắt.
+
+---
+
+### F-37
+**🟡 `make lint` không ghim version golangci-lint — "lint xanh" ở hai máy có thể là hai bộ linter khác nhau** *(S10, 2026-08-11)*
+
+[Makefile](Makefile) target `lint` chỉ kiểm **file có tồn tại và chạy được**:
+
+```make
+@[ -x "$(GOLANGCI)" ] || { echo "Chưa cài golangci-lint. ..."; exit 1; }
+```
+
+Không có chỗ nào so version thật với version mà repo định dùng (`v2.12.2`, ghi trong *comment* của
+[Makefile](Makefile) và [be/.golangci.yml](be/.golangci.yml) — comment thì không thi hành được gì).
+Máy còn `v2.6.0` chạy `make check` vẫn thấy `0 issues.` và vẫn tin là đã lint, trong khi bộ linter
+và bộ luật mặc định giữa hai bản **không giống nhau**. Đây đúng loại lệch [CLAUDE.md §10](CLAUDE.md)
+cảnh báo: con số sống trong tài liệu, không sống trong lệnh.
+
+Một nửa vấn đề *hiện* đang tự lộ, nên mức chỉ 🟡: linter build bằng Go cũ hơn `go` directive sẽ **đỏ
+to** (`the Go language version (go1.25) used to build golangci-lint is lower than the targeted Go
+version (1.26.0)`) — S10 ăn đúng lỗi này. Nhưng nó chỉ bắt được *toolchain lệch*, không bắt được
+*version linter lệch*: một `v2.6.0` build bằng Go 1.26 sẽ chạy ngon lành và xanh.
+
+**Đóng bằng** (`T-46`, lane DevOps): cho `make lint` tự đối chiếu version, ví dụ đọc version mong
+muốn từ **một chỗ duy nhất** (biến `GOLANGCI_VERSION` trong [Makefile](Makefile)) rồi so với
+`golangci-lint version`; lệch thì đỏ kèm đúng lệnh cài. Biên nhận: cài cố ý một bản khác rồi
+`make lint` phải **đỏ**, dán cả output đỏ lẫn output xanh sau khi cài đúng bản.
+
+---
+
+### F-38
+**🟡 Nâng MySQL 8.0 → 8.4 là một chiều, mới diễn tập trên volume dev** *(S10, 2026-08-11)*
+
+`T-44` đổi [deploy/docker-compose.yml](deploy/docker-compose.yml) sang `mysql:8.4` (8.0 hết vòng đời
+04/2026). Trên máy dev nó chạy trơn: volume `mysql_data` do 8.0 tạo được 8.4 nâng cấp **tại chỗ**
+ngay lần khởi động đầu, dữ liệu còn nguyên (17 bảng, 8 product, `schema_migrations` = 4, `make
+test-int` xanh).
+
+Không được suy ra là "an toàn". Cái đã chứng minh là *một volume dev, vài chục dòng, không tải*. Cái
+chưa chứng minh, và là cái duy nhất quan trọng:
+
+- **Nâng cấp datadir không lùi lại được.** 8.4 đọc xong datadir 8.0 là nó đã viết lại; muốn về 8.0
+  phải restore từ dump. Trong khi [F-27](#f-27) 🔴 vẫn mở — **backup chưa từng restore thử**. Hai
+  finding này nhân nhau: ngày nâng MySQL trên VPS là ngày đầu tiên backup bị đem ra dùng thật.
+- **Chưa đo thời gian nâng** trên dữ liệu thật ⇒ chưa biết nó có lọt ngoài giờ bán 6h–11h không
+  ([deploy/AGENTS.md §8](deploy/AGENTS.md)).
+- 8.4 bỏ `mysql_native_password` khỏi mặc định. User do image tự tạo là `caching_sha2_password` nên
+  driver Go và `migrate` đều nói được — nhưng **client/script cũ nào cắm thẳng vào DB thì chưa ai rà**.
+
+**Đóng bằng** (`T-47`, lane DevOps, chạy **sau** [F-27](#f-27)): diễn tập nâng cấp trên bản sao dữ
+liệu thật — restore dump vào `mysql:8.0`, dựng `mysql:8.4` lên đúng volume đó, bấm giờ, rồi chứng
+minh restore ngược về 8.0 từ dump chạy được. Biên nhận: dán thời gian nâng đo được + output
+`SELECT VERSION()` ở cả hai chiều.
 Biên nhận: `sed -n '71p' CLAUDE.md` in ra chữ mới, và `git log --oneline -6 | grep -c 'điểm lùi'` = 0
 sau một session chạy dưới luật mới.
 

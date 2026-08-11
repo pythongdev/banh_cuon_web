@@ -1,67 +1,51 @@
 # Trạng thái hiện tại — Bánh cuốn Bà Thanh Cao Bằng
 
-> Cập nhật: **2026-08-11**. Đây là ảnh chụp *thực tế đang có trong repo*, đã kiểm chứng
-> bằng cách đọc code và chạy `make check` (build → vet → lint → test), không phải kế hoạch.
-> Kế hoạch nằm ở [step.md](../step.md), tiêu chuẩn chất lượng nằm ở [quality/](../quality/),
-> việc tiếp theo ở [task.md](../task.md), vấn đề đã biết ở [finding.md](../finding.md).
+> Cập nhật: **2026-08-11**. File này **không giữ con số nào**.
+> Số đo sống ở một chỗ duy nhất — chạy nó:
+>
+> ```bash
+> make status
+> ```
+>
+> Kế hoạch ở [step.md](../step.md) · thước ở [quality/](../quality/README.md) ·
+> việc tiếp theo ở [task.md](../task.md) · vấn đề đã biết ở [finding.md](../finding.md).
 
-## Các file trong thư mục này
+## Vì sao ở đây không còn bảng %
 
-| File | Phần | Nội dung |
-|------|------|----------|
-| [01-database.md](01-database.md) | DB | 16 bảng, 4 migration, seed thực đơn — đã xong gần hết |
-| [02-backend.md](02-backend.md) | BE (Go) | 5/30+ API. Tính giá xong, đặt đơn chưa có |
-| [03-frontend.md](03-frontend.md) | FE (Next.js) | `fe/` mới có file luật, **chưa dòng code nào** |
-| [04-devops.md](04-devops.md) | DevOps | Compose dev + `make check` (có lint) chạy được; CI/prod chưa có |
+Bảng *"Database ~90% · Backend ~20% · DevOps ~45%"* từng nằm đúng chỗ này, cạnh dòng
+tự nhận *"đã kiểm chứng bằng cách chạy `make check`"*. Không con số nào trong đó derive
+được, nên chúng cũ đi **trong im lặng** — chế độ hỏng tệ nhất, vì không có lúc nào ai phát
+hiện ra ([F-13](../finding.md#f-13)). Cùng file này còn từng khuyên *"việc số 1: `git init`,
+repo hiện không phải git repo"* khi repo đã có hàng chục commit.
 
-## Tổng quan một bảng
+Luật thay thế, áp cho mọi tài liệu: **suy ra được bằng lệnh thì cấm chép thành chữ**
+([CLAUDE.md §10](../CLAUDE.md)). `make status` derive từ `git` + `go.mod` + code, và nó
+còn tự bắt hai lỗi mà trước đây không lệnh nào bắt:
 
-| Tầng | Đã xong | Còn lại | % ước tính |
-|------|---------|---------|-----------|
-| Database | 16 bảng + seed + ràng buộc ở DB | Chưa có migration cho index báo cáo, chưa có `staff` seed | **~90%** |
-| Backend | Menu, tính giá, cài đặt quán | Đặt đơn, QR bàn, auth, POS, SSE, admin, báo cáo | **~20%** |
-| Frontend | — | Toàn bộ (4 nhóm route: shop, QR bàn, staff, admin) | **0%** |
-| DevOps | Compose dev, Dockerfile, healthcheck, git, `make check` + lint | Remote, CI, Caddy, compose prod, backup | **~45%** |
+- **lời khai sai** — link trong `.md` trỏ vào file không tồn tại, hoặc có trên đĩa mà
+  chưa vào git (đúng hình dạng [F-01](../finding.md#f-01)/[F-35](../finding.md#f-35):
+  finding ghi ✅ ĐÓNG trong khi bản vá còn untracked, clone sạch là mất);
+- **lệch phiên bản** — `Go 1.xx` trong tài liệu so với `be/go.mod`.
 
-Tổng thể: **khoảng 25–30% khối lượng**, nhưng phần đã làm là phần *khó nhất về nghiệp vụ*
-(mô hình dữ liệu và công thức giá) — nên phần còn lại chủ yếu là code lặp lại theo khuôn có sẵn.
+## Bốn file trong thư mục này giữ cái gì
 
-## Kiểm chứng lại trạng thái này
+`make status` trả lời *"đang có bao nhiêu"*. Bốn file dưới đây trả lời **cái mà không lệnh
+nào đếm được**: vì sao chỗ này làm thế, cái gì đang chặn cái gì, và cái đã có thì tốt/xấu ở đâu.
+
+| File | Lane sở hữu | Giữ phần không derive được |
+|------|-------------|----------------------------|
+| [01-database.md](01-database.md) | DB | Mỗi ràng buộc ở tầng DB **chặn được sai lầm nào** — `open_key`, `chk_order_dinein`, `chk_pay_target` |
+| [02-backend.md](02-backend.md) | BE | Ranh giới tầng `handler → store → menu`, các ca khó `CalcItemPrice` đã xử đúng, và **thứ tự mở khoá** của phần chưa có |
+| [03-frontend.md](03-frontend.md) | FE | 4 nhóm route và **nhóm nào đang bị backend chặn** — chỉ `(shop)/` bắt đầu được ngay |
+| [04-devops.md](04-devops.md) | DEVOPS | Ràng buộc vận hành: 1 instance vì SSE in-memory, cấm deploy giờ bán 06:00–11:00 |
+
+Theo [CLAUDE.md §8](../CLAUDE.md), **lane nào sửa file của lane đó** — không ghi hộ nhau,
+vì ghi hộ là đoán.
+
+## Kiểm chứng lại
 
 ```bash
+make status         # ảnh chụp derive được — không ô nào viết tay
 make check          # build → vet → lint → test, phải EXIT=0
-make up             # MySQL + migrate + backend
-curl -s localhost:8080/api/v1/settings | jq
-make down
+make up && curl -s localhost:8080/healthz && make down
 ```
-
-Đếm bằng lệnh, đừng tin số chép trong tài liệu ([F-13](../finding.md#f-13)):
-
-```bash
-git rev-list --count HEAD                              # số commit
-grep -c '^| \[F-' finding.md                           # số finding
-cd be && go test ./... -v 2>&1 | grep -c '^=== RUN'    # số test
-```
-
-## 3 việc nên làm tiếp, theo thứ tự
-
-1. **Tầng `service/order.go` + `POST /api/v1/orders`** (`T-08`). Là mảnh khoá: xong nó thì
-   QR bàn, POS và màn hình bếp đều mở đường. Xem [02-backend.md](02-backend.md#việc-tiếp-theo).
-   Phải chốt [F-06](../finding.md#f-06) (`waiting` vs `todo`) và [F-07](../finding.md#f-07)
-   (bảng chuyển trạng thái) **trước khi** viết dòng đầu tiên.
-2. **Seed `staff` + `tables`** ([F-12](../finding.md#f-12), `T-15`/`T-17`). Không có nó thì
-   auth và toàn bộ luồng QR không test được đầu-cuối.
-3. **Remote git + CI** (`T-06`). 7 commit trên một ổ cứng vẫn chưa phải chống mất dữ liệu,
-   và `make check` đã sẵn sàng để CI gọi.
-
-## Hai điểm lệch còn lại giữa tài liệu và thực tế
-
-Cả hai cùng đóng ở `T-04`, gộp một commit dọn tài liệu:
-
-1. **[README.md:15](../README.md#L15) ghi *"26 unit test"*** — thực tế 32 case
-   ([F-13](../finding.md#f-13), vẫn 🔓 MỞ). Sửa thì thay bằng **lệnh đếm**, đừng thay bằng số 32 —
-   số mới cũng sẽ cũ đi đúng như số cũ.
-2. **[README.md](../README.md) ghi cổng 3306/8080; fallback trong
-   [docker-compose.yml](../deploy/docker-compose.yml) lại là `3308`/`8081`**
-   ([F-14](../finding.md#f-14)). Chạy `make up` thì miễn nhiễm — Makefile đã nhúng
-   `--env-file .env` — nhưng README đang bảo người ta gõ `docker compose` thẳng.

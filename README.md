@@ -9,16 +9,17 @@ POS cho nhân viên đứng quầy và màn hình điều phối việc theo tr�
 
 ## Trạng thái
 
-| Phần | Trạng thái |
-|------|-----------|
-| Thiết kế DB (3 migration + seed thực đơn thật) | ✅ Chạy được |
-| Logic tính giá + test | ✅ 26 unit test + 3 test tích hợp pass |
-| API thực đơn (`/settings`, `/categories`, `/products`, `/orders/quote`) | ✅ Chạy được |
-| Docker Compose (MySQL + migrate + backend) | ✅ Chạy được |
-| API đặt món, phiên bàn, nổ combo thành việc bếp | ⬜ Chưa làm |
-| Auth nhân viên, POS, thu tiền, SSE | ⬜ Chưa làm |
-| Frontend (web khách, QR bàn, POS, admin) | ⬜ Chưa làm |
-| Deploy VPS + Caddy | ⬜ Chưa làm |
+```bash
+make status
+```
+
+In ra ảnh chụp derive từ `git` + `go.mod` + code: bao nhiêu migration, bao nhiêu bảng,
+endpoint nào đang đăng ký, bao nhiêu hàm test, finding còn mở — **không ô nào viết tay**.
+
+Ở đây từng có một bảng ✅/⬜ gõ tay. Nó ghi *"3 migration"* khi đã có 4, và *"26 unit test"*
+khi con số đã khác ([F-13](finding.md#f-13)). Con số chép vào tài liệu hỏng sớm nhất và hỏng
+im lặng, nên chỗ này không giữ số nữa — đọc [status/](status/README.md) để biết *vì sao* các
+phần đang ở trạng thái đó, và [task.md](task.md) để biết làm gì tiếp.
 
 ## Chạy thử
 

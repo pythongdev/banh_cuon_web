@@ -750,6 +750,11 @@ biết "DB thế nào" phải mở 4 chỗ.
 Cái mất: cơ chế **cục bộ** — vào thư mục nào nạp luật thư mục đó. Nó phụ thuộc hoàn toàn vào
 việc §1 có thật sự được đọc hay không, mà đúng câu hỏi đó đang mở ở [F-33](#f-33).
 
+**Dấu hiệu đầu tiên, chưa phải bằng chứng** (2026-08-12, commit `a7dc6c3`): một session rà soát
+thiết kế DB mở `F-45`–`F-47` và trích đúng `02-luat §2`, `§7`, `04-yeu-cau luật 1` — tức là **có**
+tìm ra nhà mới. Không dùng để đóng finding này, vì không biết session đó cold-start hay được owner
+nhắc đường dẫn. `T-63` ghim ngưỡng đo lại trong điều kiện kiểm soát được.
+
 Nên hai finding này gắn nhau: `F-33` xanh thì `F-44` đóng được bằng một session thật;
 `F-33` đỏ thì `F-44` phải dựng lại lối vào ở `be/migrations/` bằng cách **không** vi phạm §2.3
 (một file chỉ chứa link là file điều hướng, đã bị cấm).

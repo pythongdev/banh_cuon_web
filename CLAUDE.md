@@ -1,6 +1,6 @@
 # CLAUDE.md — luật + con trỏ
 
-> Cập nhật **2026-08-10**. **File này là bản đồ, không phải lãnh thổ.**
+> Cập nhật **2026-08-11**. **File này là bản đồ, không phải lãnh thổ.**
 > Nó **không giữ sự thật nào của dự án**: mỗi dòng hoặc là **luật làm việc**, hoặc là **con trỏ**
 > tới nhà thật. File này lệch nhà thật ⇒ **nhà thật thắng**, dòng ở đây là bug phải sửa ngay.
 > Trần của chính nó ở §12. Gốc của các luật dưới đây: [project_preparation/project_issue.md](project_preparation/project_issue.md).
@@ -103,7 +103,7 @@ Bốn hệ quả bắt buộc:
 ## 7. Finding / cảnh báo phát hiện giữa chừng
 
 - Thấy vấn đề mới ⇒ **thêm dòng vào [finding.md](finding.md) ngay** (ID kế tiếp, ghi đúng lane ở cột
-  *Context*), rồi quay lại việc đang làm. Không sửa kèm — sửa kèm là cách `git add -A` nuốt file người khác.
+  *Lane*), rồi quay lại việc đang làm. Không sửa kèm — sửa kèm là cách `git add -A` nuốt file người khác.
 - **finding.md là sổ duy nhất.** Cấm sổ thứ hai trong task.md, trong commit message, hay ở đầu file khác.
 - Đóng finding cần **bằng chứng chạy được**. Đóng vì hết giờ, hết chỗ, hoặc "đọc lại thấy ổn" ⇒ cấm.
   Bóp nhỏ finding cho vừa cái đã làm cũng cấm: khai 5 vế thì đóng 5 vế, hoặc đóng 3 và ghi 2 vế còn lại.

@@ -9,9 +9,9 @@
 
 | File | Phần | Nội dung |
 |------|------|----------|
-| [01-database.md](01-database.md) | DB | 16 bảng, 3 migration, seed thực đơn — đã xong gần hết |
+| [01-database.md](01-database.md) | DB | 16 bảng, 4 migration, seed thực đơn — đã xong gần hết |
 | [02-backend.md](02-backend.md) | BE (Go) | 5/30+ API. Tính giá xong, đặt đơn chưa có |
-| [03-frontend.md](03-frontend.md) | FE (Next.js) | **Chưa có dòng code nào** |
+| [03-frontend.md](03-frontend.md) | FE (Next.js) | `fe/` mới có file luật, **chưa dòng code nào** |
 | [04-devops.md](04-devops.md) | DevOps | Compose dev + `make check` (có lint) chạy được; CI/prod chưa có |
 
 ## Tổng quan một bảng

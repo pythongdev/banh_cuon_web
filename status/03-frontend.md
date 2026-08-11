@@ -1,16 +1,22 @@
 # Trạng thái — Frontend (Next.js)
 
-> Cập nhật 2026-08-10
+> Cập nhật 2026-08-11
 
-## Tình trạng: **0% — chưa có thư mục `fe/`**
+## Tình trạng: **0% code — `fe/` chỉ có file luật**
 
-Không có `package.json`, không có `node_modules`, không có file `.tsx` nào trong project.
+`find fe -type f` ra **đúng một file: [fe/AGENTS.md](../fe/AGENTS.md)**. Không `package.json`,
+không `node_modules`, không một file `.tsx` nào ([F-30](../finding.md#f-30)).
+
+Luật viết trước code là cố ý: `create-next-app` sẽ đẻ ra hàng chục file, còn luật thì không tự
+sinh ra — dựng app trước rồi mới viết luật là lúc đã có sẵn code sai để bảo vệ.
+
 Những thứ *nhắc tới* frontend nhưng chưa có gì đằng sau:
 
 | Nơi | Nhắc tới gì | Thực tế |
 |---|---|---|
+| [fe/AGENTS.md](../fe/AGENTS.md) | luật lane FE, biên nhận `make test-fe` | luật đã có; `make test-fe` **chưa tồn tại**, gắn vào [Makefile](../Makefile) ở `T-23` |
 | [.env.example:29-31](../.env.example#L29-L31) | `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SITE_NAME` | biến đã khai báo, chưa ai đọc |
-| [.env.example:17](../.env.example#L17) | `FE_HOST_PORT=3000` | **compose không có service `fe`** |
+| [.env.example:17](../.env.example#L17) | `FE_HOST_PORT=3000` | **compose không có service `fe`** ([F-15](../finding.md#f-15)) |
 | [.gitignore](../.gitignore) | `fe/.next/`, `fe/out/`, `node_modules/` | đã chuẩn bị sẵn |
 | [step.md §4](../step.md) | cấu trúc route đầy đủ + nguyên tắc UI | mới là kế hoạch |
 | [quality/03-frontend.md](../quality/03-frontend.md) | tsconfig strict, ESLint, E2E | mới là tiêu chuẩn |

@@ -1,6 +1,6 @@
 # Trạng thái — Database
 
-> Cập nhật 2026-08-10 · Nguồn: [be/migrations/](../be/migrations/)
+> Cập nhật 2026-08-11 · Nguồn: [be/migrations/](../be/migrations/)
 
 **Tóm tắt: đây là phần hoàn thiện nhất của project (~90%).** Toàn bộ mô hình dữ liệu
 cho cả 4 luồng (web, QR bàn, POS, bếp) đã dựng xong và chạy được, kể cả những bảng mà
@@ -8,15 +8,21 @@ backend chưa hề dùng tới.
 
 ## Đã có
 
-### 3 migration, đủ cặp up/down
+### 4 migration, đủ cặp up/down
 
 | File | Bảng | Dòng |
 |------|------|------|
 | [000001_menu.up.sql](../be/migrations/000001_menu.up.sql) | `categories`, `products`, `product_option_groups`, `product_options`, `product_components`, `product_stations` | 81 |
 | [000002_tables_staff.up.sql](../be/migrations/000002_tables_staff.up.sql) | `tables`, `staff`, `table_sessions` | 45 |
 | [000003_orders.up.sql](../be/migrations/000003_orders.up.sql) | `orders`, `order_items`, `order_item_options`, `order_tasks`, `payments`, `order_status_history`, `store_settings` | 129 |
+| [000004_fix_open_key.up.sql](../be/migrations/000004_fix_open_key.up.sql) | *(không thêm bảng)* — vá [F-01](../finding.md#f-01): `open_key` tính cả `billing` | 30 |
 
-**Tổng 16 bảng.** Tất cả `ENGINE=InnoDB`, `utf8mb4_unicode_ci`.
+**Tổng 16 bảng** (`grep -h 'CREATE TABLE' be/migrations/*.up.sql | wc -l`).
+Tất cả `ENGINE=InnoDB`, `utf8mb4_unicode_ci`.
+
+> Migration `000004` **drop rồi tạo lại** cột sinh, vì biểu thức của cột `STORED` không sửa
+> tại chỗ được. Bảng còn trống nên rebuild không tốn gì — nhưng khi đã có dữ liệu thật,
+> `ALTER` này khoá bảng (`ALGORITHM=COPY`), **phải chạy ngoài giờ bán 6h–11h**.
 
 ### Ràng buộc đã đẩy xuống tầng DB (đúng nguyên tắc "chặn trước")
 
@@ -61,11 +67,13 @@ Giá không hardcode trong Go — đổi giá là sửa `base_price`/`price_delt
 
 ## Rủi ro cần theo dõi
 
-1. **`order_tasks.status` có cả `waiting` lẫn `todo`** — DB cho phép, nhưng chưa có code nào
-   định nghĩa khi nào dùng `waiting`. Phải chốt ý nghĩa trước khi viết luồng nổ combo,
-   nếu không mỗi trạm sẽ hiểu một kiểu.
-2. **`orders.status` có 8 giá trị** nhưng chưa có bảng chuyển trạng thái hợp lệ ở đâu cả.
-   `order_status_history` ghi lại được lịch sử, nhưng **không chặn** bước nhảy sai
-   (ví dụ `pending → completed` bỏ qua bếp). Luật này sẽ phải nằm ở tầng service.
+1. **`order_tasks.status` có cả `waiting` lẫn `todo`** — DB cho phép, chưa code nào định nghĩa
+   khi nào dùng `waiting`. [F-06](../finding.md#f-06) đã có phương án chốt (đơn `qr_table` sinh
+   task ở `waiting`, quầy duyệt thì chuyển cả lô sang `todo`) nhưng **chưa được chốt chính thức**.
+   Phải xong trước khi viết luồng nổ combo — đây là loại lệch không test nào bắt được,
+   vì cả hai cách hiểu đều chạy.
+2. **`orders.status` có 8 giá trị** nhưng chưa có bảng chuyển trạng thái hợp lệ ở đâu cả
+   ([F-07](../finding.md#f-07)). `order_status_history` ghi lại được lịch sử, nhưng **không chặn**
+   bước nhảy sai (ví dụ `pending → completed` bỏ qua bếp). Luật này sẽ phải nằm ở tầng service.
 3. **Múi giờ**: MySQL đã set `--default-time-zone=+07:00` trong compose và `TZ` trong container.
    Đúng rồi, nhưng nếu sau này chạy MySQL ngoài Docker thì phải set lại thủ công.

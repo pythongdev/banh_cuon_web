@@ -48,7 +48,8 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-25](#f-25) | 🟠 | Chưa có CI | DEVOPS | 🔓 MỞ | — | **Nạp:** [quality/04 §3](quality/04-devops.md) · [Makefile](Makefile) · **Đã chốt:** CI **gọi lại** `make check` — một chỗ định nghĩa, hai nơi dùng · **Đóng đúng:** workflow gọi đúng `make check` + **1 lần chạy xanh trên remote** · **Bẫy:** chép lệnh sang YAML là đẻ nhà thứ hai (§2.1); còn bị chặn bởi vế "chưa có remote" của [F-22](#f-22) |
 | [F-26](#f-26) | 🟠 | `.down.sql` viết rồi nhưng **chưa từng chạy thử** | DEVOPS | 🔓 MỞ | Rollback migration | **Nạp:** [Makefile](Makefile) · [be/migrations/](be/migrations/) — 4 cặp up/down · **Đóng đúng:** `up → down -all → up → seed` chạy trọn vòng trên DB sạch, assert **8 món** · **Bẫy:** đây là thao tác của 7h sáng đang cháy, phải xanh ngay lần bấm đầu; seed hiện chỉ có menu ([F-12](#f-12)) nên đừng assert bàn |
 | [F-30](#f-30) | 🟠 | Frontend 0% — chưa có thư mục `fe/` | FE | 🔓 MỞ | Toàn bộ trải nghiệm khách | **Nạp:** [fe/AGENTS.md](fe/AGENTS.md) · [quality/03](quality/03-frontend.md) · [step.md Bước 4](step.md) · **Đã chốt:** thứ tự 4 bước ở [mục F-30](#f-30); nhóm route `(shop)/menu` làm được ngay, 3 nhóm còn lại bị BE chặn · **Đóng đúng:** `npm run build` + `tsc --noEmit` xanh và trang `menu` gọi **API thật** · **Bẫy:** mock BE cho xong là cấm (§8) — type phải sinh từ [F-20](#f-20) |
-| [F-36](#f-36) | 🟠 | Bước ĐIỂM LÙI (§3) không thi hành được: §3 đòi sạch toàn repo, §11 cấm dọn hộ lane khác | NON-CODE | 🔓 MỞ | Mọi session — mỗi phiên tự chế một cách lách | **Nạp:** [CLAUDE.md §3](CLAUDE.md) + [§11](CLAUDE.md) — đúng 2 mục, đừng đọc cả file · **Đã chốt:** mâu thuẫn và 2 cách lách đã dùng đều mô tả sẵn ở [mục F-36](#f-36) · **Đóng đúng:** phạm vi "sạch" bám theo lane đã khai ở §1, sửa **tại chỗ không thêm dòng**, `wc -l < CLAUDE.md` ≤ 175, và 6 commit sau không session nào phải tự chế cách lách |
+| [F-36](#f-36) | 🟠 | Bước ĐIỂM LÙI (§3) không thi hành được: §3 đòi sạch toàn repo, §11 cấm dọn hộ lane khác | NON-CODE | ✅ ĐÓNG *(vế nguyên nhân; vế kết quả đo ở `T-55`)* | — | **Nạp:** [CLAUDE.md §3](CLAUDE.md) + [§11](CLAUDE.md) — đúng 2 mục, đừng đọc cả file · **Đã chốt:** mâu thuẫn và 2 cách lách đã dùng đều mô tả sẵn ở [mục F-36](#f-36) · **Đóng đúng:** phạm vi "sạch" bám theo lane đã khai ở §1, sửa **tại chỗ không thêm dòng**, `wc -l < CLAUDE.md` ≤ 175, và 6 commit sau không session nào phải tự chế cách lách |
+| [F-42](#f-42) | 🟠 | **Nhiều session cùng ghi một cây làm việc** — không luật nào cấm, không lệnh nào bắt | NON-CODE | 🔓 MỞ | Mọi session: điểm lùi (§3) và `git add` từng đường dẫn (§11) đều mất tác dụng | **Nạp:** [CLAUDE.md §6](CLAUDE.md) + [§11](CLAUDE.md) — đúng 2 mục · 3 ca đã đo ở [mục F-42](#f-42) · **Đã chốt:** đây là **nguyên nhân** của `F-35` và của tỉ lệ sổ/code, không phải hệ quả — chẩn đoán ở [project_issue.md](project_preparation/project_issue.md) `P-14` · **Đóng đúng:** một luật thi hành được (một session một cây, **hoặc** worktree riêng mỗi lane) **và** một lệnh phát hiện được vi phạm; rồi 10 commit liên tiếp không ca nào tái diễn · **Bẫy:** luật tự giác không đóng được finding này — chính §6/§11 đã cấm sẵn mà 3 ca vẫn xảy ra |
 | [F-39](#f-39) | 🟠 | §4 bắt chép **một** sự thật vào 4–7 nơi, mâu thuẫn §2.1 — sổ ăn 80% mọi thay đổi | NON-CODE | ✅ ĐÓNG | — | — |
 | [F-10](#f-10) | 🟡 | Ba phiên bản `open_key` khác nhau ở ba tài liệu | NON-CODE | ✅ ĐÓNG | — | — |
 | [F-11](#f-11) | 🟡 | Index đề xuất trong `quality/01` lệch index thực tế | NON-CODE | 🔓 MỞ | — | **Nạp:** [quality/01](quality/01-database.md) · `SHOW INDEX FROM <bảng>` trên DB đang chạy · **Đóng đúng:** mỗi index trong tài liệu khớp migration thật, **hoặc** bị thay bằng lệnh đọc ra index · **Bẫy:** danh sách chép tay hỏng ngay ở migration sau (§10) |
@@ -64,6 +65,8 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-34](#f-34) | 🟡 | [quality/02 §1](quality/02-backend.md) chép mẫu `.golangci.yml` **schema v1**, file thật là v2 | NON-CODE | 🔓 MỞ | Ai chép theo thước sẽ được config linter không chạy | **Nạp:** [quality/02 §1](quality/02-backend.md) · [be/.golangci.yml](be/.golangci.yml) · **Đóng đúng:** `grep -c "linters-settings" quality/02-backend.md` = 0 — khối YAML chép tay thay bằng **link tới file thật** + lý do chọn bộ linter · **Bẫy:** cập nhật khối YAML cho đúng v2 là đóng sai, nó sẽ lệch lần nữa (§2.1) |
 | [F-37](#f-37) | 🟡 | `make lint` chỉ kiểm golangci-lint **có tồn tại**, không ghim version → hai máy "lint xanh" bằng hai bộ linter khác nhau | DEVOPS | 🔓 MỞ | Ý nghĩa của `make check` | **Nạp:** target `lint` trong [Makefile](Makefile) · [be/.golangci.yml](be/.golangci.yml) — version cài đã ghi ở đó · **Đóng đúng:** `make lint` in ra version đang dùng và **dừng có báo lỗi** khi lệch version đã ghim |
 | [F-38](#f-38) | 🟡 | Nâng `mysql:8.0` → `8.4` là **một chiều**; mới diễn tập trên volume dev, chưa trên dữ liệu thật | DEVOPS | 🔓 MỞ | Ngày nâng MySQL trên VPS | **Nạp:** [deploy/docker-compose.yml](deploy/docker-compose.yml) · ghi chú ở [mục F-38](#f-38) · **Đóng đúng:** diễn tập nâng trên **bản sao dữ liệu thật**, giữ dump 8.0 làm đường lùi, chạy ngoài giờ bán 6h–11h · **Bẫy:** volume dev rỗng nâng trơn tru không chứng minh được gì; hạ cấp ngược thì không có đường |
+| [F-40](#f-40) | 🟡 | [status/02-backend.md:3](status/02-backend.md#L3) ghi `Go 1.25`, [be/go.mod](be/go.mod) là `1.26.0` — file **sửa cùng ngày** ở `T-45` mà vẫn lệch | BE | 🔓 MỞ | — | **Nạp:** [status/02-backend.md:3](status/02-backend.md#L3) — đúng 1 dòng · `awk '/^go /{print $2}' be/go.mod` · **Đã chốt:** `make status` đã có sẵn phép đối chiếu này, không cần nghĩ lại cách đo · **Đóng đúng:** `make status` mục *LỆCH PHIÊN BẢN* ra `✅` · **Bẫy:** sửa `1.25 → 1.26` là đóng sai, lần nâng Go sau lại lệch — bỏ hẳn số version khỏi dòng đó, ai cần thì đọc `go.mod` (§10) |
+| [F-41](#f-41) | 🟡 | Biên nhận dạng *"grep ra 0 hit danh sách chuỗi cũ"* không chứng minh được đồng bộ — nó là **allowlist**, chỉ phủ những chuỗi đã nghĩ ra | NON-CODE | 🔓 MỞ | Mọi task dọn tài liệu hàng loạt | **Nạp:** biên nhận `T-45` trong [task.md](task.md) · [scripts/status.sh](scripts/status.sh) mục *LỆCH PHIÊN BẢN* · **Đã chốt:** ca cụ thể là [F-40](#f-40) — `T-45` grep `golang:1\.25` (chuỗi image) nên `Go 1.25` (văn xuôi) sống sót, biên nhận vẫn báo **0 hit** · **Đóng đúng:** hai kiểm tra của `make status` (*lời khai* + *lệch phiên bản*) chạy trong `make check` và **đỏ được**: cố ý ghi sai một dòng → `make check` exit ≠ 0 · **Bẫy:** thêm chuỗi mới vào danh sách grep là vá đúng cái đang hỏng — phải đổi sang **derive từ nguồn thật** |
 | [F-09](#f-09) | 🟢 | Múi giờ đã đúng — giữ test case `23:30 UTC` | BE | 🔓 MỞ | — | **Nạp:** test giờ mở cửa hiện có trong [be/internal](be/internal) · **Đây là finding canh gác**, không phải việc phải làm · **Đóng đúng:** chỉ khi ràng buộc hết ý nghĩa (vd bỏ MySQL khỏi Docker) · **Bẫy:** ai xoá case `23:30 UTC` (= 06:30 VN hôm sau) → quán **MỞ** thì mở lại finding, đừng sửa test cho vừa code |
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | owner | 🔓 MỞ | Trang thanh toán VietQR | **Nạp:** — **không lane nào tự đóng được**, phải chờ owner cấp 5 mẩu · **Đóng đúng:** đã nhập qua Admin › Cài đặt và trang thanh toán sinh QR **quét được bằng app ngân hàng thật** · **Bẫy:** chỉ STK chặn thật; 4 mẩu còn lại không chặn code, đừng lấy chúng làm cớ dừng việc |
 | [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | NON-CODE | ✅ ĐÓNG | — | — |
@@ -464,10 +467,28 @@ một session không làm ra nó. Đúng thứ §11 sinh ra để chặn, chỉ 
 đúng chữ thì mọi lane đứng im cho tới khi có người dọn sạch toàn repo: **khoá chéo**, và không lệnh
 nào đỏ để báo.
 
-**Đóng bằng** (`T-42`, lane NON-CODE): sửa **đúng một dòng** — `CLAUDE.md:71` — cho phạm vi "sạch"
-bám theo lane đã khai ở §1, ví dụ *"`git status --short` sạch **ở các đường dẫn lane này sở hữu**"*.
-Sửa ở §3 chứ không thêm câu vào §11, vì §3 là chỗ **định nghĩa bước** (§2: một sự thật một nhà).
-Sửa tại chỗ, không thêm dòng — [§12](CLAUDE.md) chặn trần 175 dòng.
+**Đã đóng bằng** (`T-42`, lane NON-CODE, 2026-08-11 S11, `CLAUDE.md` sửa tại chỗ — vẫn 157/175 dòng):
+
+Phải sửa **hai** dòng chứ không phải một. Sửa mỗi `:71` thì dòng mới nói *"không restore hộ"* trong
+khi §11 ngay dưới vẫn ra lệnh `git restore` — đóng finding mâu thuẫn bằng một mâu thuẫn mới. Cả hai
+dòng đều nằm trong mục *Nạp* mà `T-42` khai sẵn (`§3 dòng 71 + §11`), chỉ tiêu đề task ghi hụt.
+
+| Dòng | Trước | Sau |
+|---|---|---|
+| `:71` (§3, định nghĩa bước) | `git status --short` sạch — **toàn repo** | sạch **ở đường dẫn lane này sở hữu**: `git status --short -- <đường dẫn của lane>` rỗng; file bẩn lane khác **để nguyên**, không chặn lane này |
+| `:146` (§11, cơ chế) | file ngoài lane ⇒ **`git restore` nó** | file ngoài lane ⇒ **đừng stage**, và **đừng `git restore`** — đó là việc chưa commit của lane khác |
+
+Ba đường của bảng trên nay chỉ còn **một** hợp lệ, và là đường an toàn: đường 1 vẫn cấm nhưng §3
+thôi ép phải chọn nó · đường 2 bị §11 cấm rõ thay vì ra lệnh · **đường 3 thành đường đúng**.
+
+**Biên nhận:** `sed -n '71p' CLAUDE.md` in ra chữ mới · `wc -l < CLAUDE.md` = **157** ≤ 175 ·
+dòng dài nhất **373** ≤ 400 · §11 = **9** dòng ≤ 14 · `grep -n 'git restore' CLAUDE.md` = **1 hit
+duy nhất, và là câu cấm**.
+
+**Vế còn lại, chưa đóng được hôm nay** (`T-55`): con số kết quả — *6 commit kế tiếp không session nào
+tự chế cách lách*. Biên nhận `git log --oneline -6 | grep -c 'điểm lùi'` hôm nay **đã** = 0, nhưng 6
+commit đó làm ra **trước** khi luật đổi nên nó không chứng minh gì (cả lịch sử vẫn còn **5** hit).
+Chỉ đo được sau khi có 6 commit làm dưới luật mới. Ghi ra để không ai đọc dấu ✅ rồi tưởng đã đo xong.
 
 > **Lần cắn thứ 5 (S10, 2026-08-11).** Session nâng stack mở ra đã thấy 9 file `M` + 10 file `??`
 > của các session trước. Nó chọn **đường thứ nhất** (commit hết, `c61765e`) — đường mà bảng trên
@@ -597,6 +618,78 @@ thật một lần ở [F-22](#f-22)/[F-23](#f-23): *"file này từng ghi 🔴 
 **Không được cắt cái gì:** khối *"Đã đóng bằng"* + lệnh kiểm chứng trong mục chi tiết là **bằng
 chứng**, không phải sổ thừa — [§4](CLAUDE.md) đòi nó và nó đã bắt được bẫy `max-same-issues`
 ([F-24](#f-24)). Cắt nhầm chỗ đó là quay về "đóng finding vì đọc lại thấy ổn" mà [§7](CLAUDE.md) cấm.
+
+### F-40
+
+**🟡 `status/02-backend.md:3` ghi `Go 1.25`, `be/go.mod` là `1.26.0`** *(S11, 2026-08-11)*
+
+```bash
+awk '/^go /{print $2}' be/go.mod          # → 1.26.0
+sed -n '3p' status/02-backend.md          # → ... · Go 1.25, Gin v1.12, ...
+```
+
+Dòng đó mang ngày *"Cập nhật 2026-08-11"* và nằm trong file đã được sửa **cùng ngày** bởi `T-45`,
+một task tên là *"đồng bộ version trong tài liệu với stack thật"*. Tức doc lệch **trong vòng vài
+giờ**, không tín hiệu nào — đúng dạng hỏng mà [§10](CLAUDE.md) chống. Vì sao nó lọt: [F-41](#f-41).
+
+**Đóng đúng là bỏ số, không phải sửa số.** Header đó không cần biết Go bản mấy; ai cần thì
+`go.mod` là nhà. Sửa `1.25 → 1.26` chỉ mua được tới lần nâng Go kế tiếp, và finding này sẽ
+phải mở lại — đúng cái bẫy đã ghi sẵn ở [F-13](#f-13).
+
+### F-41
+
+**🟡 Biên nhận *"grep ra 0 hit danh sách chuỗi cũ"* là allowlist, không phải bằng chứng đồng bộ** *(S11, 2026-08-11)*
+
+Biên nhận `T-45` (đã đánh ✅) là:
+
+```bash
+grep -rnE "mysql:8\.0|golang:1\.25|alpine:3\.20|migrate:v4\.17|Next\.js 14|caddy:2-alpine|@v2\.6\.0" \
+  --include="*.md" --include="*.yml" --include=Dockerfile --include=Makefile .
+# → 0 hit
+```
+
+Nó **chạy thật và ra 0 hit**, nên task đóng hợp lệ theo [§4](CLAUDE.md). Nhưng `0 hit` ở đây chỉ
+chứng minh: *không còn đúng 7 chuỗi mà người viết task nghĩ ra được lúc đó*. Chuỗi `Go 1.25`
+(chữ hoa, dấu cách, văn xuôi) không nằm trong danh sách nên đi qua — [F-40](#f-40).
+
+**Hình dạng chung:** biên nhận liệt kê **cái sai đã biết** thì trần của nó là trí nhớ người viết.
+Biên nhận derive từ **nguồn thật** (`go.mod`, `git ls-files`) thì bắt được cả cái chưa ai nghĩ ra.
+`make status` ([scripts/status.sh](scripts/status.sh), `4d45545`) đã đổi sang dạng thứ hai và bắt
+được [F-40](#f-40) ngay lần chạy đầu — nhưng nó **chưa nằm trong `make check`**, nên hiện vẫn phải
+có người gõ tay mới thấy. Đó là vế phải đóng.
+
+### F-42
+
+**🟠 Nhiều session cùng ghi một cây làm việc — không luật nào cấm, không lệnh nào bắt** *(S11, 2026-08-11)*
+
+Đo lúc 06:47–06:48 ngày 2026-08-11, trong **một** phiên đang chạy:
+
+```bash
+ps aux | grep -c "[c]laude --output-format"   # → 6 tiến trình, 4 session riêng biệt
+git log --format='%h %ad %s' --date=format:'%H:%M' -3
+# 06:47:46  DEVOPS/T-03: điểm lùi ...      ← 3 commit rơi vào GIỮA phiên của session khác
+# 06:47:33  NON-CODE: mở F-33 + T-39 ...
+# 06:45:57  NON-CODE: điểm lùi ...
+```
+
+Ba ca đã xảy ra, đều đo được:
+
+1. **Ảnh chụp lúc mở phiên hết hạn trong 2 phút.** Session đọc `git log` ra 3 commit; hai phút sau
+   đã 6 commit, và `CLAUDE.md` + 5 file `AGENTS.md` + `fe/` xuất hiện giữa chừng. Mọi kết luận rút
+   từ lần đọc đầu đều đã sai lúc định hành động.
+2. **`be/.golangci.yml` mọc ra trong 20 giây** giữa hai lần `git status` — tức có session đang làm
+   dở `T-03` trong đúng cây đó. `git add` lúc ấy sẽ nuốt file dở của lane khác vào commit lane này.
+3. **[F-35](#f-35) là hệ quả trực tiếp.** Bản vá `F-01` nằm untracked qua nhiều phiên vì mỗi session
+   tưởng session kia đã commit; cuối cùng nó vào git như **tác dụng phụ** của một commit *"điểm lùi"*
+   nhãn NON-CODE (`c61765e`) — `T-41` tự khai *"lệch kịch bản: gom 1 commit thay vì chia theo lane"*.
+
+**Vì sao đây là lỗi luật.** [§6](CLAUDE.md) và [§11](CLAUDE.md) đã cấm sẵn mọi hành vi trên, và cả
+ba ca vẫn xảy ra — vì cả hai mục đều giả định **một session một cây**, điều không ai kiểm. Đây cũng
+là nguyên nhân gốc của tỉ lệ sổ/code mà [F-39](#f-39)·`T-52` đang đo: n session tự giác chọn task
+thì việc rẻ nhất để chọn luôn là sửa harness, nên `make status` hôm nay in ra **3/25 commit chạm code**.
+
+**Không đóng được bằng một luật viết thêm** — luật tự giác đã có và đã trượt. Phải là thứ hỏng
+thì thấy ngay: một cây một session, hoặc `git worktree` riêng mỗi lane.
 
 ---
 

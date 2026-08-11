@@ -9,7 +9,7 @@
 #   T-23  thêm `test-fe`  (typecheck + npm test)   — đóng F-30
 # Thêm vào đây, KHÔNG viết lại lệnh trong CI: một chỗ định nghĩa, hai nơi dùng.
 
-.PHONY: help check build vet test test-int cover fmt tidy lint up down logs ps
+.PHONY: help check status build vet test test-int cover fmt tidy lint up down logs ps
 
 # Compose nằm ở deploy/, còn .env nằm ở gốc repo.
 COMPOSE := docker compose --env-file .env -f deploy/docker-compose.yml
@@ -27,6 +27,10 @@ help:
 
 ## check: cổng chính — chạy trước mỗi lần commit/merge
 check: build vet lint test
+
+## status: ảnh chụp hệ thống, derive từ git + code — thay các bảng % viết tay
+status:
+	@./scripts/status.sh
 
 ## build: biên dịch toàn bộ backend
 build:

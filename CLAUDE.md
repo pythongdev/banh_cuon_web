@@ -103,7 +103,7 @@ Bốn hệ quả bắt buộc:
 ## 7. Finding / cảnh báo phát hiện giữa chừng
 
 - Thấy vấn đề mới ⇒ **thêm dòng vào [finding.md](finding.md) ngay** (ID kế tiếp, ghi đúng lane ở cột
-  *Khu vực*), rồi quay lại việc đang làm. Không sửa kèm — sửa kèm là cách `git add -A` nuốt file người khác.
+  *Context*), rồi quay lại việc đang làm. Không sửa kèm — sửa kèm là cách `git add -A` nuốt file người khác.
 - **finding.md là sổ duy nhất.** Cấm sổ thứ hai trong task.md, trong commit message, hay ở đầu file khác.
 - Đóng finding cần **bằng chứng chạy được**. Đóng vì hết giờ, hết chỗ, hoặc "đọc lại thấy ổn" ⇒ cấm.
   Bóp nhỏ finding cho vừa cái đã làm cũng cấm: khai 5 vế thì đóng 5 vế, hoặc đóng 3 và ghi 2 vế còn lại.

@@ -26,47 +26,56 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 
 ## Bảng tổng hợp
 
-| ID | Mức | Finding | Khu vực | Trạng thái | Chặn việc gì |
+| ID | Mức | Finding | Context | Trạng thái | Chặn việc gì |
 |---|---|---|---|---|---|
 | [F-01](#f-01) | 🔴 | `open_key` vẫn chỉ tính `status='open'` trong migration thật | DB | ✅ ĐÓNG | — |
-| [F-22](#f-22) | 🔴 | Repo có `.git` nhưng **0 commit** | DevOps | ✅ ĐÓNG | — |
-| [F-27](#f-27) | 🔴 | Chưa có backup, chưa từng restore thử | DevOps | 🔓 MỞ | Chạy thật ở quán |
-| [F-02](#f-02) | 🟠 | `session.total` là cache, chưa có `RecalcSession` | Thiết kế | 🔓 MỞ | `service/order.go`, checkout |
-| [F-03](#f-03) | 🟠 | Bàn `free` ⟺ phiên chưa đóng — hai nguồn sự thật (I8) | Thiết kế | 🔓 MỞ | Luồng dọn bàn |
-| [F-05](#f-05) | 🟠 | 3 việc trong scope chưa có thiết kế | Thiết kế | 🔓 MỞ | Luồng ship, quầy sửa/huỷ món |
-| [F-06](#f-06) | 🟠 | `order_tasks.status` có `waiting` chưa ai định nghĩa | DB | 🔓 MỞ *(đã có đề xuất chốt)* | Nổ combo thành việc bếp |
+| [F-22](#f-22) | 🔴 | Repo có `.git` nhưng **0 commit** | DEVOPS | ✅ ĐÓNG | — |
+| [F-27](#f-27) | 🔴 | Chưa có backup, chưa từng restore thử | DEVOPS | 🔓 MỞ | Chạy thật ở quán |
+| [F-02](#f-02) | 🟠 | `session.total` là cache, chưa có `RecalcSession` | BE | 🔓 MỞ | `service/order.go`, checkout |
+| [F-03](#f-03) | 🟠 | Bàn `free` ⟺ phiên chưa đóng — hai nguồn sự thật (I8) | NON-CODE+BE ⚠️ | 🔓 MỞ | Luồng dọn bàn |
+| [F-05](#f-05) | 🟠 | 3 việc trong scope chưa có thiết kế | NON-CODE | 🔓 MỞ | Luồng ship, quầy sửa/huỷ món |
+| [F-06](#f-06) | 🟠 | `order_tasks.status` có `waiting` chưa ai định nghĩa | NON-CODE+DB ⚠️ | 🔓 MỞ *(đã có đề xuất chốt)* | Nổ combo thành việc bếp |
 | [F-07](#f-07) | 🟠 | `orders.status` 8 giá trị, không có bảng chuyển trạng thái | BE | 🔓 MỞ | `service/order.go` |
-| [F-08](#f-08) | 🟠 | Ràng buộc ẩn: BE **chỉ chạy 1 instance** vì SSE in-memory | Kiến trúc | 🔓 MỞ | Compose prod |
+| [F-08](#f-08) | 🟠 | Ràng buộc ẩn: BE **chỉ chạy 1 instance** vì SSE in-memory | DEVOPS | 🔓 MỞ | Compose prod |
 | [F-12](#f-12) | 🟠 | `seed.sql` thiếu `staff` và `tables` (không có `qr_token`) | DB | 🔓 MỞ | Auth, toàn bộ luồng QR |
 | [F-16](#f-16) | 🟠 | Chưa có tầng `internal/service/` | BE | 🔓 MỞ | Đặt đơn (mảnh khoá) |
 | [F-17](#f-17) | 🟠 | Cột snapshot đã có, **code ghi chưa có** | BE | 🔓 MỞ | Đúng đắn báo cáo doanh thu |
 | [F-18](#f-18) | 🟠 | Chưa có test đồng thời chứng minh `open_key` chặn thật | BE | 🔓 MỞ | Nghiệm thu F-01 |
-| [F-20](#f-20) | 🟠 | Chưa có `openapi.yaml` | BE/FE | 🔓 MỞ | Sinh type FE |
-| [F-23](#f-23) | 🟠 | Chưa có `Makefile` — `make check` không tồn tại | DevOps | ✅ ĐÓNG | — |
-| [F-24](#f-24) | 🟠 | Chưa có `.golangci.yml`, chưa lint lần nào | DevOps | ✅ ĐÓNG | — |
-| [F-35](#f-35) | 🟠 | Migration + test đóng [F-01](#f-01) **chưa vào git**, chỉ nằm trên working tree | DevOps | ✅ ĐÓNG | — |
-| [F-25](#f-25) | 🟠 | Chưa có CI | DevOps | 🔓 MỞ | — |
-| [F-26](#f-26) | 🟠 | `.down.sql` viết rồi nhưng **chưa từng chạy thử** | DevOps | 🔓 MỞ | Rollback migration |
+| [F-20](#f-20) | 🟠 | Chưa có `openapi.yaml` | BE | 🔓 MỞ | Sinh type FE |
+| [F-23](#f-23) | 🟠 | Chưa có `Makefile` — `make check` không tồn tại | DEVOPS | ✅ ĐÓNG | — |
+| [F-24](#f-24) | 🟠 | Chưa có `.golangci.yml`, chưa lint lần nào | BE | ✅ ĐÓNG | — |
+| [F-35](#f-35) | 🟠 | Migration + test đóng [F-01](#f-01) **chưa vào git**, chỉ nằm trên working tree | DB+BE ⚠️ | ✅ ĐÓNG | — |
+| [F-25](#f-25) | 🟠 | Chưa có CI | DEVOPS | 🔓 MỞ | — |
+| [F-26](#f-26) | 🟠 | `.down.sql` viết rồi nhưng **chưa từng chạy thử** | DEVOPS | 🔓 MỞ | Rollback migration |
 | [F-30](#f-30) | 🟠 | Frontend 0% — chưa có thư mục `fe/` | FE | 🔓 MỞ | Toàn bộ trải nghiệm khách |
-| [F-36](#f-36) | 🟠 | Bước ĐIỂM LÙI (§3) không thi hành được: §3 đòi sạch toàn repo, §11 cấm dọn hộ lane khác | Tài liệu | 🔓 MỞ | Mọi session — mỗi phiên tự chế một cách lách |
-| [F-39](#f-39) | 🟠 | §4 bắt chép **một** sự thật vào 4–7 nơi, mâu thuẫn §2.1 — sổ ăn 80% mọi thay đổi | Tài liệu | ✅ ĐÓNG | — |
-| [F-10](#f-10) | 🟡 | Ba phiên bản `open_key` khác nhau ở ba tài liệu | Tài liệu | ✅ ĐÓNG | — |
-| [F-11](#f-11) | 🟡 | Index đề xuất trong `quality/01` lệch index thực tế | Tài liệu | 🔓 MỞ | — |
-| [F-13](#f-13) | 🟡 | README ghi "26 unit test", thực tế **32 case** | Tài liệu | 🔓 MỞ | — |
-| [F-14](#f-14) | 🟡 | Cổng fallback compose `3308/8081` lệch `.env`/README `3306/8080` | DevOps | 🔓 MỞ *(đã có bản vá 2 dòng)* | — |
-| [F-15](#f-15) | 🟡 | `FE_HOST_PORT` khai báo nhưng compose không có service `fe` | DevOps | 🔓 MỞ | Chạy FE bằng Docker |
+| [F-36](#f-36) | 🟠 | Bước ĐIỂM LÙI (§3) không thi hành được: §3 đòi sạch toàn repo, §11 cấm dọn hộ lane khác | NON-CODE | 🔓 MỞ | Mọi session — mỗi phiên tự chế một cách lách |
+| [F-39](#f-39) | 🟠 | §4 bắt chép **một** sự thật vào 4–7 nơi, mâu thuẫn §2.1 — sổ ăn 80% mọi thay đổi | NON-CODE | ✅ ĐÓNG | — |
+| [F-10](#f-10) | 🟡 | Ba phiên bản `open_key` khác nhau ở ba tài liệu | NON-CODE | ✅ ĐÓNG | — |
+| [F-11](#f-11) | 🟡 | Index đề xuất trong `quality/01` lệch index thực tế | NON-CODE | 🔓 MỞ | — |
+| [F-13](#f-13) | 🟡 | README ghi "26 unit test", thực tế **32 case** | NON-CODE | 🔓 MỞ | — |
+| [F-14](#f-14) | 🟡 | Cổng fallback compose `3308/8081` lệch `.env`/README `3306/8080` | DEVOPS | 🔓 MỞ *(đã có bản vá 2 dòng)* | — |
+| [F-15](#f-15) | 🟡 | `FE_HOST_PORT` khai báo nhưng compose không có service `fe` | DEVOPS | 🔓 MỞ | Chạy FE bằng Docker |
 | [F-19](#f-19) | 🟡 | `JWT_SECRET`/`QR_SECRET`/`TELEGRAM_*` đọc vào config, chưa code nào dùng | BE | 🔓 MỞ | — |
 | [F-21](#f-21) | 🟡 | Chưa có rate limit và `request_id` trong log | BE | 🔓 MỞ | Chống spam QR, debug sự cố |
-| [F-28](#f-28) | 🟡 | Log plaintext, chưa xoay vòng | DevOps | 🔓 MỞ | Ổ đĩa VPS |
-| [F-29](#f-29) | 🟡 | Build tại chỗ, không tag theo git SHA → không rollback 30s | DevOps | 🔓 MỞ | Quy trình deploy |
+| [F-28](#f-28) | 🟡 | Log plaintext, chưa xoay vòng | DEVOPS | 🔓 MỞ | Ổ đĩa VPS |
+| [F-29](#f-29) | 🟡 | Build tại chỗ, không tag theo git SHA → không rollback 30s | DEVOPS | 🔓 MỞ | Quy trình deploy |
 | [F-31](#f-31) | 🟡 | Ràng buộc UI đã chốt là **nghiệp vụ**, dễ bị coi là gu thẩm mỹ | FE | 🔓 MỞ | Trang `menu/[slug]` |
-| [F-33](#f-33) | 🟡 | `AGENTS.md` được khai là "tự nạp" — Claude Code 2.1.131 **không** nạp tên file đó | Tài liệu | 🔓 MỞ | Mọi quyết định dựa trên "luật lane tự vào context" |
-| [F-34](#f-34) | 🟡 | [quality/02 §1](quality/02-backend.md) chép mẫu `.golangci.yml` **schema v1**, file thật là v2 | Tài liệu | 🔓 MỞ | Ai chép theo thước sẽ được config linter không chạy |
-| [F-37](#f-37) | 🟡 | `make lint` chỉ kiểm golangci-lint **có tồn tại**, không ghim version → hai máy "lint xanh" bằng hai bộ linter khác nhau | DevOps | 🔓 MỞ | Ý nghĩa của `make check` |
-| [F-38](#f-38) | 🟡 | Nâng `mysql:8.0` → `8.4` là **một chiều**; mới diễn tập trên volume dev, chưa trên dữ liệu thật | DevOps | 🔓 MỞ | Ngày nâng MySQL trên VPS |
-| [F-09](#f-09) | 🟢 | Múi giờ đã đúng — giữ test case `23:30 UTC` | Thiết kế | 🔓 MỞ | — |
-| [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | Nội dung | 🔓 MỞ | Trang thanh toán VietQR |
-| [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | Tài liệu | ✅ ĐÓNG | — |
+| [F-33](#f-33) | 🟡 | `AGENTS.md` được khai là "tự nạp" — Claude Code 2.1.131 **không** nạp tên file đó | NON-CODE | 🔓 MỞ | Mọi quyết định dựa trên "luật lane tự vào context" |
+| [F-34](#f-34) | 🟡 | [quality/02 §1](quality/02-backend.md) chép mẫu `.golangci.yml` **schema v1**, file thật là v2 | NON-CODE | 🔓 MỞ | Ai chép theo thước sẽ được config linter không chạy |
+| [F-37](#f-37) | 🟡 | `make lint` chỉ kiểm golangci-lint **có tồn tại**, không ghim version → hai máy "lint xanh" bằng hai bộ linter khác nhau | DEVOPS | 🔓 MỞ | Ý nghĩa của `make check` |
+| [F-38](#f-38) | 🟡 | Nâng `mysql:8.0` → `8.4` là **một chiều**; mới diễn tập trên volume dev, chưa trên dữ liệu thật | DEVOPS | 🔓 MỞ | Ngày nâng MySQL trên VPS |
+| [F-09](#f-09) | 🟢 | Múi giờ đã đúng — giữ test case `23:30 UTC` | BE | 🔓 MỞ | — |
+| [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | owner | 🔓 MỞ | Trang thanh toán VietQR |
+| [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | NON-CODE | ✅ ĐÓNG | — |
+
+**Cột `Context` = lane ([CLAUDE.md §1](CLAUDE.md)) đóng được finding này** — session sau đọc một ô
+là biết **nạp gói nào** và **biên nhận là lệnh gì**, không phải đọc hết mục chi tiết mới đoán ra.
+Chỉ nhận 5 giá trị lane (`DB` · `BE` · `FE` · `DEVOPS` · `NON-CODE`), cộng `owner` cho thứ không
+lane nào đóng được vì chờ dữ liệu người thật. `A+B ⚠️` = chạm 2 lane ⇒ **phải chẻ thành 2 task**
+(§9), lane trước là lane chốt: `NON-CODE+DB` nghĩa là chốt nghĩa xong mới sửa migration.
+Lấy nhanh mọi finding của lane mình: `grep '^| \[F-' finding.md | grep '| BE |' | grep -v '✅'`.
+*(Cột này thay cột `Khu vực` cũ, 2026-08-11 — giá trị cũ trộn lane với miền `Thiết kế`/`Kiến
+trúc`/`Nội dung`, mà miền thì đã nằm ở tiêu đề mục A–E phía dưới, chép lại là nhà thứ hai §2.1.)*
 
 **Đếm:** `grep -c '^| \[F-' finding.md` cho tổng; `grep '^| \[F-' finding.md | grep -c '✅ ĐÓNG'` cho số đã đóng.
 **Bảng này là nhà duy nhất của trạng thái** (§2.1) — mục `### F-xx` chỉ giữ *bằng chứng* (ngày,

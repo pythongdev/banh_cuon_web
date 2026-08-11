@@ -77,12 +77,16 @@ Bốn hệ quả bắt buộc:
 ## 4. Đầu ra session — biên nhận, không phải lời khai
 
 - Đánh ✅ cần đủ **ba** thứ: (a) biên nhận lane chạy thật + output, (b) commit chứa thay đổi,
-  (c) dòng [finding.md](finding.md) đổi trạng thái kèm ngày + cách kiểm chứng.
+  (c) [finding.md](finding.md) đổi trạng thái kèm ngày + cách kiểm chứng.
   Thiếu một ⇒ vẫn là đang làm. "Đã viết code" ≠ "đã chạy".
 - Commit: `git add <đường dẫn cụ thể>` — **cấm `git add -A`**, **cấm `--no-verify`**.
   Message ghi lane + mã task + finding đã đóng: `BE/T-08: service/order.go, đóng F-16 F-17`.
-- Cuối session ghi vào **đúng nhà**: [task.md](task.md) (khối đầu file + đánh dấu xong) ·
-  [finding.md](finding.md) (đóng / mở mới) · [status/](status/README.md) **của đúng lane**, chỉ khi ảnh chụp đã đổi.
+- Cuối session ghi **một lần** vào nhà của từng sự thật, nơi khác đặt **link** — §2.1 áp dụng cho
+  chính bước này (`F-39`: sổ từng ăn 80% mọi thay đổi vì mục này bắt chép):
+  trạng thái finding ⇒ **chỉ** bảng tổng hợp [finding.md](finding.md) · bằng chứng (ngày, commit,
+  lệnh) ⇒ **chỉ** mục `### F-xx` · dấu ✅ + biên nhận ⇒ **chỉ** dòng task [task.md](task.md) ·
+  [status/](status/README.md) **của đúng lane**, chỉ khi ảnh chụp đã đổi.
+- **Suy ra được bằng lệnh thì cấm chép thành bảng.** Cần bảng ⇒ ghi lệnh sinh ra nó (§10).
 - Đóng một phần ⇒ ghi rõ **phần còn lại** và task sẽ đóng nốt (mẫu đúng: `F-01` để phần đồng thời ở `T-21`).
 
 ## 5. *(bỏ trống — số mục giữ nguyên vì `deploy/AGENTS.md` và `project_preparation/AGENTS.md` trỏ tới §10, §11; đánh số lại là sửa file của lane khác, xem §2.4)*

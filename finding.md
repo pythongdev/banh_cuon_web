@@ -49,7 +49,7 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-26](#f-26) | 🟠 | `.down.sql` viết rồi nhưng **chưa từng chạy thử** | DevOps | 🔓 MỞ | Rollback migration |
 | [F-30](#f-30) | 🟠 | Frontend 0% — chưa có thư mục `fe/` | FE | 🔓 MỞ | Toàn bộ trải nghiệm khách |
 | [F-36](#f-36) | 🟠 | Bước ĐIỂM LÙI (§3) không thi hành được: §3 đòi sạch toàn repo, §11 cấm dọn hộ lane khác | Tài liệu | 🔓 MỞ | Mọi session — mỗi phiên tự chế một cách lách |
-| [F-39](#f-39) | 🟠 | §4 bắt chép **một** sự thật vào 4–7 nơi, mâu thuẫn §2.1 — sổ ăn 80% mọi thay đổi, và đã đẻ ra lệch F-35 | Tài liệu | 🔓 MỞ | Mọi session — mỗi task xong tốn gấp 4 lần chính nó |
+| [F-39](#f-39) | 🟠 | §4 bắt chép **một** sự thật vào 4–7 nơi, mâu thuẫn §2.1 — sổ ăn 80% mọi thay đổi | Tài liệu | ✅ ĐÓNG | — |
 | [F-10](#f-10) | 🟡 | Ba phiên bản `open_key` khác nhau ở ba tài liệu | Tài liệu | ✅ ĐÓNG | — |
 | [F-11](#f-11) | 🟡 | Index đề xuất trong `quality/01` lệch index thực tế | Tài liệu | 🔓 MỞ | — |
 | [F-13](#f-13) | 🟡 | README ghi "26 unit test", thực tế **32 case** | Tài liệu | 🔓 MỞ | — |
@@ -557,11 +557,20 @@ thật một lần ở [F-22](#f-22)/[F-23](#f-23): *"file này từng ghi 🔴 
 
 97 dòng chép tay, viết lại mỗi session, không dòng nào là nguồn của chính nó.
 
-**Đóng bằng bốn task, theo thứ tự:** `T-48` (trạng thái finding về **một** nhà — bảng tổng hợp;
-mục chi tiết chỉ giữ **bằng chứng**) → `T-49` (bỏ bảng đối chiếu) → `T-50` (khối *Task tiếp theo*
-còn 1 dòng trỏ) → `T-51` (sửa §4 cho khớp: ghi **một** lần vào nhà của sự thật, nơi khác đặt link).
-Biên nhận cuối: lệnh dò lệch ở `T-48` ra **0 dòng**, và 12 commit sau đó có tỉ lệ sổ/code **< 1,5×**
-đo lại bằng đúng lệnh `git log --numstat` trên.
+**Đã đóng bằng** (2026-08-11, S10 — bốn task, theo thứ tự):
+
+| Task | Làm gì | Biên nhận đã chạy |
+|---|---|---|
+| `T-48` `f0654b5` | Trạng thái finding về **một** nhà = bảng tổng hợp. Bỏ khỏi 6 dòng tiêu đề `### F-xx` + 1 dòng thân bài F-35; ngày đóng ở lại cùng bằng chứng | `awk '/^### F-/{getline; if (/✅ ĐÓNG\|🔓 MỞ\|⚠️ MỞ LẠI/) print NR}' finding.md` → **rỗng** |
+| `T-49` `0966e67` | Bỏ bảng *Đối chiếu finding → task* (43 dòng, 33 hàng chép tay) → lệnh dò finding bị bỏ rơi | Chạy lệnh trên bản `task.md` **đã cắt bảng** → **0** finding 🔓 MỞ bị bỏ rơi ⇒ bảng không giữ sự thật gốc nào |
+| `T-50` `0966e67` | Khối *Task tiếp theo* 39 dòng → **5** dòng trỏ bằng lệnh | `sed -n '/^## Task tiếp theo/,/^---/p' task.md \| wc -l` = **5** |
+| `T-51` | [§4 CLAUDE.md](CLAUDE.md) không còn ra lệnh chép: ghi **một lần** vào nhà của từng sự thật, nơi khác đặt link | `wc -l < CLAUDE.md` = 157 ≤ 175; §4 = 12 dòng ≤ 14; dòng dài nhất 373 ≤ 400 |
+
+`task.md` **233 → 187 dòng**, và 82 dòng biến mất là loại phải viết lại **mỗi session**.
+
+**Vế còn lại, chưa đóng được hôm nay:** con số kết quả — *12 commit kế tiếp có tỉ lệ sổ/code
+< 1,5×*. Nó chỉ đo được **sau** khi có 12 commit mới, nên nằm ở `T-52`. Ghi ra để không ai đọc dấu
+✅ rồi tưởng đã chứng minh xong: hôm nay mới gỡ **nguyên nhân**, chưa đo **kết quả**.
 
 **Không được cắt cái gì:** khối *"Đã đóng bằng"* + lệnh kiểm chứng trong mục chi tiết là **bằng
 chứng**, không phải sổ thừa — [§4](CLAUDE.md) đòi nó và nó đã bắt được bẫy `max-same-issues`

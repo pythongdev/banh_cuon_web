@@ -48,7 +48,7 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-25](#f-25) | 🟠 | Chưa có CI | DEVOPS | 🔓 MỞ | — | **Nạp:** [quality/04 §3](quality/04-devops.md) · [Makefile](Makefile) · **Đã chốt:** CI **gọi lại** `make check` — một chỗ định nghĩa, hai nơi dùng · **Đóng đúng:** workflow gọi đúng `make check` + **1 lần chạy xanh trên remote** · **Bẫy:** chép lệnh sang YAML là đẻ nhà thứ hai (§2.1); còn bị chặn bởi vế "chưa có remote" của [F-22](#f-22) |
 | [F-26](#f-26) | 🟠 | `.down.sql` viết rồi nhưng **chưa từng chạy thử** | DEVOPS | 🔓 MỞ | Rollback migration | **Nạp:** [Makefile](Makefile) · [be/migrations/](be/migrations/) — 4 cặp up/down · **Đóng đúng:** `up → down -all → up → seed` chạy trọn vòng trên DB sạch, assert **8 món** · **Bẫy:** đây là thao tác của 7h sáng đang cháy, phải xanh ngay lần bấm đầu; seed hiện chỉ có menu ([F-12](#f-12)) nên đừng assert bàn |
 | [F-30](#f-30) | 🟠 | Frontend 0% — chưa có thư mục `fe/` | FE | 🔓 MỞ | Toàn bộ trải nghiệm khách | **Nạp:** [fe/AGENTS.md](fe/AGENTS.md) · [quality/03](quality/03-frontend.md) · [step.md Bước 4](step.md) · **Đã chốt:** thứ tự 4 bước ở [mục F-30](#f-30); nhóm route `(shop)/menu` làm được ngay, 3 nhóm còn lại bị BE chặn · **Đóng đúng:** `npm run build` + `tsc --noEmit` xanh và trang `menu` gọi **API thật** · **Bẫy:** mock BE cho xong là cấm (§8) — type phải sinh từ [F-20](#f-20) |
-| [F-36](#f-36) | 🟠 | Bước ĐIỂM LÙI (§3) không thi hành được: §3 đòi sạch toàn repo, §11 cấm dọn hộ lane khác | NON-CODE | ✅ ĐÓNG *(vế nguyên nhân; vế kết quả đo ở `T-55`)* | — | **Nạp:** [CLAUDE.md §3](CLAUDE.md) + [§11](CLAUDE.md) — đúng 2 mục, đừng đọc cả file · **Đã chốt:** mâu thuẫn và 2 cách lách đã dùng đều mô tả sẵn ở [mục F-36](#f-36) · **Đóng đúng:** phạm vi "sạch" bám theo lane đã khai ở §1, sửa **tại chỗ không thêm dòng**, `wc -l < CLAUDE.md` ≤ 175, và 6 commit sau không session nào phải tự chế cách lách |
+| [F-36](#f-36) | 🟠 | Bước ĐIỂM LÙI (§3) không thi hành được: §3 đòi sạch toàn repo, §11 cấm dọn hộ lane khác | NON-CODE | ✅ ĐÓNG *(vế nguyên nhân; vế kết quả đo ở `T-60`)* | — | **Nạp:** [CLAUDE.md §3](CLAUDE.md) + [§11](CLAUDE.md) — đúng 2 mục, đừng đọc cả file · **Đã chốt:** mâu thuẫn và 2 cách lách đã dùng đều mô tả sẵn ở [mục F-36](#f-36) · **Đóng đúng:** phạm vi "sạch" bám theo lane đã khai ở §1, sửa **tại chỗ không thêm dòng**, `wc -l < CLAUDE.md` ≤ 175, và 6 commit sau không session nào phải tự chế cách lách |
 | [F-42](#f-42) | 🟠 | **Nhiều session cùng ghi một cây làm việc** — không luật nào cấm, không lệnh nào bắt | NON-CODE | 🔓 MỞ | Mọi session: điểm lùi (§3) và `git add` từng đường dẫn (§11) đều mất tác dụng | **Nạp:** [CLAUDE.md §6](CLAUDE.md) + [§11](CLAUDE.md) — đúng 2 mục · 3 ca đã đo ở [mục F-42](#f-42) · **Đã chốt:** đây là **nguyên nhân** của `F-35` và của tỉ lệ sổ/code, không phải hệ quả — chẩn đoán ở [project_issue.md](project_preparation/project_issue.md) `P-14` · **Đóng đúng:** một luật thi hành được (một session một cây, **hoặc** worktree riêng mỗi lane) **và** một lệnh phát hiện được vi phạm; rồi 10 commit liên tiếp không ca nào tái diễn · **Bẫy:** luật tự giác không đóng được finding này — chính §6/§11 đã cấm sẵn mà 3 ca vẫn xảy ra |
 | [F-39](#f-39) | 🟠 | §4 bắt chép **một** sự thật vào 4–7 nơi, mâu thuẫn §2.1 — sổ ăn 80% mọi thay đổi | NON-CODE | ✅ ĐÓNG | — | — |
 | [F-10](#f-10) | 🟡 | Ba phiên bản `open_key` khác nhau ở ba tài liệu | NON-CODE | ✅ ĐÓNG | — | — |
@@ -485,7 +485,7 @@ thôi ép phải chọn nó · đường 2 bị §11 cấm rõ thay vì ra lện
 dòng dài nhất **373** ≤ 400 · §11 = **9** dòng ≤ 14 · `grep -n 'git restore' CLAUDE.md` = **1 hit
 duy nhất, và là câu cấm**.
 
-**Vế còn lại, chưa đóng được hôm nay** (`T-55`): con số kết quả — *6 commit kế tiếp không session nào
+**Vế còn lại, chưa đóng được hôm nay** (`T-60`): con số kết quả — *6 commit kế tiếp không session nào
 tự chế cách lách*. Biên nhận `git log --oneline -6 | grep -c 'điểm lùi'` hôm nay **đã** = 0, nhưng 6
 commit đó làm ra **trước** khi luật đổi nên nó không chứng minh gì (cả lịch sử vẫn còn **5** hit).
 Chỉ đo được sau khi có 6 commit làm dưới luật mới. Ghi ra để không ai đọc dấu ✅ rồi tưởng đã đo xong.
@@ -690,6 +690,15 @@ thì việc rẻ nhất để chọn luôn là sửa harness, nên `make status`
 
 **Không đóng được bằng một luật viết thêm** — luật tự giác đã có và đã trượt. Phải là thứ hỏng
 thì thấy ngay: một cây một session, hoặc `git worktree` riêng mỗi lane.
+
+> **Ca thứ 4, đo được (S11, `T-42`): hai session cấp cùng một mã task.** Session `T-42` đọc
+> `grep '^| \*\*T-' task.md`, thấy `T-54` là mã cuối, cấp `T-55`. Cùng lúc session `make status`
+> cũng cấp `T-55..T-59`. Cả hai đúng luật, cùng đọc một file, ra cùng một "mã kế tiếp" — **cấp phát
+> ID không phải thao tác nguyên tử**, mà không luật nào nói tới. Trùng lọt vào commit `6248132`;
+> `uniq -d` bắt được sau đó, mã mới đổi thành `T-60`. Ca này khác ba ca trên: hỏng nằm ở **nội dung
+> file**, không phải ở cây làm việc, nên `git worktree` riêng mỗi lane **không** chặn được nó —
+> `T-57` chốt cơ chế cần tính thêm vế này.
+> Dò lại bất cứ lúc nào: `grep -o '^| ~*\**T-[0-9]*' task.md | grep -o 'T-[0-9]*' | sort | uniq -d`
 
 ---
 

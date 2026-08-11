@@ -68,7 +68,10 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | Nội dung | 🔓 MỞ | Trang thanh toán VietQR |
 | [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | Tài liệu | ✅ ĐÓNG | — |
 
-**Đếm:** `grep -c '^| \[F-' finding.md` cho tổng; `grep -c '✅ ĐÓNG' finding.md` cho số đã đóng.
+**Đếm:** `grep -c '^| \[F-' finding.md` cho tổng; `grep '^| \[F-' finding.md | grep -c '✅ ĐÓNG'` cho số đã đóng.
+**Bảng này là nhà duy nhất của trạng thái** (§2.1) — mục `### F-xx` chỉ giữ *bằng chứng* (ngày,
+commit, lệnh kiểm chứng), không chép lại trạng thái. Dò vi phạm:
+`awk '/^### F-/{getline; if (/✅ ĐÓNG|🔓 MỞ|⚠️ MỞ LẠI/) print NR}' finding.md` phải ra **rỗng**.
 Còn **2 🔴 mở**: [F-27](#f-27) backup — và [F-02](#f-02) tuy 🟠 nhưng cùng họ "tiền sai" với F-01.
 
 *Lần cập nhật gần nhất (S10, 2026-08-11): session nâng stack (`T-43`/`T-44`/`T-45`) **đóng
@@ -82,7 +85,7 @@ Trước đó S9 mở [F-36](#f-36); S8 đóng [F-24](#f-24), mở [F-34](#f-34)
 ## A. Thiết kế & bất biến
 
 ### F-01
-**🔴 `open_key` vẫn chỉ tính `status='open'` trong migration thật — ✅ ĐÓNG 2026-08-10**
+**🔴 `open_key` vẫn chỉ tính `status='open'` trong migration thật**
 
 *Nguồn: S2 phát hiện · S4 kiểm chứng lại thấy chưa vá ở code · S5 vá ở code và nghiệm thu.*
 
@@ -104,7 +107,7 @@ open_key BIGINT UNSIGNED GENERATED ALWAYS AS (IF(status = 'open', table_id, NULL
 [status/01-database.md](status/01-database.md) cũng ghi ràng buộc này "chặn mỗi bàn tối đa 1 phiên" —
 đúng chữ nhưng bỏ sót đúng lỗ hổng.
 
-**Đã đóng bằng:**
+**Đã đóng bằng** (2026-08-10):
 1. [000004_fix_open_key.up.sql](be/migrations/000004_fix_open_key.up.sql) — bỏ `UNIQUE` + cột sinh, tạo lại với
    `IF(status IN ('open','billing'), table_id, NULL)`. Biểu thức cột sinh STORED không sửa tại chỗ được nên phải
    drop rồi add. Có [`.down.sql`](be/migrations/000004_fix_open_key.down.sql) quay về bản cũ.
@@ -154,7 +157,7 @@ không tin cache · ③ query đối chiếu I2 chạy mỗi tối ([quality/00 
 **Đóng bằng:** hoặc suy `tables.status` từ phiên (không lưu), hoặc giữ cột nhưng chỉ một hàm được ghi + query đối chiếu I8 mỗi tối.
 
 ### F-04
-**🟡 Sơ đồ ER vẽ thiếu đường `payments → orders` — ✅ ĐÓNG 2026-08-10** *(S2)*
+**🟡 Sơ đồ ER vẽ thiếu đường `payments → orders`** *(S2 · đóng 2026-08-10)*
 
 Schema vốn đã đúng (`payments` có cả `order_id` lẫn `table_session_id`, ràng buộc `chk_pay_target` bắt đúng
 một cột khác `NULL`). Chỉ sơ đồ mục 2.1 vẽ `payments` treo dưới `table_sessions`, khiến người đọc — kể cả
@@ -232,7 +235,7 @@ Giữ **test `23:30 UTC` (= 06:30 VN hôm sau) → quán MỞ** — đây là ca
 ## B. Lệch giữa tài liệu và code
 
 ### F-10
-**🟡 Ba phiên bản `open_key` khác nhau ở ba tài liệu — ✅ ĐÓNG 2026-08-10** *(S4, đóng cùng [F-01](#f-01))*
+**🟡 Ba phiên bản `open_key` khác nhau ở ba tài liệu** *(S4 · đóng 2026-08-10, cùng [F-01](#f-01))*
 
 | Nơi | Bản từng ghi | Bây giờ |
 |---|---|---|
@@ -388,7 +391,7 @@ Cùng cảnh: `be/AGENTS.md`, `be/migrations/AGENTS.md`, `deploy/AGENTS.md`,
 không `-A`). Biên nhận: `git ls-files be/migrations/000004_fix_open_key.up.sql` ra đúng 1 dòng và
 `git status --short | grep -c '^??'` = 0 cho các file kể trên.
 
-**✅ ĐÓNG 2026-08-11** (S10, commit `c61765e`). Biên nhận:
+**Đã đóng bằng** (2026-08-11, S10, commit `c61765e`). Biên nhận:
 
 ```
 git ls-files be/migrations/000004_fix_open_key.up.sql   → 1 dòng
@@ -530,17 +533,19 @@ trong một mình task.md** (`grep -c 'T-03' task.md`).
 một sự thật ⇒ đặt link"*. [§4](CLAUDE.md) ngay dưới lại liệt kê **năm** nơi phải ghi cuối session.
 Hai luật đánh nhau và §4 thắng vì nó cụ thể hơn — nên mọi session đều chép, đúng thứ §2.1 cấm.
 
-**Hậu quả đã hiện, không phải giả thuyết —** lệch đang sống trong repo lúc mở finding này:
+**Hậu quả đã hiện —** trạng thái không có nhà cố định, nên đến việc **kiểm** nó cũng không tin được:
 
-| Nơi | Nói gì về F-35 |
+| Nơi một finding có thể ghi trạng thái | Bao nhiêu finding dùng |
 |---|---|
-| Bảng tổng hợp, [finding.md:47](finding.md) | `✅ ĐÓNG` |
-| Mục `### F-35` | vẫn nguyên văn một finding **đang mở**: không ngày đóng, không khối *"Đã đóng bằng"* |
+| Cột *Trạng thái* bảng tổng hợp | **39/39** |
+| Dòng tiêu đề `### F-xx` | **6** (F-01, F-04, F-10, F-22, F-23, F-24) |
+| Một dòng riêng giữa thân bài | **1** ([F-35](#f-35)) |
 
-`T-41` đóng F-35 nhưng chỉ sửa được một trong hai chỗ. Đây **đúng cơ chế** đã cắn ở
-[F-22](#f-22)/[F-23](#f-23) (*"file này từng ghi 🔴 MỞ trong khi task.md đã ghi đóng"*), tái phát
-sau đúng một ngày. Bài học ghi ở cuối file này — *"cùng một sự thật ghi ở hai nơi thì sớm muộn
-cũng lệch"* — đã được chứng minh lần thứ ba mà cấu trúc đẻ ra nó vẫn còn nguyên.
+Lệnh dò lệch viết lần đầu (chỉ nhìn dòng tiêu đề) báo F-35 **LỆCH** — **sai**: F-35 có ghi đóng
+đầy đủ kèm commit `c61765e`, chỉ nằm ở chỗ khác. Không có nhà cố định thì mọi lệnh kiểm đều phải
+**đoán chỗ**, và câu trả lời phụ thuộc chỗ đoán — tức là không kiểm được. Cùng cấu trúc này đã cắn
+thật một lần ở [F-22](#f-22)/[F-23](#f-23): *"file này từng ghi 🔴 MỞ trong khi `task.md` đã ghi
+đóng"*. Lần đó lệch thật, lần này mới chỉ là không kiểm được — và thứ tự đó không tự đảo ngược.
 
 **Ba cấu trúc không giữ sự thật gốc nào, chỉ chép lại thứ đã có chỗ khác:**
 
@@ -623,7 +628,7 @@ FE sẽ gõ tay và lệch BE — lỗi tích hợp phổ biến nhất. Viết 
 ## D. DevOps
 
 ### F-22
-**🔴 Repo có `.git` nhưng 0 commit — ✅ ĐÓNG 2026-08-10** *(S3, S4 kiểm lại, S5 đóng)*
+**🔴 Repo có `.git` nhưng 0 commit** *(S3 · S4 kiểm lại · S5 đóng 2026-08-10)*
 
 Trạng thái cũ: file đã `git add` nhưng chưa commit lần nào — không có lịch sử, không revert được,
 không CI được, một lệnh xoá nhầm là mất sạch.
@@ -651,7 +656,7 @@ kiểm chứng được, không phải ghi ước lượng.
 > hai sổ đã gộp làm một, xem [Đã gộp về một sổ](#-đã-gộp-về-một-sổ-2026-08-10).
 
 ### F-23
-**🟠 Chưa có `Makefile` — ✅ ĐÓNG 2026-08-10** *(S3, S5 đóng)*
+**🟠 Chưa có `Makefile`** *(S3 · S5 đóng 2026-08-10)*
 
 [quality/README.md](quality/README.md) đặt `make check` làm **cổng chất lượng duy nhất** — mà file đó không tồn tại.
 Tiêu chuẩn chưa thực thi được thì chưa tính là có.
@@ -665,9 +670,9 @@ Tiêu chuẩn chưa thực thi được thì chưa tính là có.
 Target `up`/`down`/`logs`/`ps` đã nhúng sẵn `--env-file .env` nên ai dùng `make up` không dính [F-14](#f-14).
 
 ### F-24
-**🟠 Chưa có `.golangci.yml`, chưa lint lần nào — ✅ ĐÓNG 2026-08-11**
+**🟠 Chưa có `.golangci.yml`, chưa lint lần nào**
 
-*Nguồn: S3 phát hiện · S8 vá và nghiệm thu (T-03).*
+*Nguồn: S3 phát hiện · S8 vá và nghiệm thu 2026-08-11 (T-03).*
 
 Code đã có sẵn `//nolint:errcheck` viết chờ linter mà linter chưa chạy bao giờ. Chạy lần đầu lúc code còn ít
 là rẻ nhất. Bộ linter tối thiểu: `errcheck`, `govet`, `staticcheck`, `gosec`, `sqlclosecheck`,

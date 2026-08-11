@@ -1,8 +1,16 @@
 name: banhcuon
 
 services:
+  # 8.4 là dòng LTS hiện hành (8.0 đã hết vòng đời 04/2026). KHÔNG dùng tag
+  # `latest`/`lts`: `latest` đang trỏ dòng Innovation, ba tháng đổi một lần.
+  #
+  # ⚠️ Volume `mysql_data` tạo bởi 8.0 sẽ được 8.4 nâng cấp tại chỗ ngay lần
+  # khởi động đầu — một chiều, không hạ lại 8.0 được. Máy dev thì cứ để nó
+  # nâng; trên máy thật phải dump trước, và chạy ngoài giờ bán 6h–11h.
+  # 8.4 cũng bỏ `mysql_native_password` khỏi mặc định — user do image tự tạo
+  # đã là `caching_sha2_password`, driver Go và migrate đều nói được.
   mysql:
-    image: mysql:8.0
+    image: mysql:8.4
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DATABASE}
@@ -24,7 +32,7 @@ services:
   # Chạy migration rồi thoát. `restart: on-failure` để tự thử lại
   # nếu MySQL chưa kịp sẵn sàng.
   migrate:
-    image: migrate/migrate:v4.17.1
+    image: migrate/migrate:v4.19.1
     volumes: ["../be/migrations:/migrations:ro"]
     command: ["-path", "/migrations", "-database", "${MIGRATE_URL}", "up"]
     depends_on:
@@ -34,7 +42,7 @@ services:
   # Nạp thực đơn thật. Chạy thủ công:
   #   docker compose --profile tools run --rm seed
   seed:
-    image: mysql:8.0
+    image: mysql:8.4
     profiles: ["tools"]
     environment:
       MYSQL_DATABASE: ${MYSQL_DATABASE}

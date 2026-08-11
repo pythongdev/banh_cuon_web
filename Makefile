@@ -60,7 +60,9 @@ tidy:
 lint:
 	@[ -x "$(GOLANGCI)" ] || { \
 		echo "Chưa cài golangci-lint. Cài đúng một lệnh:"; \
-		echo "  go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.6.0"; \
+		echo "  GOTOOLCHAIN=go1.26.5 go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.12.2"; \
+		echo "  (GOTOOLCHAIN là bắt buộc: linter build bằng Go cũ hơn 'go' directive"; \
+		echo "   trong be/go.mod thì từ chối chạy, và bước lint này đỏ.)"; \
 		exit 1; }
 	cd be && "$(GOLANGCI)" run
 

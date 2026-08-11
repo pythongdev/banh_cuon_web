@@ -59,8 +59,8 @@ Hai lựa chọn cấu hình đáng giữ:
 
 | Service | Vai trò | Điểm đáng chú ý |
 |---|---|---|
-| `mysql` | MySQL 8.0 | `utf8mb4_unicode_ci`, `--default-time-zone=+07:00`, healthcheck `mysqladmin ping` 5s×20 |
-| `migrate` | migrate/migrate v4.17.1 | chạy rồi thoát, `restart: on-failure` phòng MySQL chưa sẵn sàng |
+| `mysql` | MySQL 8.4 LTS | `utf8mb4_unicode_ci`, `--default-time-zone=+07:00`, healthcheck `mysqladmin ping` 5s×20 |
+| `migrate` | migrate/migrate v4.19.1 | chạy rồi thoát, `restart: on-failure` phòng MySQL chưa sẵn sàng |
 | `seed` | nạp thực đơn | để trong `profiles: ["tools"]` → **không tự chạy**, phải gọi tay. Đúng: seed không nên chạy lại mỗi lần up |
 | `be` | build từ `../be` | `depends_on` cả `service_healthy` (mysql) lẫn `service_completed_successfully` (migrate) |
 
@@ -69,7 +69,8 @@ Volume `mysql_data` và `uploads_data` tách riêng — `down` không mất dữ
 ### Dockerfile backend — [be/Dockerfile](../be/Dockerfile)
 
 Multi-stage, và làm đúng gần hết các điểm quan trọng:
-- build `golang:1.25-alpine` → runtime `alpine:3.20`, chỉ copy binary.
+- build `golang:1.26-alpine` → runtime `alpine:3.24`, chỉ copy binary. Cả hai đều là alpine 3.24,
+  và `golang:1.26-alpine` khớp `toolchain go1.26.5` khai trong [be/go.mod](../be/go.mod).
 - `CGO_ENABLED=0 -trimpath -ldflags="-s -w"` → binary tĩnh, nhỏ.
 - **Chạy bằng user không phải root** (`adduser -D -u 10001 app`).
 - `tzdata` cài ở cả hai stage + `ENV TZ=Asia/Ho_Chi_Minh`.

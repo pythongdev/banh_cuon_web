@@ -49,6 +49,7 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-26](#f-26) | 🟠 | `.down.sql` viết rồi nhưng **chưa từng chạy thử** | DevOps | 🔓 MỞ | Rollback migration |
 | [F-30](#f-30) | 🟠 | Frontend 0% — chưa có thư mục `fe/` | FE | 🔓 MỞ | Toàn bộ trải nghiệm khách |
 | [F-36](#f-36) | 🟠 | Bước ĐIỂM LÙI (§3) không thi hành được: §3 đòi sạch toàn repo, §11 cấm dọn hộ lane khác | Tài liệu | 🔓 MỞ | Mọi session — mỗi phiên tự chế một cách lách |
+| [F-39](#f-39) | 🟠 | §4 bắt chép **một** sự thật vào 4–7 nơi, mâu thuẫn §2.1 — sổ ăn 80% mọi thay đổi, và đã đẻ ra lệch F-35 | Tài liệu | 🔓 MỞ | Mọi session — mỗi task xong tốn gấp 4 lần chính nó |
 | [F-10](#f-10) | 🟡 | Ba phiên bản `open_key` khác nhau ở ba tài liệu | Tài liệu | ✅ ĐÓNG | — |
 | [F-11](#f-11) | 🟡 | Index đề xuất trong `quality/01` lệch index thực tế | Tài liệu | 🔓 MỞ | — |
 | [F-13](#f-13) | 🟡 | README ghi "26 unit test", thực tế **32 case** | Tài liệu | 🔓 MỞ | — |
@@ -503,6 +504,63 @@ minh restore ngược về 8.0 từ dump chạy được. Biên nhận: dán th�
 `SELECT VERSION()` ở cả hai chiều.
 Biên nhận: `sed -n '71p' CLAUDE.md` in ra chữ mới, và `git log --oneline -6 | grep -c 'điểm lùi'` = 0
 sau một session chạy dưới luật mới.
+
+---
+
+### F-39
+**🟠 Bước GHI SỔ ([CLAUDE.md §4](CLAUDE.md)) bắt chép cùng một sự thật vào 4–7 nơi — mâu thuẫn chính §2.1** *(S10, 2026-08-11)*
+
+**Đo trên 12 commit `1b3421f~1..73ad197`** — ghim khoảng để đo lại được y hệt (§10):
+
+```bash
+git log --numstat --format= 1b3421f~1..73ad197 | awk 'NF==3 {
+  if ($3 ~ /(task|finding|step|README|AGENTS|CLAUDE)\.md$|^(quality|status|project_preparation)\//)
+    so+=$1+$2; else code+=$1+$2 }
+  END { printf "sổ=%d code=%d tỉ lệ=%.1f×\n", so, code, so/code }'
+# → sổ=1713 code=426 tỉ lệ=4.0×   · sổ chiếm 80% toàn bộ thay đổi
+#   7/12 commit không có MỘT dòng code nào
+```
+
+Một sự thật duy nhất — *"F-24 đã đóng ngày 2026-08-11 bằng `783bbe2`"* — hiện nằm ở **16 chỗ**
+trong 5 file (`grep -rn 'F-24' --include='*.md' .`): finding.md 8, task.md 4, status/04 2,
+status/02 1, be/AGENTS.md 1, cộng commit message. Riêng để đánh ✅ cho T-03 phải sửa **6 vị trí
+trong một mình task.md** (`grep -c 'T-03' task.md`).
+
+**Vì sao đây là lỗi luật chứ không phải lỗi người làm:** [§2.1](CLAUDE.md) viết *"Cấm chép. Cần lại
+một sự thật ⇒ đặt link"*. [§4](CLAUDE.md) ngay dưới lại liệt kê **năm** nơi phải ghi cuối session.
+Hai luật đánh nhau và §4 thắng vì nó cụ thể hơn — nên mọi session đều chép, đúng thứ §2.1 cấm.
+
+**Hậu quả đã hiện, không phải giả thuyết —** lệch đang sống trong repo lúc mở finding này:
+
+| Nơi | Nói gì về F-35 |
+|---|---|
+| Bảng tổng hợp, [finding.md:47](finding.md) | `✅ ĐÓNG` |
+| Mục `### F-35` | vẫn nguyên văn một finding **đang mở**: không ngày đóng, không khối *"Đã đóng bằng"* |
+
+`T-41` đóng F-35 nhưng chỉ sửa được một trong hai chỗ. Đây **đúng cơ chế** đã cắn ở
+[F-22](#f-22)/[F-23](#f-23) (*"file này từng ghi 🔴 MỞ trong khi task.md đã ghi đóng"*), tái phát
+sau đúng một ngày. Bài học ghi ở cuối file này — *"cùng một sự thật ghi ở hai nơi thì sớm muộn
+cũng lệch"* — đã được chứng minh lần thứ ba mà cấu trúc đẻ ra nó vẫn còn nguyên.
+
+**Ba cấu trúc không giữ sự thật gốc nào, chỉ chép lại thứ đã có chỗ khác:**
+
+| Cấu trúc | Dòng | Suy ra được từ | Task |
+|---|---|---|---|
+| Cột *Trạng thái* bảng tổng hợp finding.md | 38 | dòng tiêu đề `### F-xx` | `T-48` |
+| Bảng *Đối chiếu finding → task* cuối task.md | 32 | cột *Finding phải đóng* + *Đầu ra* của bảng task | `T-49` |
+| Khối *Task tiếp theo* đầu task.md | 27 | dòng task chưa `✅` đầu tiên | `T-50` |
+
+97 dòng chép tay, viết lại mỗi session, không dòng nào là nguồn của chính nó.
+
+**Đóng bằng bốn task, theo thứ tự:** `T-48` (trạng thái finding về **một** nhà — bảng tổng hợp;
+mục chi tiết chỉ giữ **bằng chứng**) → `T-49` (bỏ bảng đối chiếu) → `T-50` (khối *Task tiếp theo*
+còn 1 dòng trỏ) → `T-51` (sửa §4 cho khớp: ghi **một** lần vào nhà của sự thật, nơi khác đặt link).
+Biên nhận cuối: lệnh dò lệch ở `T-48` ra **0 dòng**, và 12 commit sau đó có tỉ lệ sổ/code **< 1,5×**
+đo lại bằng đúng lệnh `git log --numstat` trên.
+
+**Không được cắt cái gì:** khối *"Đã đóng bằng"* + lệnh kiểm chứng trong mục chi tiết là **bằng
+chứng**, không phải sổ thừa — [§4](CLAUDE.md) đòi nó và nó đã bắt được bẫy `max-same-issues`
+([F-24](#f-24)). Cắt nhầm chỗ đó là quay về "đóng finding vì đọc lại thấy ổn" mà [§7](CLAUDE.md) cấm.
 
 ---
 

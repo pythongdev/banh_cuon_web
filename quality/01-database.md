@@ -1,4 +1,4 @@
-# 01 — Chất lượng Database (MySQL 8)
+# 01 — Chất lượng Database (MySQL 8.4 LTS)
 
 > Liên quan: [step.md — Bước 2](../step.md), [04-devops.md](04-devops.md) (backup, CI)
 
@@ -162,7 +162,7 @@ File backup 200 byte nghĩa là `mysqldump` lỗi nhưng vẫn tạo file. Khôn
 
 ```bash
 # Trên máy cá nhân, KHÔNG phải trên VPS
-docker run --name restore-test -e MYSQL_ROOT_PASSWORD=test -d mysql:8
+docker run --name restore-test -e MYSQL_ROOT_PASSWORD=test -d mysql:8.4
 gunzip < backup-2026-08-01.sql.gz | docker exec -i restore-test mysql -uroot -ptest banhcuon
 
 # Đối chiếu

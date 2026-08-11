@@ -1,6 +1,9 @@
 # Hướng dẫn xây dựng hệ thống bán bánh cuốn (DB → BE → FE → Deploy)
 
-> **Stack:** MySQL 8 + Go (Gin + sqlc) + Next.js 14 (App Router, TypeScript, Tailwind) + Docker Compose + Caddy.
+> **Stack:** MySQL 8.4 LTS + Go 1.26 (Gin + sqlc) + Next.js 16 (App Router, TypeScript, Tailwind 4)
+> + Docker Compose + Caddy 2.11.
+> Con số ở trên chỉ để đọc cho nhanh — **version chốt nằm ở [be/go.mod](be/go.mod) và
+> [deploy/docker-compose.yml](deploy/docker-compose.yml)**; lệch thì hai file đó thắng.
 > **Phạm vi đã chốt:** xem [project_preparation/00-scope.md](project_preparation/00-scope.md).
 
 Đây **không chỉ là website bán hàng** — nó là một hệ thống 3 phần:
@@ -869,6 +872,11 @@ Frontend dùng `@microsoft/fetch-event-source` (đã có sẵn trong project tr�
 
 ### 4.1 Khởi tạo
 
+Dùng `@latest`, đừng ghim số ở đây — `package.json` do lệnh này đẻ ra mới là nhà của version
+(§2 "one fact one home"). Tính tới **2026-08-11**, `@latest` cho ra Next 16.3 · React 19.2 ·
+Tailwind 4.3 · TypeScript 7.0 — mốc mà mục 4 này được viết dựa trên. Chạy Node **24 LTS**
+(dòng Current 26 chưa LTS tới 10/2026, đừng đưa lên máy thật).
+
 ```bash
 cd fe
 npx create-next-app@latest . --typescript --tailwind --app --src-dir --eslint
@@ -1028,7 +1036,7 @@ api.interceptors.request.use((cfg) => {
 ```yaml
 services:
   mysql:
-    image: mysql:8.0
+    image: mysql:8.4
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DATABASE}
@@ -1197,7 +1205,7 @@ services:
     restart: unless-stopped
 
   caddy:
-    image: caddy:2-alpine
+    image: caddy:2.11-alpine
     ports: ["80:80", "443:443"]
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro

@@ -1,4 +1,4 @@
-# 03 — Chất lượng Frontend (Next.js 14 + TypeScript)
+# 03 — Chất lượng Frontend (Next.js 16 + TypeScript)
 
 > Liên quan: [step.md — Bước 4](../step.md), [02-backend.md](02-backend.md) (hợp đồng API)
 

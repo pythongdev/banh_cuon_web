@@ -107,16 +107,13 @@ Docker healthcheck gọi nó mỗi 10s.
 
 ## Lỗi lệch cần sửa
 
-**Cổng fallback không khớp tài liệu.**
-[docker-compose.yml:16](../deploy/docker-compose.yml#L16) dùng `${MYSQL_HOST_PORT:-3308}` và
-[dòng 63](../deploy/docker-compose.yml#L63) dùng `${BE_HOST_PORT:-8081}`, trong khi
-[.env](../.env)/[.env.example](../.env.example) đặt `3306`/`8080` và [README](../README.md)
-hướng dẫn theo `3306`/`8080`.
-→ Chạy đúng `--env-file ../.env` thì không sao. Quên cờ đó thì service lên ở cổng khác và
-mọi lệnh `curl` trong README đều fail — mất thời gian debug vô ích.
-**Cách sửa đã chốt ở [F-14](../finding.md#f-14):** bỏ hẳn fallback, dùng `${VAR:?thông báo}` để
-Compose dừng ngay kèm câu tiếng Việt — fallback im lặng chính là thứ sinh ra lỗi này.
-Dùng `make up` thì đã miễn nhiễm sẵn, nhưng README vẫn đang bảo người ta gõ `docker compose` thẳng.
+Không còn. Cổng fallback lệch đã đóng ([F-14](../finding.md#f-14), 2026-08-11): compose không còn
+giá trị mặc định im lặng — thiếu `MYSQL_HOST_PORT`/`BE_HOST_PORT` thì lệnh **dừng ngay** kèm câu
+tiếng Việt. Kiểm lại bằng một lệnh:
+
+```bash
+docker compose -f deploy/docker-compose.yml config   # cố tình thiếu --env-file ⇒ phải ĐỎ
+```
 
 ## Thứ tự nên làm
 
@@ -126,7 +123,7 @@ Dùng `make up` thì đã miễn nhiễm sẵn, nhưng README vẫn đang bảo 
    Đi liền sau remote vì không có remote thì không có chỗ chạy CI.
 3. **`make db-test`** (`T-05`): vòng `up → down -all → up → seed → assert`, gắn vào `check`.
    Bắt được `.down.sql` viết sai — thứ chỉ lộ ra lúc 7h sáng đang cháy.
-4. Sửa cổng fallback trong compose ([F-14](../finding.md#f-14)) — rẻ, gộp vào commit dọn tài liệu.
+4. ~~Sửa cổng fallback trong compose ([F-14](../finding.md#f-14))~~ — **xong 2026-08-11**.
 5. **Log có cấu trúc + `request_id`** (`T-12`), trước khi có nhiều endpoint để debug.
 6. Phần production (Caddy, compose prod, backup, rollback) — **để sau**, khi đã có frontend
    để deploy. Làm sớm chỉ tạo cấu hình chờ mốc meo.

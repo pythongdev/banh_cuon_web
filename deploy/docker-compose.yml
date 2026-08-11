@@ -21,7 +21,7 @@ services:
       --character-set-server=utf8mb4
       --collation-server=utf8mb4_unicode_ci
       --default-time-zone=+07:00
-    ports: ["${MYSQL_HOST_PORT:-3308}:3306"]
+    ports: ["${MYSQL_HOST_PORT:?thiếu MYSQL_HOST_PORT — chạy kèm --env-file ../.env, hoặc dùng make up}:3306"]
     volumes: [mysql_data:/var/lib/mysql]
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
@@ -68,7 +68,7 @@ services:
       CORS_ORIGINS: ${CORS_ORIGINS}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
       TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID}
-    ports: ["${BE_HOST_PORT:-8081}:8080"]
+    ports: ["${BE_HOST_PORT:?thiếu BE_HOST_PORT — chạy kèm --env-file ../.env, hoặc dùng make up}:8080"]
     volumes: [uploads_data:/app/uploads]
     depends_on:
       mysql: { condition: service_healthy }

@@ -10,7 +10,7 @@ backend chưa hề dùng tới.
 
 ## Đã có
 
-### 4 migration, đủ cặp up/down
+### 5 migration, đủ cặp up/down
 
 | File | Bảng | Dòng |
 |------|------|------|
@@ -18,6 +18,7 @@ backend chưa hề dùng tới.
 | [000002_tables_staff.up.sql](../../be/migrations/000002_tables_staff.up.sql) | `tables`, `staff`, `table_sessions` | 45 |
 | [000003_orders.up.sql](../../be/migrations/000003_orders.up.sql) | `orders`, `order_items`, `order_item_options`, `order_tasks`, `payments`, `order_status_history`, `store_settings` | 129 |
 | [000004_fix_open_key.up.sql](../../be/migrations/000004_fix_open_key.up.sql) | *(không thêm bảng)* — vá [F-01](../../finding.md#f-01): `open_key` tính cả `billing` | 30 |
+| [000005_order_constraints.up.sql](../../be/migrations/000005_order_constraints.up.sql) | *(không thêm bảng)* — siết ràng buộc đơn, đóng [F-45](../../finding.md#f-45) [F-46](../../finding.md#f-46) [F-47](../../finding.md#f-47) | 31 |
 
 **Tổng 16 bảng** (`grep -h 'CREATE TABLE' be/migrations/*.up.sql | wc -l`).
 Tất cả `ENGINE=InnoDB`, `utf8mb4_unicode_ci`.
@@ -35,6 +36,9 @@ Tất cả `ENGINE=InnoDB`, `utf8mb4_unicode_ci`.
 | `chk_pay_target` | [000003:93-95](../../be/migrations/000003_orders.up.sql#L93-L95) | Một payment trỏ **đúng một** đích: hoặc `order_id`, hoặc `table_session_id` |
 | `chk_settings_singleton` | [000003:128](../../be/migrations/000003_orders.up.sql#L128) | `store_settings` chỉ có duy nhất hàng `id = 1` |
 | `UNIQUE uq_optgroup_product_code`, `uq_option_group_code` | migration 1 | Không trùng mã nhóm/option trong cùng món |
+| `chk_items_qty`, `chk_tasks_qty` | [000005](../../be/migrations/000005_order_constraints.up.sql) | `quantity > 0` ở `order_items` + `order_tasks` — `UNSIGNED` chỉ chặn âm, không chặn 0 |
+| `chk_order_channel_fulfillment` | [000005](../../be/migrations/000005_order_constraints.up.sql) | Chỉ 4 tổ hợp `channel`×`fulfillment` hợp lệ theo [00-scope §2](../../project_preparation/00-scope.md) — chặn tổ hợp vô nghĩa kiểu `(qr_table, delivery)` |
+| `fk_items_product` (RESTRICT) | [000005](../../be/migrations/000005_order_constraints.up.sql) | `order_items.product_id` rác — món ngừng bán dùng `is_active`, không `DELETE`, nên FK không cản nghiệp vụ |
 
 ### Tiền là số nguyên ở mọi nơi
 `base_price`, `price_delta`, `subtotal`, `unit_price`, `line_total`, `total`, `amount`

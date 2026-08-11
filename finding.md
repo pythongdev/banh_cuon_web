@@ -69,9 +69,9 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-41](#f-41) | 🟡 | Biên nhận dạng *"grep ra 0 hit danh sách chuỗi cũ"* không chứng minh được đồng bộ — nó là **allowlist**, chỉ phủ những chuỗi đã nghĩ ra | NON-CODE | 🔓 MỞ | Mọi task dọn tài liệu hàng loạt | **Nạp:** biên nhận `T-45` trong [task.md](task.md) · [scripts/status.sh](scripts/status.sh) mục *LỆCH PHIÊN BẢN* · **Đã chốt:** ca cụ thể là [F-40](#f-40) — `T-45` grep `golang:1\.25` (chuỗi image) nên `Go 1.25` (văn xuôi) sống sót, biên nhận vẫn báo **0 hit** · **Đóng đúng:** hai kiểm tra của `make status` (*lời khai* + *lệch phiên bản*) chạy trong `make check` và **đỏ được**: cố ý ghi sai một dòng → `make check` exit ≠ 0 · **Bẫy:** thêm chuỗi mới vào danh sách grep là vá đúng cái đang hỏng — phải đổi sang **derive từ nguồn thật** |
 | [F-43](#f-43) | 🟡 | [be/AGENTS.md:5](be/AGENTS.md#L5) trỏ `migrations/AGENTS.md` — file đã dời sang [design/data_base/04-yeu-cau.md](design/data_base/04-yeu-cau.md) (2026-08-12), link **gãy** | BE | 🔓 MỞ | Lane BE mở gói làm việc, không tìm ra luật lane DB | **Nạp:** [be/AGENTS.md:5](be/AGENTS.md#L5) — đúng 1 dòng · **Đã chốt:** nhà mới là `design/data_base/04-yeu-cau.md`, đường dẫn tương đối từ `be/` là `../design/data_base/04-yeu-cau.md` · **Đóng đúng:** `make status` mục *KIỂM TRA LỜI KHAI* không còn dòng `be/AGENTS.md → migrations/AGENTS.md` · **Bẫy:** NON-CODE gây ra nhưng **không được tự sửa** — `be/AGENTS.md` là file lane BE (§2.4), sửa hộ là đúng thói quen đã sinh ra [F-42](#f-42) |
 | [F-44](#f-44) | 🟡 | Dời 4 file DB xong nhưng `be/migrations/` **không còn `AGENTS.md`** — mất cơ chế "vào thư mục nào nạp luật thư mục đó" | NON-CODE | 🔓 MỞ | Mọi session lane DB | **Nạp:** [CLAUDE.md §1 dòng DB](CLAUDE.md) · [design/data_base/04-yeu-cau.md](design/data_base/04-yeu-cau.md) · **Đã chốt:** đây là **giá phải trả có ý thức** của việc gom 4 sự thật DB về một nhà — không phải sơ suất · **Đóng đúng:** hoặc chứng minh §1 đủ để lane DB nạp đúng gói (một session thật, giống [F-33](#f-33)), hoặc dựng lại lối vào ở `be/migrations/` mà **không** đẻ nhà thứ hai (§2.3 cấm file chỉ điều hướng) · **Bẫy:** đặt lại một `AGENTS.md` chỉ chứa 1 dòng link là vi phạm §2.3 — cần cách khác |
-| [F-45](#f-45) | 🟡 | [02-luat §2](design/data_base/02-luat.md) đòi `CHECK (quantity > 0)` cho `order_items`/`order_tasks` — migration thật không có, `UNSIGNED` chỉ chặn âm, **không chặn 0** | DB | 🔓 MỞ | — | **Nạp:** [02-luat §2](design/data_base/02-luat.md) · [000003_orders.up.sql](be/migrations/000003_orders.up.sql) — đếm CHECK ra đúng 3, không cái nào về `quantity` · **Đóng đúng:** migration mới thêm CHECK + test-int INSERT `quantity=0` bị **từ chối**, hoặc bỏ dòng đòi hỏi khỏi luật kèm lý do — chọn một (§10 không có lựa chọn thứ ba) · **Bẫy:** vế `CHECK (unit_price >= 0)` cùng bảng luật thì `UNSIGNED` đã phủ — đừng khai thiếu to hơn thật |
-| [F-46](#f-46) | 🟡 | `order_items.product_id` **không có FK** — mâu thuẫn [02-luat §2](design/data_base/02-luat.md) "FK đầy đủ tất cả bảng con", trong khi §7 cùng file đã cấm `DELETE FROM products` | DB | 🔓 MỞ | — | **Nạp:** [000003_orders.up.sql](be/migrations/000003_orders.up.sql) (`fk_items` ra đúng 1 hit: `fk_items_order`) · [02-luat §2 + §7](design/data_base/02-luat.md) · **Đóng đúng:** hoặc migration mới thêm `fk_items_product`, hoặc luật §2 ghi ngoại lệ có chủ đích (snapshot tự đứng) — hai sổ phải khớp · **Bẫy:** nếu thêm FK thì để `RESTRICT` mặc định, cấm `CASCADE` — xoá món mà kéo mất `order_items` là mất dữ liệu tiền |
-| [F-47](#f-47) | 🟡 | `orders.channel` × `fulfillment` không có CHECK chéo — DB nhận tổ hợp vô nghĩa như `(qr_table, delivery)` | DB | 🔓 MỞ | `service/order.go` ([F-16](#f-16)) dễ trôi khỏi scope | **Nạp:** [00-scope §2](project_preparation/00-scope.md) — đúng 4 tổ hợp hợp lệ · [000003_orders.up.sql](be/migrations/000003_orders.up.sql) (`chk_order_dinein` chỉ ràng theo `fulfillment`) · **Đóng đúng:** CHECK chéo trong migration mới (`web` ⟺ `delivery`/`pickup`; `qr_table`/`staff_pos` ⟺ `dine_in`) + test-int tổ hợp sai bị **từ chối** · **Bẫy:** để service tự giữ là ràng buộc bị lách bởi `UPDATE` tay — đúng nguyên tắc mở đầu [02-luat §2](design/data_base/02-luat.md) |
+| [F-45](#f-45) | 🟡 | [02-luat §2](design/data_base/02-luat.md) đòi `CHECK (quantity > 0)` cho `order_items`/`order_tasks` — migration thật không có, `UNSIGNED` chỉ chặn âm, **không chặn 0** | DB | ✅ ĐÓNG | — | — |
+| [F-46](#f-46) | 🟡 | `order_items.product_id` **không có FK** — mâu thuẫn [02-luat §2](design/data_base/02-luat.md) "FK đầy đủ tất cả bảng con", trong khi §7 cùng file đã cấm `DELETE FROM products` | DB | ✅ ĐÓNG | — | — |
+| [F-47](#f-47) | 🟡 | `orders.channel` × `fulfillment` không có CHECK chéo — DB nhận tổ hợp vô nghĩa như `(qr_table, delivery)` | DB | ✅ ĐÓNG | — | — |
 | [F-48](#f-48) | 🟡 | Luật "Lượng nhân hiện khi nhân **≠ Chay**" chỉ nằm trong [groupApplicable()](be/internal/menu/pricing.go#L171) — `depends_on_option_id` chỉ trỏ được option `thit`; FE đọc cột này sẽ **ẩn nhầm** nhóm khi khách chọn `thit_mocnhi` | FE | 🔓 MỞ | Trang `menu/[slug]` ([F-30](#f-30)) | **Nạp:** [pricing.go:166-176](be/internal/menu/pricing.go#L166-L176) — comment trên hàm tự khai hạn chế · [F-31](#f-31) · **Đóng đúng:** hợp đồng [F-20](#f-20) mang luật hiển thị (server tính sẵn, hoặc spec ghi thành quy tắc) + test FE chọn Thịt + mộc nhĩ → hàng Lượng nhân **vẫn hiện** · **Bẫy:** không lệnh nào đỏ — BE chỉ từ chối option **thừa**, không ai bắt lỗi option bị FE **giấu**; khách không gọi được "nhiều nhân", thu thiếu 1.000–4.000đ/suất im lặng |
 | [F-09](#f-09) | 🟢 | Múi giờ đã đúng — giữ test case `23:30 UTC` | BE | 🔓 MỞ | — | **Nạp:** test giờ mở cửa hiện có trong [be/internal](be/internal) · **Đây là finding canh gác**, không phải việc phải làm · **Đóng đúng:** chỉ khi ràng buộc hết ý nghĩa (vd bỏ MySQL khỏi Docker) · **Bẫy:** ai xoá case `23:30 UTC` (= 06:30 VN hôm sau) → quán **MỞ** thì mở lại finding, đừng sửa test cho vừa code |
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | owner | 🔓 MỞ | Trang thanh toán VietQR | **Nạp:** — **không lane nào tự đóng được**, phải chờ owner cấp 5 mẩu · **Đóng đúng:** đã nhập qua Admin › Cài đặt và trang thanh toán sinh QR **quét được bằng app ngân hàng thật** · **Bẫy:** chỉ STK chặn thật; 4 mẩu còn lại không chặn code, đừng lấy chúng làm cớ dừng việc |
@@ -268,6 +268,12 @@ chỉ nhìn `fulfillment`, nên `INSERT` với `(channel='qr_table', fulfillment
 Tổ hợp sai làm sai cả định tuyến task bếp (`qr_table` sinh task `waiting` — [F-06](#f-06)) lẫn
 báo cáo theo kênh. Theo nguyên tắc mở đầu [02-luat.md §2](design/data_base/02-luat.md), ràng buộc
 này phải nằm ở DB. Đóng ở `T-64` cùng [F-45](#f-45), [F-46](#f-46).
+
+**Đóng 2026-08-12 (`T-64`)** — `chk_order_channel_fulfillment` trong
+[000005_order_constraints.up.sql](be/migrations/000005_order_constraints.up.sql) ràng đúng
+4 tổ hợp của [00-scope §2](project_preparation/00-scope.md). Kiểm chứng: INSERT
+`(channel='qr_table', fulfillment='delivery')` trả `ERROR 3819 … 'chk_order_channel_fulfillment'
+is violated`; `make test-int` xanh trên schema mới.
 
 ---
 
@@ -785,6 +791,12 @@ Vế `CHECK (unit_price >= 0)` cùng bảng luật thì `UNSIGNED` đã phủ, *
 Hai đường đóng (§10 không có lựa chọn thứ ba): migration mới thêm CHECK, hoặc bỏ dòng đòi hỏi
 khỏi luật kèm lý do. Đóng ở `T-64`.
 
+**Đóng 2026-08-12 (`T-64`)** — đi đường thêm CHECK: `chk_items_qty` + `chk_tasks_qty` trong
+[000005_order_constraints.up.sql](be/migrations/000005_order_constraints.up.sql). Kiểm chứng:
+INSERT `quantity=0` vào `order_items` trả `ERROR 3819 … 'chk_items_qty' is violated`, vào
+`order_tasks` trả `ERROR 3819 … 'chk_tasks_qty' is violated`; dòng `quantity=1` vẫn vào được;
+`make test-int` xanh; vòng `migrate down 1 → up` của 000005 chạy thật (version `5→4→5`, `dirty=0`).
+
 ### F-46
 
 Cùng session với [F-45](#f-45). `order_items.product_id` khai cột nhưng **không có FOREIGN KEY** —
@@ -795,6 +807,14 @@ còn bảng bẫy §7 đã cấm `DELETE FROM products` (dùng `is_active`). N�
 và chặn được `product_id` rác; nếu *cố ý* bỏ FK để snapshot tự đứng thì §2 phải ghi ngoại lệ.
 Để nguyên thì session sau sẽ "sửa giúp" theo một trong hai hướng — và hai hướng cho ra hai schema
 khác nhau mà không lệnh nào đỏ. Đóng ở `T-64`: chọn một, hai sổ phải khớp.
+
+**Đóng 2026-08-12 (`T-64`) — chọn hướng thêm FK**: `fk_items_product` (RESTRICT mặc định,
+không CASCADE) trong [000005_order_constraints.up.sql](be/migrations/000005_order_constraints.up.sql).
+Lý do: §7 đã cấm `DELETE FROM products` (ngừng bán = `is_active`), nên FK không cản nghiệp vụ nào,
+chỉ chặn `product_id` rác — luật §2 "FK đầy đủ" giữ nguyên, hai sổ khớp mà không cần ghi ngoại lệ.
+Kiểm chứng: INSERT `product_id=99999` trả `ERROR 1452 … CONSTRAINT 'fk_items_product'`;
+`.down.sql` gỡ cả FK lẫn index MySQL tự sinh cùng tên (đếm `information_schema.STATISTICS` sau
+down ra 0).
 
 ---
 

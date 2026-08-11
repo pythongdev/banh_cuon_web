@@ -13,42 +13,9 @@
 
 ## Task tiếp theo — làm ngay
 
-```
-┌──────────────────────────────────────────────────────────────────┐
-│  T-42  Sửa 1 dòng CLAUDE.md:71 — phạm vi "sạch" của ĐIỂM LÙI     │
-│  T-41 XONG: bản vá F-01 đã vào git (`c61765e`), F-35 đóng.       │
-│  Nhưng nó vào git bằng CÁCH LÁCH THỨ HAI của F-36 — giờ lịch sử  │
-│  có 2 kiểu "điểm lùi" khác nhau, không đọc message thì không rõ. │
-│  Finding phải đóng: F-36 🟠 (cắn 5 session liên tiếp)            │
-│  Mất: ~15 phút. Rẻ nhất bảng, và nó chặn MỌI session sau         │
-└──────────────────────────────────────────────────────────────────┘
-```
-
-**T-41 đã xong** — [F-35](finding.md#f-35) đóng 2026-08-11 tại commit `c61765e`, nhưng **lệch cách
-làm**: gom một commit thay vì chia theo lane. Lý do và phần không đạt ghi ở [F-35](finding.md#f-35),
-đừng đọc dấu ✅ rồi tưởng kịch bản đã chạy đúng.
-
-**T-43 + T-44 + T-45 (nâng stack) đã xong** — toàn bộ stack lên bản official mới nhất:
-Go 1.26.5, alpine 3.24, MySQL 8.4 LTS, migrate 4.19.1, golangci-lint 2.12.2, và tài liệu khớp lại.
-Hai finding mới mở từ chính lần nâng đó: [F-37](finding.md#f-37) (`make lint` không ghim version
-linter) → `T-46`, và [F-38](finding.md#f-38) (nâng MySQL là một chiều, chưa diễn tập trên dữ liệu
-thật) → `T-47`. `T-47` phải chờ [F-27](finding.md#f-27) 🔴 (backup chưa restore thử) ở `T-33`.
-
-Hai task nền còn lại (T-04, T-05) rồi mới tới T-06, phải xong **trước khi viết dòng code nghiệp vụ nào**,
-vì [quality/](quality/README.md) lấy `make check` làm cổng chất lượng duy nhất.
+Lấy bằng lệnh, đừng chép ra đây (`T-50`, [F-39](finding.md#f-39)): `grep -n '^| \*\*T-' task.md | grep '🔺' | head -1` — `🔺` = chặn mọi session sau; rỗng thì bỏ vế `grep '🔺'`; task xong mở đầu bằng `| ~~**T-` nên tự bị bỏ qua. Session trước làm gì: [finding.md](finding.md) + `git log`.
 
 ---
-
-## Cách đọc cột Context
-
-Cột **Context** trả lời đúng một câu: *session khác mở task này thì nạp gì?* Nó ghi **lane**, và
-lane là khoá tra bảng ở [CLAUDE.md §1](CLAUDE.md) — ở đó mới có gói nạp + biên nhận của lane.
-File này **không chép** gói nạp lại (§2.1), vì chép là đẻ nhà thứ hai cho cùng một sự thật.
-
-- Mở session bằng dòng khai lane của §1: `Lane: <Context> · task <T-xx> · nạp: <gói của §1> · biên nhận: <lệnh của §1>`.
-- **Cột *Tham chiếu*** = file phụ **riêng của task này**, nạp thêm ngoài gói lane (§1.3 buộc nói lý do trước khi mở file thứ 4).
-- **`⚠️` = task chạm 2 lane**, tức đang vượt kích cỡ ở [§9](CLAUDE.md) (1 lane · ≤ 3 file · 1 biên nhận).
-  Lane đứng trước là lane có biên nhận; lane sau `+` phải **chẻ ra task riêng trước khi làm**, không tiện tay sửa (§2.4).
 
 ## Cách đọc cột Finding
 
@@ -84,9 +51,9 @@ của chúng nằm ở [finding.md](finding.md) — file này **chỉ trỏ tớ
 | ~~**T-41**~~ ✅ | **Đưa bản vá F-01 vào git**: `000004_fix_open_key.{up,down}.sql` + `session_openkey_integration_test.go` + 5 file luật lane, commit theo từng lane (`git add` đường dẫn cụ thể) | DB+BE ⚠️ | [finding.md F-35](finding.md#f-35) | — | — | `git ls-files be/migrations/000004_fix_open_key.up.sql` ra 1 dòng → đóng **[F-35](finding.md#f-35)** (2026-08-11, `c61765e`). ⚠️ **Lệch kịch bản**: gom 1 commit thay vì chia theo lane — xem [F-35](finding.md#f-35) |
 | **T-42** 🔺 | Sửa **1 dòng** `CLAUDE.md:71` — phạm vi "sạch" của bước ĐIỂM LÙI bám theo lane đã khai ở §1, không phải toàn repo. Sửa tại chỗ, **không thêm dòng** (§12 trần 175 dòng) | NON-CODE | [finding.md F-36](finding.md#f-36) | — | — | `sed -n '71p' CLAUDE.md` in ra chữ mới; `wc -l < CLAUDE.md` ≤ 175; session sau chạy xong mà `git log --oneline -6 \| grep -c 'điểm lùi'` = 0 → đóng **[F-36](finding.md#f-36)** |
 | **T-40** | Thay khối YAML `.golangci.yml` chép trong `quality/02 §1` bằng **link** tới `be/.golangci.yml` + lý do chọn bộ linter | NON-CODE | [finding.md F-34](finding.md#f-34) | T-03 ✅ | — | `grep -c "linters-settings" quality/02-backend.md` = 0 → đóng **[F-34](finding.md#f-34)** |
-| **T-48** 🔺 | **Trạng thái finding về một nhà**: giữ ở cột *Trạng thái* bảng tổng hợp `finding.md`; bỏ chữ trạng thái khỏi mọi dòng tiêu đề `### F-xx`, mục chi tiết chỉ còn **bằng chứng** (ngày + *"Đã đóng bằng"* + lệnh). Sửa luôn **F-35 đang lệch** | NON-CODE | [finding.md F-39](finding.md#f-39) | — | — | `grep -cE '^\*\*.*(✅ ĐÓNG\|🔓 MỞ\|⚠️ MỞ LẠI)' finding.md` = 0; lệnh dò lệch bảng↔tiêu đề (chép ở [F-39](finding.md#f-39)) ra **0 dòng** |
-| **T-49** | Bỏ bảng *Đối chiếu finding → task* (32 dòng chép tay) ở cuối `task.md`, thay bằng **một dòng lệnh** dò ngược: `grep -n 'finding.md#f-' task.md` | NON-CODE | [finding.md F-39](finding.md#f-39) | T-48 | — | `sed -n '/Đối chiếu finding/,$p' task.md \| grep -c '^\| \[F-'` = 0, và lệnh thay thế ra ≥ 1 dòng cho **mỗi** finding 🔓 MỞ |
-| **T-50** | Khối *Task tiếp theo* đầu `task.md` rút còn **1 dòng trỏ** tới dòng task chưa `✅` đầu tiên. Chuyện session trước đã nằm ở `finding.md` + `git log`, không kể lại | NON-CODE | [finding.md F-39](finding.md#f-39) | T-49 | — | `sed -n '/^## Task tiếp theo/,/^---/p' task.md \| wc -l` ≤ 5 |
+| ~~**T-48**~~ ✅ | **Trạng thái finding về một nhà**: giữ ở cột *Trạng thái* bảng tổng hợp `finding.md`; bỏ chữ trạng thái khỏi mọi dòng tiêu đề `### F-xx`, mục chi tiết chỉ còn **bằng chứng** (ngày + *"Đã đóng bằng"* + lệnh). Sửa luôn **F-35 đang lệch** | NON-CODE | [finding.md F-39](finding.md#f-39) | — | — | `awk '/^### F-/{getline; if (/✅ ĐÓNG\|🔓 MỞ\|⚠️ MỞ LẠI/) print NR}' finding.md` ra **rỗng**; trạng thái chỉ còn ở 39 dòng bảng tổng hợp; 7 ngày đóng không mất chỗ nào (2026-08-11, `f0654b5`) |
+| ~~**T-49**~~ ✅ | Bỏ bảng *Đối chiếu finding → task* (32 dòng chép tay) ở cuối `task.md`, thay bằng **một dòng lệnh** dò ngược: `grep -n 'finding.md#f-' task.md` | NON-CODE | [finding.md F-39](finding.md#f-39) | T-48 | — | Bảng 43 dòng → 16 dòng; `sed -n '/Đối chiếu finding/,$p' task.md \| grep -c '^\| \[F-'` = 0; lệnh dò **BỎ RƠI** chạy thật ra rỗng = mọi finding 🔓 MỞ đều có task (2026-08-11) |
+| ~~**T-50**~~ ✅ | Khối *Task tiếp theo* đầu `task.md` rút còn **1 dòng trỏ** tới dòng task chưa `✅` đầu tiên. Chuyện session trước đã nằm ở `finding.md` + `git log`, không kể lại | NON-CODE | [finding.md F-39](finding.md#f-39) | T-49 | — | Khối 39 dòng → **5 dòng**: `sed -n '/^## Task tiếp theo/,/^---/p' task.md \| wc -l` = 5 (2026-08-11) |
 | **T-51** | Sửa **§4 `CLAUDE.md`** cho khớp §2.1: ghi **một** lần vào nhà của sự thật, nơi khác đặt link. Sửa tại chỗ, **không thêm dòng** (§12) | NON-CODE | [finding.md F-39](finding.md#f-39) | T-48, T-49, T-50 | — | `wc -l < CLAUDE.md` ≤ 175; đo lại 12 commit sau đó bằng lệnh `git log --numstat` ở [F-39](finding.md#f-39) ra tỉ lệ sổ/code **< 1,5×** → đóng **[F-39](finding.md#f-39)** |
 | ~~**T-43**~~ ✅ | **BE — nâng Go lên bản official mới nhất**: `go.mod` `go 1.26.0` + `toolchain go1.26.5`, `go get -u ./... && go mod tidy`, `.golangci.yml` ghi lệnh cài v2.12.2 kèm `GOTOOLCHAIN` | BE | [be/go.mod](be/go.mod) | T-03 ✅ | — | `make check` xanh: build + vet + `0 issues.` + test `-race` (2026-08-11, `05ebb9e`). 3 dep trực tiếp đã là bản mới nhất, 20 dep gián tiếp lên mới |
 | ~~**T-44**~~ ✅ | **DEVOPS — nâng image lên bản official mới nhất**: `golang:1.26-alpine`, `alpine:3.24`, `mysql:8.4` LTS, `migrate/migrate:v4.19.1`, `Makefile` sửa lệnh cài linter | DEVOPS | [deploy/docker-compose.yml](deploy/docker-compose.yml) · [04](status/04-devops.md) | T-43 ✅ | — | `make up && make ps && curl -s localhost:8080/healthz` → `{"status":"ok",...}`; `SELECT VERSION()` → `8.4.11`; `/etc/alpine-release` → `3.24.1`; `make test-int` xanh (2026-08-11, `383dc91`). Mở **[F-38](finding.md#f-38)** |
@@ -190,46 +157,19 @@ Mọi task ngoài đường này đều có thể trượt vài ngày mà không
 
 ## Đối chiếu finding → task
 
-Bảng nghịch đảo, để mở [finding.md](finding.md) ra là biết ai đóng nó. Finding nào **không có task**
-ở đây là finding bị bỏ rơi — đó là lỗi của file này, không phải của finding.md.
+Không còn bảng chép tay ở đây (bỏ 2026-08-11, `T-49`, [F-39](finding.md#f-39)): mọi dòng của nó
+đều suy ra được từ bảng task phía trên. **Chức năng thật** của nó — dò finding bị bỏ rơi, tức
+finding không task nào đóng — nay là một lệnh, chạy từ gốc repo:
 
-| Finding | Đóng ở task |
-|---|---|
-| [F-01](finding.md#f-01) ✅ · [F-10](finding.md#f-10) ✅ | **T-36** ✅ 2026-08-10 — phần đồng thời còn ở **T-21** |
-| [F-02](finding.md#f-02) · [F-03](finding.md#f-03) | **T-37** |
-| [F-05](finding.md#f-05) | **T-38** |
-| [F-06](finding.md#f-06) · [F-07](finding.md#f-07) | **T-07** |
-| [F-08](finding.md#f-08) | **T-32** |
-| [F-09](finding.md#f-09) 🟢 giữ test | **T-11** |
-| [F-11](finding.md#f-11) · [F-13](finding.md#f-13) · [F-14](finding.md#f-14) | **T-04** |
-| [F-12](finding.md#f-12) | **T-15** + **T-17** |
-| [F-15](finding.md#f-15) | **T-23** |
-| [F-16](finding.md#f-16) · [F-17](finding.md#f-17) | **T-08** |
-| [F-18](finding.md#f-18) | **T-21** |
-| [F-19](finding.md#f-19) | **T-14** (Telegram) + **T-16** (JWT) + **T-17** (QR_SECRET) |
-| [F-20](finding.md#f-20) | **T-13** |
-| [F-21](finding.md#f-21) | **T-12** (`request_id`) + **T-19** (rate limit) |
-| [F-22](finding.md#f-22) ✅ | **T-01** — còn phần remote ở **T-06** |
-| [F-23](finding.md#f-23) ✅ | **T-02** ✅ 2026-08-10 |
-| [F-24](finding.md#f-24) ✅ | **T-03** ✅ 2026-08-11 |
-| [F-25](finding.md#f-25) | **T-06** |
-| [F-26](finding.md#f-26) | **T-05** |
-| [F-27](finding.md#f-27) 🔴 | **T-33** |
-| [F-28](finding.md#f-28) | **T-12** |
-| [F-29](finding.md#f-29) | **T-34** |
-| [F-30](finding.md#f-30) | **T-23** → **T-26** |
-| [F-31](finding.md#f-31) | **T-25** + **T-28** |
-| [F-32](finding.md#f-32) | **T-29** |
-| [F-04](finding.md#f-04) ✅ ĐÓNG | — (hệ quả "báo cáo cộng cả 2 nguồn `payments`" nằm ở **T-29**) |
-| [F-33](finding.md#f-33) | **T-39** |
-| [F-34](finding.md#f-34) | **T-40** |
-| [F-35](finding.md#f-35) ✅ ĐÓNG | **T-41** ✅ (lệch kịch bản — xem [F-35](finding.md#f-35)) |
-| [F-36](finding.md#f-36) | **T-42** |
-| [F-39](finding.md#f-39) | **T-48** → **T-49** → **T-50** → **T-51** (T-51 đóng) |
-| [F-37](finding.md#f-37) | **T-46** |
-| [F-38](finding.md#f-38) | **T-47** (chờ **T-33** / [F-27](finding.md#f-27) 🔴) |
+```bash
+for f in $(grep '^| \[F-' finding.md | grep -v '✅ ĐÓNG' | grep -o 'F-[0-9]*' | sort -u); do
+  grep -q "finding.md#$(echo $f | tr 'A-Z' 'a-z'))" task.md || echo "BỎ RƠI: $f"
+done
+```
 
----
+Ra **rỗng** = mọi finding đang mở đều có task đóng nó. Ra tên finding = lỗi của **file này**
+(§7), không phải của [finding.md](finding.md) — thêm dòng task cho nó ngay.
+Chiều ngược lại (một task đóng finding nào) đọc thẳng ở cột *Đầu ra kiểm chứng được*.
 
 ## Quy tắc dùng file này
 

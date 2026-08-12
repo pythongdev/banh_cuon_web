@@ -45,7 +45,7 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-23](#f-23) | 🟠 | Chưa có `Makefile` — `make check` không tồn tại | DEVOPS | ✅ ĐÓNG | — | — |
 | [F-24](#f-24) | 🟠 | Chưa có `.golangci.yml`, chưa lint lần nào | BE | ✅ ĐÓNG | — | — |
 | [F-35](#f-35) | 🟠 | Migration + test đóng [F-01](#f-01) **chưa vào git**, chỉ nằm trên working tree | DB+BE ⚠️ | ✅ ĐÓNG | — | — |
-| [F-25](#f-25) | 🟠 | Chưa có CI | DEVOPS | 🔓 MỞ | — | **Nạp:** [quality/04 §3](quality/04-devops.md) · [Makefile](Makefile) · **Đã chốt:** CI **gọi lại** `make check` — một chỗ định nghĩa, hai nơi dùng · **Đóng đúng:** workflow gọi đúng `make check` + **1 lần chạy xanh trên remote** · **Bẫy:** chép lệnh sang YAML là đẻ nhà thứ hai (§2.1); còn bị chặn bởi vế "chưa có remote" của [F-22](#f-22) |
+| [F-25](#f-25) | 🟠 | Chưa có CI | DEVOPS | 🔓 MỞ | — | **Nạp:** [quality/04 §3](quality/04-devops.md) · [Makefile](Makefile) · **Đã chốt:** CI **gọi lại** `make check` — một chỗ định nghĩa, hai nơi dùng · **Đóng đúng:** workflow gọi đúng `make check` + **1 lần chạy xanh trên remote** · **Bẫy:** chép lệnh sang YAML là đẻ nhà thứ hai (§2.1); **hết bị chặn 2026-08-12** — remote đã mang `main` thật, nhưng `.github/workflows/` vẫn **chưa tồn tại** ⇒ có chỗ chạy ≠ đã chạy, đừng đóng theo [F-22](#f-22); repo đang **public** ⇒ log CI công khai, xem [F-56](#f-56) |
 | [F-26](#f-26) | 🟠 | `.down.sql` viết rồi nhưng **chưa từng chạy thử** | DEVOPS | 🔓 MỞ | Rollback migration | **Nạp:** [Makefile](Makefile) · [be/migrations/](be/migrations/) — 4 cặp up/down · **Đóng đúng:** `up → down -all → up → seed` chạy trọn vòng trên DB sạch, assert **8 món** · **Bẫy:** đây là thao tác của 7h sáng đang cháy, phải xanh ngay lần bấm đầu; seed hiện chỉ có menu ([F-12](#f-12)) nên đừng assert bàn |
 | [F-30](#f-30) | 🟠 | Frontend 0% — chưa có thư mục `fe/` | FE | 🔓 MỞ | Toàn bộ trải nghiệm khách | **Nạp:** [fe/AGENTS.md](fe/AGENTS.md) · [quality/03](quality/03-frontend.md) · [step.md Bước 4](step.md) · **Đã chốt:** thứ tự 4 bước ở [mục F-30](#f-30); nhóm route `(shop)/menu` làm được ngay, 3 nhóm còn lại bị BE chặn · **Đóng đúng:** `npm run build` + `tsc --noEmit` xanh và trang `menu` gọi **API thật** · **Bẫy:** mock BE cho xong là cấm (§8) — type phải sinh từ [F-20](#f-20) |
 | [F-36](#f-36) | 🟠 | Bước ĐIỂM LÙI (§3) không thi hành được: §3 đòi sạch toàn repo, §11 cấm dọn hộ lane khác | NON-CODE | ✅ ĐÓNG *(vế nguyên nhân; vế kết quả đo ở `T-60`)* | — | **Nạp:** [CLAUDE.md §3](CLAUDE.md) + [§11](CLAUDE.md) — đúng 2 mục, đừng đọc cả file · **Đã chốt:** mâu thuẫn và 2 cách lách đã dùng đều mô tả sẵn ở [mục F-36](#f-36) · **Đóng đúng:** phạm vi "sạch" bám theo lane đã khai ở §1, sửa **tại chỗ không thêm dòng**, `wc -l < CLAUDE.md` ≤ 175, và 6 commit sau không session nào phải tự chế cách lách |
@@ -78,7 +78,8 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-51](#f-51) | 🟡 | 3 con trỏ sót lại từ đợt dời `T-61` — trỏ nhà cũ ở `step.md`, cộng một số dòng chết trong `CLAUDE.md` | NON-CODE | 🔓 MỞ | Session đọc `T-38`/`T-21` bị dẫn tới mục đã dời đi | **Nạp:** [mục F-51](#f-51) — 3 dòng kèm bản vá và lệnh đọc lại · **Đã chốt:** bản vá đã viết ở `1da4623` rồi **lùi lại** ở commit sau (owner bắt tách, §7 cấm sửa kèm) — `git show 1da4623 -- task.md CLAUDE.md` lấy nguyên · **Đóng đúng:** 3 lệnh đọc lại ở [mục F-51](#f-51) đều đạt, trong **một** commit của `T-70` · **Bẫy:** `CLAUDE.md:32` bỏ hẳn số, thay số mới là đẻ [F-13](#f-13) lần nữa |
 | [F-52](#f-52) | 🟡 | `T-68` dời hiện trạng + yêu cầu BE ⇒ 5 con trỏ ở 4 file NON-CODE còn trỏ nhà cũ (`status/02-backend.md`, `be/AGENTS.md`) | NON-CODE | 🔓 MỞ | `make status` mục *LỜI KHAI* còn 5 dòng ⛔ không thuộc lane nào đang mở | **Nạp:** [mục F-52](#f-52) — 5 dòng ⛔ kèm lệnh đọc lại · **Đã chốt:** lane BE **cố ý không sửa hộ** (§2.4), đúng khuôn [F-50](#f-50) mà `T-67` đã đặt · **Đóng đúng:** `make status` mục *KIỂM TRA LỜI KHAI* hết 5 dòng ghi ở [mục F-52](#f-52), trong **một** commit của `T-71` · **Bẫy:** 2 dòng `project_preparation/project_issue.md` **không** thuộc finding này — gãy từ `c61765e`, tài liệu nguồn giữ nguyên trạng |
 | [F-53](#f-53) | 🟡 | Kiểm tra *LỆCH PHIÊN BẢN* không phân biệt **lời khai** với **bằng chứng trích dẫn** ⇒ không bao giờ ra `✅` khi finding còn ghi chuỗi phiên bản cũ | DEVOPS | 🔓 MỞ | `T-59` đã bỏ số khỏi tài liệu mà mục đó vẫn ⛔ — biên nhận của [F-40](#f-40) không đạt được bằng việc sửa tài liệu | **Nạp:** [mục F-53](#f-53) · [scripts/status.sh:132-140](scripts/status.sh#L132-L140) — đúng 1 khối · **Đã chốt:** `grep -rnoE 'Go 1\.[0-9]+' --include='*.md'` quét cả `finding.md`, nơi **bắt buộc** phải trích chuỗi sai để ghi lịch sử · **Đóng đúng:** bỏ hẳn số version khỏi `design/backend/03-hien-trang.md` mà mục *LỆCH PHIÊN BẢN* ra `✅`, và cố ý ghi sai 1 dòng tài liệu thật → vẫn ⛔ (đỏ được) · **Bẫy:** loại trừ trọn `finding.md` là mở cửa cho lời khai sai nấp trong đó — loại theo **khối trích dẫn**, không theo tên file |
-| [F-55](#f-55) | 🟡 | `git remote -v` đã có `origin` và branch đã là `main`, 4 chỗ tài liệu vẫn khai **"chưa có remote"** — trong đó có [CLAUDE.md §11](CLAUDE.md) | DEVOPS | 🔓 MỞ | Không chặn code; chặn việc đọc đúng hiện trạng điểm lùi (§11 đang khai sai) | **Nạp:** [mục F-55](#f-55) — 4 dòng kèm lệnh đọc lại · **Đã chốt:** remote **rỗng**, `git ls-remote --heads origin` ra rỗng ⇒ vế *"đẩy lên remote"* của [F-22](#f-22) **chưa** đóng, chỉ mới hết bị chặn · **Đóng đúng:** 4 dòng đó khai đúng trạng thái đo được, làm cùng `T-06` khi push thật · **Bẫy:** đừng sửa 4 dòng thành *"đã có remote"* rồi coi [F-22](#f-22) xong — có `origin` ≠ đã có bản sao ngoài ổ cứng này |
+| [F-55](#f-55) | 🟡 | `git remote -v` đã có `origin` và branch đã là `main`, 4 chỗ tài liệu vẫn khai **"chưa có remote"** — trong đó có [CLAUDE.md §11](CLAUDE.md) | DEVOPS | 🔓 MỞ | Không chặn code; chặn việc đọc đúng hiện trạng điểm lùi (§11 đang khai sai) | **Nạp:** [mục F-55](#f-55) — 4 dòng kèm lệnh đọc lại · **Đã chốt:** ~~remote rỗng~~ — **2026-08-12 đã push thật**, `git ls-remote --heads origin` ra `main` ⇒ vế *"đẩy lên remote"* của [F-22](#f-22) **đóng nốt**, nay 4 dòng kia sai theo chiều ngược lại · **Còn 3/4 dòng:** [mục F-22](#f-22) đã sửa; chưa sửa `CLAUDE.md:151`, `status/04-devops.md:20`, `task.md:62` — mỗi dòng thuộc lane khác, không sửa kèm (§2.4, §7) · **Đóng đúng:** `grep -rn 'chưa có remote' --include='*.md' .` chỉ còn hit trong mục F-42/F-55/F-56 kể lại lịch sử · **Bẫy:** đừng coi việc sửa chữ là xong — chữ chỉ đúng vì `git ls-remote` đã đo, không phải ngược lại |
+| [F-56](#f-56) | 🟠 | Remote đã push nhưng là repo **public**, trong khi `T-06` chốt *"remote **riêng tư**"* — chưa ai quyết đổi, chỉ là chưa ai đo | DEVOPS | 🔓 MỞ | Không chặn code; mã nguồn + log CI tương lai công khai, và `.env.example` là bản đồ biến môi trường thật | **Nạp:** [mục F-56](#f-56) · [task.md:68](task.md#L68) `T-06` · **Đã đo:** `gh api repos/pythongdev/banh_cuon_web --jq .private` → `false`; `git ls-files` chỉ track `.env.example`, `.env` đã trong `.gitignore` ⇒ **chưa lộ secret**, nên 🟠 không 🔴 · **Đóng đúng:** owner chọn một trong hai — đổi repo sang private, **hoặc** sửa `T-06` bỏ chữ *"riêng tư"* — rồi lệnh đo và chữ khai cùng một kết quả · **Bẫy:** đổi sang private là việc **owner** (§11), agent không tự chạy; và đừng sửa chữ cho khớp mà không hỏi — đó là chọn hộ owner |
 | [F-54](#f-54) | 🟡 | Gói làm việc lane BE nói `lint` **chưa** nằm trong `make check`, [Makefile:29](Makefile#L29) là `check: build vet lint test` — doc ≠ code | BE | 🔓 MỞ | Session BE tin lời khai, bỏ qua lint hoặc đi gắn lại thứ đã có | **Nạp:** [design/backend/04-yeu-cau.md](design/backend/04-yeu-cau.md) mục *Biên nhận của lane này* — 2 dòng (khối `bash` + câu dưới) · [Makefile:29](Makefile#L29) · **Đã chốt:** `T-03` đã bật lint và [F-24](#f-24) đã ✅ ĐÓNG — chữ ở đây là tàn dư, code thắng (§2.2) · **Đóng đúng:** `make -n check` và khối `bash` trong file khai **cùng một chuỗi bước**, chứng minh bằng 2 output dán cạnh nhau · **Bẫy:** `T-68` thấy nhưng không sửa kèm (§7) — đừng gộp tiếp vào commit dời nhà |
 | [F-09](#f-09) | 🟢 | Múi giờ đã đúng — giữ test case `23:30 UTC` | BE | 🔓 MỞ | — | **Nạp:** test giờ mở cửa hiện có trong [be/internal](be/internal) · **Đây là finding canh gác**, không phải việc phải làm · **Đóng đúng:** chỉ khi ràng buộc hết ý nghĩa (vd bỏ MySQL khỏi Docker) · **Bẫy:** ai xoá case `23:30 UTC` (= 06:30 VN hôm sau) → quán **MỞ** thì mở lại finding, đừng sửa test cho vừa code |
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | owner | 🔓 MỞ | Trang thanh toán VietQR | **Nạp:** — **không lane nào tự đóng được**, phải chờ owner cấp 5 mẩu · **Đóng đúng:** đã nhập qua Admin › Cài đặt và trang thanh toán sinh QR **quét được bằng app ngân hàng thật** · **Bẫy:** chỉ STK chặn thật; 4 mẩu còn lại không chặn code, đừng lấy chúng làm cớ dừng việc |
@@ -967,7 +968,7 @@ FE sẽ gõ tay và lệch BE — lỗi tích hợp phổ biến nhất. Viết 
 ## D. DevOps
 
 ### F-22
-**🔴 Repo có `.git` nhưng 0 commit** *(S3 · S4 kiểm lại · S5 đóng 2026-08-10)*
+**🔴 Repo có `.git` nhưng 0 commit** *(S3 · S4 kiểm lại · S5 đóng 2026-08-10 · vế remote đóng nốt 2026-08-12)*
 
 Trạng thái cũ: file đã `git add` nhưng chưa commit lần nào — không có lịch sử, không revert được,
 không CI được, một lệnh xoá nhầm là mất sạch.
@@ -986,8 +987,21 @@ kiểm chứng được, không phải ghi ước lượng.
 
 1. Commit gốc có message `sdfg`. **Không rewrite** — đó là gốc lịch sử, sửa nó đổi mọi SHA phía sau
    và làm hỏng mọi tham chiếu SHA trong tài liệu. Bù lại bằng kỷ luật message từ commit thứ ba trở đi.
-2. Chưa có remote. Repo nằm đúng một chỗ trên máy này ⇒ **về mặt chống mất dữ liệu vẫn bằng không**.
-   Ổ cứng hỏng là mất cả 2 commit. Đẩy lên remote riêng tư mới thực sự đóng được rủi ro gốc.
+2. ~~Chưa có remote~~ ✅ **ĐÓNG NỐT 2026-08-12** — đã push thật, rủi ro gốc *"mọi commit nằm trên một
+   ổ cứng"* hết. Đo lại (không phải lời khai):
+
+   ```bash
+   git ls-remote --heads origin      # → 8225e1a9f8...  refs/heads/main
+   git rev-parse main origin/main    # → hai dòng cùng 8225e1a9f8...
+   ```
+
+   403 lúc push đầu **không phải** lỗi git: keychain `osxkeychain` trả token của tài khoản khác
+   (`banhcuonbathanh`, `username=109460697`) trong khi remote là `pythongdev/banh_cuon_web`. Commit
+   mang tên đúng nên nhìn tưởng ổn — **tên commit và tên xác thực là hai thứ khác nhau**. Sửa bằng
+   `gh auth login` đúng tài khoản. Ai kẹt lại như vậy: đo bằng
+   `printf 'protocol=https\nhost=github.com\n\n' | git credential fill`, đừng đoán.
+
+   Còn lệch một vế đã chốt: remote đang **public**, không phải riêng tư như `T-06` khai ⇒ [F-56](#f-56).
 3. Chưa có `.gitattributes`, chưa có quy ước nhánh. Chỉ cần khi có người thứ hai vào repo.
 
 > Bài học giữ lại: F-22 được ghi 🔴 MỞ trong chính file này *trong khi* [task.md](task.md) đã ghi
@@ -1040,7 +1054,29 @@ là lời nói dối. Config đã tắt cả `max-same-issues` lẫn `max-issues
 `make check` EXIT=0.
 
 ### F-25
-**🟠 Chưa có CI** *(S3)* — không có gì chặn code hỏng vào nhánh chính. CI phải gọi đúng `make check`: một chỗ định nghĩa, hai nơi dùng.
+**🟠 Chưa có CI** *(S3 · **VẪN MỞ**, hết bị chặn 2026-08-12)* — không có gì chặn code hỏng vào nhánh chính. CI phải gọi đúng `make check`: một chỗ định nghĩa, hai nơi dùng.
+
+**Đo lại 2026-08-12 — hai vế tách hẳn ra, đừng gộp:**
+
+| Vế | Trạng thái đo được | Lệnh |
+|---|---|---|
+| Chỗ để CI chạy | ✅ **có rồi** — remote mang `main` thật | `git ls-remote --heads origin \| grep -c main` → `1` |
+| CI | ❌ **chưa có gì** — thư mục còn không tồn tại | `ls .github/workflows/` → *No such file or directory* |
+
+Nghĩa là: vế *"còn bị chặn bởi **chưa có remote** của [F-22](#f-22)"* mà dòng bảng của finding này
+ghi từ S3 **đã hết hiệu lực** — `T-06` chạy được ngay, không chờ ai. Nhưng **finding này không đóng
+theo**: đóng nó cần workflow thật + **1 lần chạy xanh trên remote**, và hiện chưa có dòng YAML nào.
+Có chỗ để chạy ≠ đã chạy — đúng cái bẫy [F-55](#f-55) đã cảnh báo cho [F-22](#f-22), lần này rơi vào
+finding kế bên.
+
+**Đóng đúng** (`T-06`, lane DEVOPS) — hai lệnh, phải xanh cả hai:
+
+```bash
+grep -n 'make check' .github/workflows/*.yml   # workflow GỌI LẠI make, không chép lệnh sang YAML (§2.1)
+gh run list --limit 1                          # → 1 dòng completed/success trên main
+```
+
+⚠️ Trước khi bật CI: repo đang **public** ⇒ log của mọi lần chạy công khai theo. Xem [F-56](#f-56).
 
 ### F-26
 **🟠 `.down.sql` viết đủ nhưng chưa từng chạy thử** *(S3)*
@@ -1165,6 +1201,15 @@ trỏ trước tới `03`/`04`, đều hết — hai file đã tạo bằng `git
 [design/data_base/03-hien-trang.md:52](design/data_base/03-hien-trang.md#L52), giờ đã gãy thật —
 `T-69`, lane DB. Đợt dời này đẻ thêm [F-52](#f-52) (con trỏ lane NON-CODE), cùng cơ chế.
 
+**Phần DB: xong 2026-08-12** (`T-69`) ⇒ **finding đóng**. Dòng 52 giờ trỏ
+[../backend/03-hien-trang.md](design/backend/03-hien-trang.md); chữ hiện của link đổi theo tên file
+mới, vì `02-backend.md` không còn tồn tại. `make status` mục *KIỂM TRA LỜI KHAI* trước sửa có
+`⛔ design/data_base/03-hien-trang.md → ../../status/02-backend.md`, sau sửa hết dòng đó.
+7 dòng ⛔ còn lại **không thuộc finding này**: 5 dòng lane NON-CODE là [F-52](#f-52) (`T-71`),
+2 dòng `project_preparation/project_issue.md` gãy từ `c61765e` và giữ nguyên trạng.
+
+Lệnh đọc lại: `make status 2>&1 | grep -c 'design/data_base/03-hien-trang.md.*KHÔNG TỒN TẠI'` → `0`.
+
 ---
 
 ### F-51
@@ -1201,15 +1246,6 @@ Mở 2026-08-12 bởi `T-68`, **cùng cơ chế với [F-50](#f-50)** và cùng 
 trỏ ở file lane khác, lane đang mở **không sửa hộ** (§2.4).
 
 `make status` mục *KIỂM TRA LỜI KHAI* ngay sau commit `T-68`, phần thuộc finding này:
-**Phần DB: xong 2026-08-12** (`T-69`) ⇒ **finding đóng**. Dòng 52 giờ trỏ
-[../backend/03-hien-trang.md](design/backend/03-hien-trang.md); chữ hiện của link đổi theo tên file
-mới, vì `02-backend.md` không còn tồn tại. `make status` mục *KIỂM TRA LỜI KHAI* trước sửa có
-`⛔ design/data_base/03-hien-trang.md → ../../status/02-backend.md`, sau sửa hết dòng đó.
-7 dòng ⛔ còn lại **không thuộc finding này**: 5 dòng lane NON-CODE là [F-52](#f-52) (`T-71`),
-2 dòng `project_preparation/project_issue.md` gãy từ `c61765e` và giữ nguyên trạng.
-
-Lệnh đọc lại: `make status 2>&1 | grep -c 'design/data_base/03-hien-trang.md.*KHÔNG TỒN TẠI'` → `0`.
-
 
 ```
 ⛔ finding.md        →  be/AGENTS.md            (KHÔNG TỒN TẠI)
@@ -1339,6 +1375,61 @@ git ls-remote --heads origin | grep -c main    # ≥ 1
 grep -rn 'chưa có remote' --include='*.md' .   # → chỉ còn dòng trong mục F-42/F-55 kể lại lịch sử
 ```
 
+**Cập nhật 2026-08-12 — vế thứ nhất đã xanh, còn 3/4 dòng chữ.** `git ls-remote --heads origin` ra
+`8225e1a refs/heads/main` ⇒ remote hết rỗng, [F-22](#f-22) đóng nốt. Đã sửa **1** trong 4 dòng
+([mục F-22](#f-22), cùng lane NON-CODE với file này). Ba dòng còn lại nằm ở lane khác nên **không
+sửa kèm** (§2.4, §7):
+
+| Chỗ còn khai sai | Lane sở hữu | Sửa trong |
+|---|---|---|
+| [CLAUDE.md:151](CLAUDE.md#L151) §11 | NON-CODE | task riêng — §12 giới hạn 175 dòng, sửa CLAUDE.md không tiện tay được |
+| [status/04-devops.md:20](status/04-devops.md#L20) | DEVOPS | `T-06`, cùng lúc bật CI (§8: `status/0X` lane nào lane đó tự ghi) |
+| [task.md:62](task.md#L62) `T-01` | NON-CODE | task riêng |
+
+Lời khai của 3 dòng đó nay sai **theo chiều ngược lại** với lúc mở finding: trước là *"chưa có
+remote"* trong khi `origin` đã có; giờ là *"chưa có remote"* trong khi remote đã mang commit thật.
+Cùng một chuỗi chữ, hai kiểu sai khác nhau — đó là lý do finding này đo bằng `git ls-remote` chứ
+không đo bằng `git remote -v`.
+
+### F-56
+**🟠 Remote là repo public, trong khi `T-06` chốt "remote riêng tư"** *(2026-08-12)*
+
+Đo được ngay sau khi push xong [F-22](#f-22):
+
+```bash
+gh api repos/pythongdev/banh_cuon_web --jq '{private, push: .permissions.push}'
+# → {"private": false, "push": true}
+curl -s -o /dev/null -w '%{http_code}\n' https://api.github.com/repos/pythongdev/banh_cuon_web
+# → 200 khi KHÔNG đăng nhập ⇒ ai cũng đọc được
+```
+
+[task.md:68](task.md#L68) `T-06` ghi *"Đẩy repo lên remote **riêng tư** + CI"*. Repo đã tồn tại sẵn
+trên GitHub trước khi `git remote add` chạy, nên bước push **không hề tạo** repo — nó chỉ đẩy vào
+một repo public có sẵn. Không ai quyết đổi cả; chỉ là **chưa ai đo**, và chữ *"riêng tư"* trong
+`T-06` đi qua mà không chặn gì.
+
+**Chưa lộ secret — đã kiểm, không phải đoán:**
+
+```bash
+git ls-files | grep -iE '^\.env|/\.env|secret|\.pem$|\.key$'   # → chỉ .env.example
+sed -n '1,2p' .gitignore                                       # → .env / .env.local
+```
+
+Nên mức 🟠 chứ không 🔴. Nhưng `.env.example` là **bản đồ đầy đủ tên biến môi trường thật**, và khi
+[F-25](#f-25) bật CI thì log mọi lần chạy cũng công khai theo — hai thứ đó cộng lại đáng một quyết
+định có ý thức, không phải một mặc định trôi vào.
+
+**Đóng bằng** — owner chọn **một** trong hai, agent không chọn hộ:
+
+| Hướng | Việc | Đo lại |
+|---|---|---|
+| Giữ chốt cũ | Đổi repo sang private (**việc owner**, §11) | `gh api ... --jq .private` → `true` |
+| Đổi chốt | Sửa `T-06` bỏ chữ *"riêng tư"*, ghi lý do | `grep -n 'riêng tư' task.md` → 0 hit ở `T-06` |
+
+**Bẫy:** hướng thứ hai rẻ hơn nên dễ chọn nhầm — sửa chữ cho khớp hiện trạng là **chọn hộ owner**
+một quyết định bảo mật, đúng kiểu lệch mà [F-55](#f-55) đã dạy: chữ phải chạy theo phép đo, còn
+phép đo phải chạy theo ý định, không phải ngược lại.
+
 ---
 
 ## Thứ tự đóng finding
@@ -1347,7 +1438,7 @@ Chọn theo *rủi ro trên mỗi phút bỏ ra*, không theo độ khó:
 
 | Ưu tiên | Finding | Vì sao trước |
 |---|---|---|
-| ~~1~~ | ~~[F-22](#f-22) `git commit`~~ | ✅ **ĐÓNG** — còn lại: đẩy lên remote riêng tư, vì 2 commit nằm cùng một ổ cứng thì vẫn chưa chống được mất dữ liệu |
+| ~~1~~ | ~~[F-22](#f-22) `git commit` + push~~ | ✅ **ĐÓNG HẲN 2026-08-12** — `git ls-remote --heads origin` ra `main`, không còn vế nợ nào. Đẻ ra [F-56](#f-56): remote đang public, `T-06` chốt riêng tư |
 | ~~2~~ | ~~[F-01](#f-01) + [F-10](#f-10) migration `open_key`~~ | ✅ **ĐÓNG** — migration `000004` đã chạy, test hồi quy chứng minh bắt được lỗi. Còn lại: phần đồng thời [F-18](#f-18), và khoá gọi thêm món ở FE khi bàn `billing` |
 | 3 | ~~[F-23](#f-23) `Makefile`~~ ✅ + [F-24](#f-24) lint | Cổng chất lượng phải tồn tại trước khi code nhiều lên. `make check` đã có; còn thiếu `lint` trong đó |
 | 4 | [F-12](#f-12) seed `staff` + `tables` | Không có nó thì auth và QR không test được đầu-cuối |

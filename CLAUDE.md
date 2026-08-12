@@ -13,13 +13,13 @@
 Mở lời bằng một dòng khai báo, để owner chặn được ngay nếu định tuyến sai:
 
 ```
-Lane: BE · task T-08 · nạp: be/AGENTS.md + design/backend/02 · biên nhận: make check
+Lane: BE · task T-08 · nạp: design/backend/04-yeu-cau.md + 02-luat.md · biên nhận: make check
 ```
 
 | Lane | Prompt nói tới | Lane sở hữu file nào | Nạp đúng gói này | Biên nhận |
 |------|----------------|----------------------|------------------|-----------|
 | **DB** | bảng, cột, index, migration, seed, ràng buộc, `.sql` | `be/migrations/**`, `design/data_base/**` | [design/data_base/04-yeu-cau.md](design/data_base/04-yeu-cau.md) + file `.sql` đang chạm + [02-luat](design/data_base/02-luat.md) | `make test-int` |
-| **BE** | API, endpoint, handler, service, store, Go, transaction, auth, SSE, tính giá | `be/**` trừ `migrations/`, `design/backend/**` | [be/AGENTS.md](be/AGENTS.md) + [design/backend/02-luat](design/backend/02-luat.md) + [status/02](status/02-backend.md) | `make check` |
+| **BE** | API, endpoint, handler, service, store, Go, transaction, auth, SSE, tính giá | `be/**` trừ `migrations/`, `design/backend/**` | [design/backend/04-yeu-cau.md](design/backend/04-yeu-cau.md) + [02-luat](design/backend/02-luat.md) + [03-hien-trang](design/backend/03-hien-trang.md) | `make check` |
 | **FE** | trang, giao diện, Next, component, giỏ hàng, màn hình trạm, QR bàn | `fe/**` | [fe/AGENTS.md](fe/AGENTS.md) + [quality/03](quality/03-frontend.md) + `be/api/openapi.yaml` | `npm run build` + `tsc --noEmit` (`make test-fe` gắn ở `T-23`) |
 | **DEVOPS** | docker, compose, Makefile, CI, deploy, Caddy, backup, cổng, biến môi trường | `deploy/**`, `Makefile`, `.env*`, `.github/**` | [deploy/AGENTS.md](deploy/AGENTS.md) + [quality/04](quality/04-devops.md) + [status/04](status/04-devops.md) | `make up && curl -s localhost:8080/healthz && make down` |
 | **NON-CODE** | chốt thiết kế, sửa tài liệu, lập kế hoạch, rà soát, hỏi hiện trạng | `task.md`, `finding.md`, `step.md`, `status/`, `quality/`, `project_preparation/`, `README.md`, `CLAUDE.md` | [project_preparation/AGENTS.md](project_preparation/AGENTS.md) + đúng file sẽ sửa | **lệnh đọc lại** chứng minh chữ khớp code (§8) |

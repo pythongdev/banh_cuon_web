@@ -1,29 +1,39 @@
-# Trạng thái — Backend (Go + Gin)
+# 03 — Hiện trạng Backend (Go + Gin)
 
-> Cập nhật 2026-08-11 · Nguồn: [be/](../be/) · Go 1.25, Gin v1.12, go-sql-driver/mysql v1.10
+> Cập nhật **2026-08-12** · Lane sở hữu: **BE** · Dời từ `status/02-backend.md` (`git log --follow`).
+> Nguồn sự thật: [be/](../../be/) — **code thắng file này khi lệch** ([CLAUDE.md §2](../../CLAUDE.md)).
+> Sự thật BE khác: [thiết kế](01-thiet-ke.md) · [luật](02-luat.md) · [yêu cầu khi làm việc](04-yeu-cau.md).
+> **Không ghi số ở đây** — phiên bản stack, số file, số hàm test đều derive được: `be/go.mod` là nhà,
+> `make status` mục *BACKEND* in ra khi cần (§10, [F-40](../../finding.md#f-40) đã trả giá đúng chỗ này).
 
 **Tóm tắt: ~20%.** Phần *khó nhất về nghiệp vụ* (công thức giá) đã xong và có test dày.
 Phần *nhiều việc nhất* (đặt đơn, POS, auth, admin) chưa bắt đầu.
 
 ## Đã có
 
-### Cấu trúc — 6 file Go, 1.146 dòng (chưa kể 447 dòng test)
+### Cấu trúc — file nào làm gì
+
+Số file / số dòng đếm bằng lệnh, không chép vào đây ([F-13](../../finding.md#f-13)):
+`make status` mục *BACKEND*, hoặc `git ls-files 'be/**/*.go' | xargs wc -l`.
 
 ```
 be/
-├── cmd/server/main.go          127  bootstrap, CORS, /healthz, graceful shutdown
+├── cmd/server/main.go          bootstrap, CORS, /healthz, graceful shutdown
 └── internal/
-    ├── config/config.go         81  đọc env, validate, ép múi giờ VN
-    ├── menu/menu.go             97  kiểu dữ liệu Product/Option/Category
-    ├── menu/pricing.go         269  ★ CalcItemPrice + PriceRange
-    ├── handler/menu.go         224  5 endpoint HTTP
-    └── store/store.go          348  truy vấn MySQL, không chứa logic nghiệp vụ
+    ├── config/config.go        đọc env, validate, ép múi giờ VN
+    ├── menu/menu.go            kiểu dữ liệu Product/Option/Category
+    ├── menu/pricing.go         ★ CalcItemPrice + PriceRange
+    ├── handler/menu.go         endpoint HTTP
+    └── store/store.go          truy vấn MySQL, không chứa logic nghiệp vụ
 ```
 
 Tách tầng sạch: `handler → store → menu`. `store` có comment ghi rõ *"không chứa logic
 nghiệp vụ — mọi phép tính tiền nằm ở package menu"*, và code giữ đúng lời hứa đó.
 
-### 5 endpoint đang chạy — [handler/menu.go:26-30](../be/internal/handler/menu.go#L26-L30)
+### Endpoint đang chạy — [handler/menu.go:26-30](../../be/internal/handler/menu.go#L26-L30)
+
+Danh sách đăng ký thật: `make status` mục *BACKEND* (`endpoint đang đăng ký`). Bảng dưới giữ
+**lý do** của từng cái, thứ lệnh không in ra được.
 
 | Method | Path | Ghi chú |
 |---|---|---|
@@ -36,10 +46,10 @@ nghiệp vụ — mọi phép tính tiền nằm ở package menu"*, và code gi
 
 ### `CalcItemPrice` — trái tim hệ thống, đã hoàn chỉnh
 
-[pricing.go:60](../be/internal/menu/pricing.go#L60). Công thức `unit = base_price + Σ price_delta`.
+[pricing.go:60](../../be/internal/menu/pricing.go#L60). Công thức `unit = base_price + Σ price_delta`.
 Đã xử lý đúng các ca khó:
 
-- **Nhóm "Lượng nhân" chỉ áp dụng khi nhân ≠ Chay** ([groupApplicable:171](../be/internal/menu/pricing.go#L171)).
+- **Nhóm "Lượng nhân" chỉ áp dụng khi nhân ≠ Chay** ([groupApplicable:171](../../be/internal/menu/pricing.go#L171)).
   Chọn "chay + nhiều nhân" bị **từ chối thẳng**, không âm thầm bỏ qua — đúng, vì bỏ qua
   sẽ đẩy phiếu mâu thuẫn xuống bếp.
 - Option trùng lặp không cộng hai lần; option không thuộc món → 400.
@@ -55,14 +65,14 @@ nghiệp vụ — mọi phép tính tiền nằm ở package menu"*, và code gi
 make check   → build → vet → lint → test, EXIT=0
 ```
 
-Lint đã bật từ 2026-08-11 ([T-03](../task.md), đóng [F-24](../finding.md#f-24)):
-[be/.golangci.yml](../be/.golangci.yml) schema v2, 10 linter, `0 issues.`
-Đếm test bằng lệnh, đừng chép số vào đây ([F-13](../finding.md#f-13)):
-`cd be && go test ./... -v 2>&1 | grep -c '^=== RUN'`.
+Lint đã bật từ 2026-08-11 ([T-03](../../task.md), đóng [F-24](../../finding.md#f-24)):
+[be/.golangci.yml](../../be/.golangci.yml) schema v2, `0 issues.`
+Đếm test bằng lệnh, đừng chép số vào đây ([F-13](../../finding.md#f-13)):
+`make status` mục *BACKEND* (`hàm test`), hoặc `cd be && go test ./... -v 2>&1 | grep -c '^=== RUN'`.
 
-- **13 hàm test / 32 case pass** trong [pricing_test.go](../be/internal/menu/pricing_test.go),
-  gồm `TestBangGiaChinhThuc` với 15 case đối chiếu **bảng giá thật của quán**.
-- **3 test tích hợp** trong [store_integration_test.go](../be/internal/store/store_integration_test.go):
+- [pricing_test.go](../../be/internal/menu/pricing_test.go) — phần lớn số case nằm ở đây,
+  gồm `TestBangGiaChinhThuc` đối chiếu **bảng giá thật của quán**.
+- Test tích hợp trong [store_integration_test.go](../../be/internal/store/store_integration_test.go):
   `TestBangGiaTuDatabase` đọc giá thẳng từ MySQL → bắt được cả lỗi ở tầng seed/nạp dữ liệu.
   Tự skip khi không có `TEST_DB_DSN`, nên `go test ./...` vẫn chạy offline.
 
@@ -70,13 +80,13 @@ Lint đã bật từ 2026-08-11 ([T-03](../task.md), đóng [F-24](../finding.md
 
 - `openDB` retry 15 lần × 2s — chịu được việc backend khởi động trước MySQL trong compose.
 - Graceful shutdown 15s: đơn đang xử lý chạy xong mới thoát.
-- [config.go:50-58](../be/internal/config/config.go#L50-L58): ở `production` **bắt buộc**
+- [config.go:50-58](../../be/internal/config/config.go#L50-L58): ở `production` **bắt buộc**
   `JWT_SECRET ≥ 32 ký tự` và **cấm `CORS_ORIGINS = "*"`** — fail fast lúc khởi động.
 - `time.Local = cfg.Location` set ngay đầu `run()`, mọi so sánh giờ chạy ở giờ VN.
 
 ## Chưa có
 
-### API — còn thiếu ~25 endpoint trên tổng số ~30 ([step.md §3.2](../step.md))
+### API — còn thiếu phần lớn danh sách đã thiết kế ([01-thiet-ke.md §3.2](01-thiet-ke.md))
 
 | Nhóm | Endpoint còn thiếu |
 |---|---|
@@ -90,15 +100,15 @@ Lint đã bật từ 2026-08-11 ([T-03](../task.md), đóng [F-24](../finding.md
 | Thiếu | Vì sao quan trọng |
 |---|---|
 | **`internal/service/`** — chưa tồn tại | Hiện mới có `handler → store`. Đặt đơn cần transaction nhiều bảng, không thể nhét vào handler |
-| **Nổ combo thành `order_tasks`** ([step.md §3.5](../step.md)) | Không có nó thì bếp không nhận được việc — combo "đầy đủ" phải tách thành việc cho 3 trạm |
-| **Ghi snapshot vào `order_items`** | Cột DB đã có, code ghi chưa có. Đây là quy tắc #2 trong [README](../README.md#quy-tắc-không-được-phá) |
+| **Nổ combo thành `order_tasks`** ([01-thiet-ke.md §3.5](01-thiet-ke.md)) | Không có nó thì bếp không nhận được việc — combo "đầy đủ" phải tách thành việc cho 3 trạm |
+| **Ghi snapshot vào `order_items`** | Cột DB đã có, code ghi chưa có. Đây là quy tắc #2 trong [README](../../README.md#quy-tắc-không-được-phá) |
 | **Auth JWT + middleware phân quyền theo `role`** | `JWTSecret` đã đọc vào config nhưng **chưa có code nào dùng** |
 | **Sinh `qr_token` cho bàn** | `QRSecret` cũng đã đọc vào config, chưa dùng |
 | **SSE/WebSocket đẩy việc mới** | Màn hình trạm sẽ phải polling nếu không có |
-| **Rate limit + `request_id` trong log** | [quality/02-backend.md](../quality/02-backend.md) yêu cầu; logger hiện là plaintext, chưa có `request_id` |
+| **Rate limit + `request_id` trong log** | [02-luat.md](02-luat.md) yêu cầu; logger hiện là plaintext, chưa có `request_id` |
 | **Gửi Telegram khi có đơn ship** | `TELEGRAM_BOT_TOKEN` đã có trong config, chưa có code gửi |
 | **Test đồng thời (concurrency)** | Ràng buộc "1 phiên mở/bàn" đã có ở DB — cần test 2 goroutine cùng mở phiên để chứng minh nó chặn thật |
-| **OpenAPI spec** | [quality/03-frontend.md](../quality/03-frontend.md) muốn sinh type FE từ đây |
+| **OpenAPI spec** | [quality/03-frontend.md](../../quality/03-frontend.md) muốn sinh type FE từ đây |
 
 ## Việc tiếp theo
 

@@ -81,8 +81,10 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-55](#f-55) | 🟡 | `git remote -v` đã có `origin` và branch đã là `main`, 4 chỗ tài liệu vẫn khai **"chưa có remote"** — trong đó có [CLAUDE.md §11](CLAUDE.md) | DEVOPS | 🔓 MỞ | Không chặn code; chặn việc đọc đúng hiện trạng điểm lùi (§11 đang khai sai) | **Nạp:** [mục F-55](#f-55) — 4 dòng kèm lệnh đọc lại · **Đã chốt:** ~~remote rỗng~~ — **2026-08-12 đã push thật**, `git ls-remote --heads origin` ra `main` ⇒ vế *"đẩy lên remote"* của [F-22](#f-22) **đóng nốt**, nay 4 dòng kia sai theo chiều ngược lại · **Còn 3/4 dòng:** [mục F-22](#f-22) đã sửa; chưa sửa `CLAUDE.md:151`, `status/04-devops.md:20`, `task.md:62` — mỗi dòng thuộc lane khác, không sửa kèm (§2.4, §7) · **Đóng đúng:** `grep -rn 'chưa có remote' --include='*.md' .` chỉ còn hit trong mục F-42/F-55/F-56 kể lại lịch sử · **Bẫy:** đừng coi việc sửa chữ là xong — chữ chỉ đúng vì `git ls-remote` đã đo, không phải ngược lại |
 | [F-56](#f-56) | 🟠 | Remote đã push nhưng là repo **public**, trong khi `T-06` chốt *"remote **riêng tư**"* — chưa ai quyết đổi, chỉ là chưa ai đo | DEVOPS | 🔓 MỞ | Không chặn code; mã nguồn + log CI tương lai công khai, và `.env.example` là bản đồ biến môi trường thật | **Nạp:** [mục F-56](#f-56) · [task.md:68](task.md#L68) `T-06` · **Đã đo:** `gh api repos/pythongdev/banh_cuon_web --jq .private` → `false`; `git ls-files` chỉ track `.env.example`, `.env` đã trong `.gitignore` ⇒ **chưa lộ secret**, nên 🟠 không 🔴 · **Đóng đúng:** owner chọn một trong hai — đổi repo sang private, **hoặc** sửa `T-06` bỏ chữ *"riêng tư"* — rồi lệnh đo và chữ khai cùng một kết quả · **Bẫy:** đổi sang private là việc **owner** (§11), agent không tự chạy; và đừng sửa chữ cho khớp mà không hỏi — đó là chọn hộ owner |
 | [F-54](#f-54) | 🟡 | Gói làm việc lane BE nói `lint` **chưa** nằm trong `make check`, [Makefile:29](Makefile#L29) là `check: build vet lint test` — doc ≠ code | BE | 🔓 MỞ | Session BE tin lời khai, bỏ qua lint hoặc đi gắn lại thứ đã có | **Nạp:** [design/backend/04-yeu-cau.md](design/backend/04-yeu-cau.md) mục *Biên nhận của lane này* — 2 dòng (khối `bash` + câu dưới) · [Makefile:29](Makefile#L29) · **Đã chốt:** `T-03` đã bật lint và [F-24](#f-24) đã ✅ ĐÓNG — chữ ở đây là tàn dư, code thắng (§2.2) · **Đóng đúng:** `make -n check` và khối `bash` trong file khai **cùng một chuỗi bước**, chứng minh bằng 2 output dán cạnh nhau · **Bẫy:** `T-68` thấy nhưng không sửa kèm (§7) — đừng gộp tiếp vào commit dời nhà |
-| [F-57](#f-57) | 🟡 | `T-74` dời thiết kế + luật FE về `design/frontend/` ⇒ 3 con trỏ ở 2 lane khác còn trỏ nhà cũ `quality/03-frontend.md` / `step.md` Bước 4 | FE+BE ⚠️ | 🔓 MỞ | Session FE đọc gói của mình bị dẫn tới file không tồn tại | **Nạp:** [mục F-57](#f-57) — từng dòng kèm lệnh đọc lại · **Đã chốt:** NON-CODE **cố ý không sửa hộ** (§2.4), đúng khuôn [F-50](#f-50)/[F-52](#f-52); 5 dòng *sử liệu* (`project_issue.md`, mục [F-42](#f-42)) **không** thuộc finding này · **Đóng đúng:** `make status` mục *KIỂM TRA LỜI KHAI* hết cả 3 dòng `quality/03-frontend.md` ghi ở mục dưới — FE ở `T-75`, BE ở `T-77` · **Bẫy:** 3 dòng `status/03-frontend.md` trỏ `step.md §4.x` **không đỏ** (file còn sống, ruột đã đi) — đóng theo `make status` là bỏ sót chúng |
-| [F-58](#f-58) | 🟡 | `design/frontend/` mới có `01`+`02`; `03-hien-trang.md` và `04-yeu-cau.md` chưa tạo, 4 link đặt trước đang gãy | FE | 🔓 MỞ | Nhà FE mới nửa vời — hiện trạng vẫn ở `status/03-frontend.md`, yêu cầu vẫn ở `fe/AGENTS.md` | **Nạp:** [mục F-58](#f-58) · khuôn `T-68` (`857561b`) đã làm y hệt cho BE · **Đã chốt:** `T-74` **cố ý không tạo file rỗng giữ chỗ** — file rỗng là điều hướng, §2.3 cấm; link đặt trước theo khuôn `design/data_base/` · **Đóng đúng:** `git mv` hai file vào nhà mới, `make status` hết 4 dòng ⛔ ghi ở mục dưới — `T-76`, lane FE · **Bẫy:** `T-75` sửa con trỏ **trong** 2 file mà `T-76` sẽ dời ⇒ làm `T-75` trước, không song song ([F-42](#f-42)) |
+| [F-57](#f-57) | 🟡 | `T-74` dời thiết kế + luật FE về `design/frontend/` ⇒ 3 con trỏ ở 2 lane khác còn trỏ nhà cũ `quality/03-frontend.md` / `step.md` Bước 4 | FE+BE ⚠️ | 🔓 MỞ | Session FE đọc gói của mình bị dẫn tới file không tồn tại | **Nạp:** [mục F-57](#f-57) — từng dòng kèm lệnh đọc lại · **Đã chốt:** NON-CODE **cố ý không sửa hộ** (§2.4), đúng khuôn [F-50](#f-50)/[F-52](#f-52); 5 dòng *sử liệu* (`project_issue.md`, mục [F-42](#f-42)) **không** thuộc finding này · **Phần FE ✅ 2026-08-12** (`T-75`+`T-76` gộp một commit): cả 5 dòng FE đã sửa trong lúc dời file, `grep -c 'step\.md §4' design/frontend/03-hien-trang.md` → `0`, `make status \| grep -c 'quality/03-frontend.md'` xuống `3`→`1` · **Còn 1/3 dòng:** [design/backend/03-hien-trang.md](design/backend/03-hien-trang.md) + 1 dòng chữ thường ở `02-luat.md:262` — lane BE, `T-77` · **Bẫy:** 3 dòng `status/03-frontend.md` trỏ `step.md §4.x` **không đỏ** (file còn sống, ruột đã đi) — đóng theo `make status` là bỏ sót chúng |
+| [F-58](#f-58) | 🟡 | `design/frontend/` mới có `01`+`02`; `03-hien-trang.md` và `04-yeu-cau.md` chưa tạo, 4 link đặt trước đang gãy | FE | ✅ ĐÓNG 2026-08-12 | `make status 2>&1 \| grep -c 'design/frontend/.*KHÔNG TỒN TẠI'` → `4` trước, **`0`** sau (`T-76`) | **Nạp:** [mục F-58](#f-58) · khuôn `T-68` (`857561b`) đã làm y hệt cho BE · **Đã chốt:** `T-74` **cố ý không tạo file rỗng giữ chỗ** — file rỗng là điều hướng, §2.3 cấm; link đặt trước theo khuôn `design/data_base/` · **Đã đóng:** `git mv` hai file vào nhà mới, 4 dòng ⛔ hết sạch · **Đẻ ra:** [F-59](#f-59) (biên nhận lane FE không chạy được) và [F-60](#f-60) (7 con trỏ lane khác gãy theo) — đúng cơ chế [F-52](#f-52)/[F-57](#f-57) |
+| [F-59](#f-59) | 🟠 | [CLAUDE.md §1](CLAUDE.md) cấp cho lane FE biên nhận `npm run build` + `tsc --noEmit`, nhưng **không lệnh nào chạy được** — `fe/` rỗng, không `package.json`/`tsconfig.json`/`node_modules` | FE | 🔓 MỞ | **Mọi task lane FE** từ nay tới `T-23` không có biên nhận thật ⇒ §4 không đánh ✅ được, hoặc đánh ✅ bằng lời khai | **Nạp:** [mục F-59](#f-59) · [design/frontend/04-yeu-cau.md](design/frontend/04-yeu-cau.md) mục *Biên nhận của lane này* · **Đã chốt:** tạm **vay biên nhận lane NON-CODE** = lệnh đọc lại (§8), và **phải ghi rõ là vay** ở dòng task · **Đóng đúng:** `T-23` dựng `fe/` + gắn `make test-fe`, rồi `make test-fe` **chạy thật và xanh**, dán output · **Bẫy:** vay mà không khai là khai sai biên nhận — đúng loại lệch [F-40](#f-40)/[F-53](#f-53) đã dạy; và đừng "đóng" bằng cách sửa §1 cho khớp, chữ phải chạy theo phép đo ([F-55](#f-55)) |
+| [F-60](#f-60) | 🟡 | `T-76` dời `status/03-frontend.md` + `fe/AGENTS.md` đi ⇒ **5 dòng ⛔ ở 4 file NON-CODE** + 1 dòng sống trong `finding.md` còn trỏ nhà cũ | NON-CODE | 🔓 MỞ | Session đọc `CLAUDE.md §1` được dẫn tới `fe/AGENTS.md` — file không còn; lối vào lane FE mất | **Nạp:** [mục F-60](#f-60) — từng dòng kèm 2 lệnh đọc lại · **Đã chốt:** lane FE **cố ý không sửa hộ** (§2.4), đúng khuôn [F-50](#f-50)/[F-52](#f-52)/[F-57](#f-57) — lần thứ tư · **Đóng đúng:** 2 lệnh ở mục dưới cùng ra `0`, trong **một** commit của `T-78` · **Bẫy:** dòng `finding.md` trong mục [F-58](#f-58) là **sử liệu**, không thuộc finding này ⇒ `make status` vẫn còn ⛔ `finding.md` sau khi đóng; đếm cả nó là rơi đúng bẫy [F-53](#f-53) |
 | [F-09](#f-09) | 🟢 | Múi giờ đã đúng — giữ test case `23:30 UTC` | BE | 🔓 MỞ | — | **Nạp:** test giờ mở cửa hiện có trong [be/internal](be/internal) · **Đây là finding canh gác**, không phải việc phải làm · **Đóng đúng:** chỉ khi ràng buộc hết ý nghĩa (vd bỏ MySQL khỏi Docker) · **Bẫy:** ai xoá case `23:30 UTC` (= 06:30 VN hôm sau) → quán **MỞ** thì mở lại finding, đừng sửa test cho vừa code |
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | owner | 🔓 MỞ | Trang thanh toán VietQR | **Nạp:** — **không lane nào tự đóng được**, phải chờ owner cấp 5 mẩu · **Đóng đúng:** đã nhập qua Admin › Cài đặt và trang thanh toán sinh QR **quét được bằng app ngân hàng thật** · **Bẫy:** chỉ STK chặn thật; 4 mẩu còn lại không chặn code, đừng lấy chúng làm cớ dừng việc |
 | [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | NON-CODE | ✅ ĐÓNG | — | — |
@@ -1508,6 +1510,126 @@ khi làm việc) — đúng cặp mà `T-68` đã `git mv` cho BE. Lane FE làm,
 làm song song là hai session cùng chạm một file ([F-42](#f-42)).
 
 Lệnh đọc lại: `make status 2>&1 | grep -c 'design/frontend/.*KHÔNG TỒN TẠI'` → nay `4`, đóng đúng `0`.
+
+**✅ ĐÓNG 2026-08-12** (`T-76`, gộp một commit với `T-75`). Hai `git mv` đã chạy, lệnh ghim ở trên
+ra **`0`**. Đây là **dời**, không phải chép (§2.1) — chứng minh bằng lịch sử:
+
+```bash
+git log --follow       -- design/frontend/03-hien-trang.md   # → có c61765e… (status/03-frontend.md)
+git log --follow -M40% -- design/frontend/04-yeu-cau.md      # → có c61765e   (fe/AGENTS.md)
+```
+
+**`-M40%` không phải làm màu.** `04-yeu-cau.md` bị viết lại quá nửa trong cùng commit dời (header +
+trọn mục *Biên nhận*, xem [F-59](#f-59)), nên ngưỡng rename mặc định **50%** của `--follow` **không
+nhận ra** — `git log --follow -- design/frontend/04-yeu-cau.md` chỉ ra đúng 1 commit. Ai đọc lại
+bằng lệnh trần sẽ tưởng file này được **tạo mới** và kết luận `T-76` đã **chép** rồi xoá bản cũ.
+Bài học chung cho ba đợt dời nhà còn lại: **dời và viết lại trong cùng một commit thì phải ghi kèm
+ngưỡng `-M`**, không thì chính bằng chứng "đã dời" biến mất.
+
+**`fe/` biến mất khỏi repo là kết quả mong muốn, không phải sự cố.** `AGENTS.md` là file duy nhất
+git còn track trong đó; dời nó đi thì `git ls-files fe/` ra `0` và clone sạch không có thư mục `fe/`
+nữa (trên đĩa máy này còn lại một thư mục rỗng — git không track thư mục). `T-23` dựng lại bằng
+`create-next-app`. Cùng quyết định [F-44](#f-44) đã chốt cho `be/migrations/`: lối vào lane không
+nằm ở một `AGENTS.md` cắm sẵn trong thư mục code, nó nằm ở [CLAUDE.md §1](CLAUDE.md).
+
+Đợt dời này đẻ ra hai finding, **khác loại nhau nên tách**: [F-59](#f-59) (lane FE không có biên
+nhận chạy được — đã đúng từ trước, `T-76` chỉ là session đầu tiên **buộc phải trả giá** và ghi ra)
+và [F-60](#f-60) (con trỏ lane khác gãy theo — cùng cơ chế [F-52](#f-52)/[F-57](#f-57)).
+
+---
+
+### F-59
+
+Mở 2026-08-12 bởi `T-76`. Đây **không phải lỗi mới sinh ra hôm nay** — nó đúng từ ngày `fe/` còn
+rỗng, chỉ là chưa session nào ghi ra. `T-76` là session lane FE đầu tiên phải đánh ✅ mà không có
+lệnh nào chạy được, nên trả giá và ghi.
+
+[CLAUDE.md §1](CLAUDE.md) dòng lane **FE** khai biên nhận: `npm run build` + `tsc --noEmit`
+(`make test-fe` gắn ở `T-23`). Đo hôm nay, cả ba đều không chạy:
+
+```
+$ make -n test-fe
+make: *** No rule to make target `test-fe'.  Stop.
+
+$ cd fe && npm run build
+npm error code ENOENT
+npm error path .../fe/package.json
+
+$ cd fe && npx --no-install tsc --noEmit
+This is not the tsc command you are looking for      # không có node_modules
+```
+
+Gốc: `git ls-files fe/ | wc -l` → **`0`** ([F-30](#f-30)). Không `package.json`, không
+`tsconfig.json`, không `node_modules` ⇒ **không có gì để build và không có gì để typecheck.**
+
+**Vì sao 🟠 chứ không 🟡:** nó chặn [CLAUDE.md §4](CLAUDE.md) cho **mọi** task lane FE, không phải
+một task. §4 đòi ba thứ mới được ✅, thứ nhất là *"biên nhận lane chạy thật + output"*. Lane FE
+hôm nay không thể có thứ đó ⇒ hoặc không task FE nào đóng được, hoặc ai đó đánh ✅ bằng lời khai —
+và lời khai đội lốt biên nhận đúng là thứ [F-40](#f-40) và [F-53](#f-53) đã trả giá hai lần.
+
+**Cách xử tạm — vay biên nhận, có khai:** tới khi `T-23` xong, task lane FE dùng **lệnh đọc lại**
+của lane NON-CODE ([CLAUDE.md §8](CLAUDE.md)): `grep` ra đúng số hit đã khai, `git log --follow`,
+`make status`. Ràng buộc kèm theo, không được bỏ: **dòng task phải ghi rõ đây là biên nhận vay**,
+kèm lý do (`F-59`). `T-76` làm mẫu ở [task.md](task.md). Chữ này đã ghi vào
+[design/frontend/04-yeu-cau.md](design/frontend/04-yeu-cau.md) mục *Biên nhận của lane này*, để
+session FE sau nạp gói của mình là gặp ngay, không phải tự phát hiện lại.
+
+**Đóng đúng:** `T-23` dựng `fe/` (`create-next-app` + `tsconfig` strict) và gắn `make test-fe` vào
+[Makefile](Makefile); đóng khi `make test-fe` **chạy thật và xanh**, dán output. Lúc đó §1 không
+cần sửa chữ — chữ ở đó sẽ đúng vì lệnh đã chạy được, chứ không phải vì ai sửa nó.
+
+**Bẫy:** đừng đóng bằng cách viết lại §1 cho khớp hiện trạng (vd đổi biên nhận FE thành `grep`).
+Đó là sửa chữ cho khớp phép đo sai chiều — [F-55](#f-55) đã dạy chiều đúng. Biên nhận FE **phải**
+là compiler; thứ thiếu là `fe/`, không phải là câu chữ trong §1.
+
+---
+
+### F-60
+
+Mở 2026-08-12 bởi `T-76`, **lần thứ tư của đúng một cơ chế**: [F-50](#f-50) (`T-67`, nhà DB),
+[F-52](#f-52) (`T-68`, nhà BE), [F-57](#f-57) (`T-74`, thiết kế+luật FE), nay là hiện trạng+yêu cầu
+FE. Dời nhà thì con trỏ của lane khác gãy, và lane dời **không được sửa hộ** (§2.4).
+
+`make status` mục *KIỂM TRA LỜI KHAI* ngay sau commit `T-76`, phần thuộc finding này:
+
+```
+⛔ CLAUDE.md         →  fe/AGENTS.md              (KHÔNG TỒN TẠI)   ← §1 dòng lane FE, gói nạp
+⛔ status/README.md  →  03-frontend.md            (KHÔNG TỒN TẠI)   ← bảng mục lục status/
+⛔ step.md           →  status/03-frontend.md     (KHÔNG TỒN TẠI)
+⛔ task.md           →  fe/AGENTS.md              (KHÔNG TỒN TẠI)   ← T-75
+⛔ task.md           →  status/03-frontend.md     (KHÔNG TỒN TẠI)   ← T-75, T-76, T-23
+```
+
+Nhà mới: `fe/AGENTS.md` → [design/frontend/04-yeu-cau.md](design/frontend/04-yeu-cau.md) ·
+`status/03-frontend.md` → [design/frontend/03-hien-trang.md](design/frontend/03-hien-trang.md).
+
+**Dòng nặng nhất là `CLAUDE.md` §1**, không phải vì nó đỏ mà vì nó là *gói nạp* của lane FE: session
+FE nào đọc §1 cũng bị dẫn tới một file không còn tồn tại, tức **lối vào lane FE đang gãy**. Cùng ca
+[F-44](#f-44) đã xử cho lane DB sau `T-61` và chốt ở `T-63`.
+
+**Một dòng nữa cùng họ, không đỏ:** [finding.md](finding.md) dòng của [F-30](#f-30) (cột *Nạp*) trỏ
+`fe/AGENTS.md`. Nó **sống** — session mở F-30 sẽ nạp nhầm — nên thuộc finding này, sửa cùng `T-78`.
+
+**Cố ý để nguyên, KHÔNG thuộc finding này** — là **sử liệu**, không phải con trỏ sống: đoạn trong
+mục [F-58](#f-58) ở trên kể *"nhà thật của hai sự thật đó hôm nay vẫn còn sống, chỉ là chưa dọn về"*,
+trỏ cả `status/03-frontend.md` lẫn `fe/AGENTS.md`. Sửa nó là viết lại quá khứ và làm hỏng đúng thứ
+nó tồn tại để giữ — cùng lý do 5 dòng `project_issue.md` được [F-57](#f-57) chừa lại. **Hệ quả phải
+biết trước:** `make status` **vẫn còn 2 dòng ⛔ `finding.md`** sau khi F-60 đóng xong. Vì vậy lệnh
+đọc lại dưới đây **quét theo tên file**, không đếm tổng — đếm tổng là rơi đúng bẫy [F-53](#f-53).
+
+Lệnh đọc lại (đóng đúng = cả hai ra `0`):
+
+```bash
+make status 2>&1 | grep -E '⛔ (CLAUDE|status/README|step|task)\.md' \
+                 | grep -cE 'fe/AGENTS|03-frontend'      # nay 5, đóng đúng = 0
+grep '^| \[F-30\]' finding.md | grep -c 'fe/AGENTS\.md'  # nay 1, đóng đúng = 0
+```
+
+**Hai file owner từng đoán là gãy nhưng KHÔNG gãy:** `quality/README.md` và `quality/05-checklist.md`.
+`T-74` đã trỏ cả hai sang [design/frontend/02-luat.md](design/frontend/02-luat.md) rồi, và cả hai
+chưa bao giờ trỏ vào `status/03-frontend.md` hay `fe/AGENTS.md`. Đổi lại, hai file **không** có
+trong danh sách đoán mà **thật sự gãy**: `step.md` và `finding.md`. Đây là lý do danh sách file phải
+lấy từ `make status`, không lấy từ trí nhớ (§10).
 
 ---
 

@@ -1,11 +1,27 @@
-# Trạng thái — Frontend (Next.js)
+# 03 — Hiện trạng Frontend (Next.js)
 
-> Cập nhật 2026-08-11
+> Cập nhật **2026-08-12** · Lane sở hữu: **FE** · Dời từ `status/03-frontend.md` (`git log --follow`).
+> Nguồn sự thật: **code trong `fe/`** — code thắng file này khi lệch ([CLAUDE.md §2](../../CLAUDE.md)).
+> Hôm nay `fe/` rỗng, nên **cả file này là lời khai chưa có code đối chứng** — xem ngay mục dưới.
+> Sự thật FE khác: [thiết kế](01-thiet-ke.md) · [luật](02-luat.md) · [yêu cầu khi làm việc](04-yeu-cau.md).
 
-## Tình trạng: **0% code — `fe/` chỉ có file luật**
+## Tình trạng: **0% code — `fe/` không còn file nào**
 
-`find fe -type f` ra **đúng một file: [fe/AGENTS.md](../fe/AGENTS.md)**. Không `package.json`,
-không `node_modules`, không một file `.tsx` nào ([F-30](../finding.md#f-30)).
+Đo lại ngay sau `T-76` (đợt dời hai file cuối ra khỏi `fe/`) — đừng tin con số, chạy lại lệnh:
+
+```bash
+git ls-files fe/ | wc -l    # → 0
+find fe -type f | wc -l     # → 0
+```
+
+`fe/` nay là **thư mục rỗng trên đĩa và trống trơn trong git** — clone sạch không có nó. Không
+`package.json`, không `node_modules`, không một file `.tsx` nào ([F-30](../../finding.md#f-30)).
+
+**`fe/` biến mất là kết quả mong muốn của `T-76`, không phải mất file.** File luật duy nhất từng
+nằm ở đó (`fe/AGENTS.md`) đã dọn về [04-yeu-cau.md](04-yeu-cau.md) cùng nhà với ba sự thật FE còn
+lại — `git log --follow -M40% -- design/frontend/04-yeu-cau.md` ra nguyên lịch sử (**`--follow`
+trần không đủ**: file bị viết lại quá nửa nên ngưỡng rename mặc định 50% không nhận). `T-23` sẽ
+dựng lại `fe/` bằng `create-next-app`.
 
 Luật viết trước code là cố ý: `create-next-app` sẽ đẻ ra hàng chục file, còn luật thì không tự
 sinh ra — dựng app trước rồi mới viết luật là lúc đã có sẵn code sai để bảo vệ.
@@ -14,14 +30,14 @@ Những thứ *nhắc tới* frontend nhưng chưa có gì đằng sau:
 
 | Nơi | Nhắc tới gì | Thực tế |
 |---|---|---|
-| [fe/AGENTS.md](../fe/AGENTS.md) | luật lane FE, biên nhận `make test-fe` | luật đã có; `make test-fe` **chưa tồn tại**, gắn vào [Makefile](../Makefile) ở `T-23` |
-| [.env.example:29-31](../.env.example#L29-L31) | `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SITE_NAME` | biến đã khai báo, chưa ai đọc |
-| [.env.example:17](../.env.example#L17) | `FE_HOST_PORT=3000` | **compose không có service `fe`** ([F-15](../finding.md#f-15)) |
-| [.gitignore](../.gitignore) | `fe/.next/`, `fe/out/`, `node_modules/` | đã chuẩn bị sẵn |
-| [step.md §4](../step.md) | cấu trúc route đầy đủ + nguyên tắc UI | mới là kế hoạch |
-| [quality/03-frontend.md](../quality/03-frontend.md) | tsconfig strict, ESLint, E2E | mới là tiêu chuẩn |
+| [04-yeu-cau.md](04-yeu-cau.md) | luật lane FE, biên nhận `make test-fe` | luật đã có; `make test-fe` **chưa tồn tại**, gắn vào [Makefile](../../Makefile) ở `T-23` |
+| [.env.example:29-31](../../.env.example#L29-L31) | `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SITE_NAME` | biến đã khai báo, chưa ai đọc |
+| [.env.example:17](../../.env.example#L17) | `FE_HOST_PORT=3000` | **compose không có service `fe`** ([F-15](../../finding.md#f-15)) |
+| [.gitignore](../../.gitignore) | `fe/.next/`, `fe/out/`, `node_modules/` | đã chuẩn bị sẵn |
+| [01-thiet-ke.md §4](01-thiet-ke.md) | cấu trúc route đầy đủ + nguyên tắc UI | mới là kế hoạch |
+| [02-luat.md](02-luat.md) | tsconfig strict, ESLint, E2E | mới là tiêu chuẩn |
 
-## Phải xây những gì — 4 nhóm route ([step.md §4.2](../step.md))
+## Phải xây những gì — 4 nhóm route ([01-thiet-ke.md §4.2](01-thiet-ke.md))
 
 ### 1. `(shop)/` — web khách ship & pickup
 `page.tsx` · `menu/` · `menu/[slug]` · `cart/` · `checkout/` · `orders/[code]`
@@ -46,7 +62,7 @@ checkout và `GET /orders/:code` ở trang tra cứu.
 
 ## Ràng buộc UI đã chốt — đọc trước khi viết dòng đầu tiên
 
-Những điều này ở [step.md §4.3](../step.md), là **yêu cầu nghiệp vụ chứ không phải gu thẩm mỹ**:
+Những điều này ở [01-thiet-ke.md §4.3](01-thiet-ke.md), là **yêu cầu nghiệp vụ chứ không phải gu thẩm mỹ**:
 
 **Khách & QR bàn**
 - Mobile-first, thiết kế ở khung **375px** trước.
@@ -64,7 +80,7 @@ Những điều này ở [step.md §4.3](../step.md), là **yêu cầu nghiệp 
 - **Màu theo thời gian chờ:** trắng < 3 phút → vàng 3–7 → đỏ > 7 phút.
   Đây là thứ giúp không bỏ sót bàn.
 
-## Tiêu chuẩn chất lượng phải dựng cùng lúc — [quality/03-frontend.md](../quality/03-frontend.md)
+## Tiêu chuẩn chất lượng phải dựng cùng lúc — [02-luat.md](02-luat.md)
 
 | Việc | Trạng thái |
 |---|---|
@@ -85,7 +101,7 @@ Làm đúng chỗ đó thì các trang còn lại chỉ là lặp lại khuôn.
 
 **Việc kỹ thuật cần làm trước tiên**, theo thứ tự:
 1. `cd fe && npx create-next-app@latest . --typescript --tailwind --app --src-dir --eslint`
-2. Thêm service `fe` vào [docker-compose.yml](../deploy/docker-compose.yml) — hiện đang thiếu.
+2. Thêm service `fe` vào [docker-compose.yml](../../deploy/docker-compose.yml) — hiện đang thiếu.
 3. Viết API client + hàm format tiền VN dùng chung, trước khi viết trang đầu tiên.
 
 > Ghi chú: trong máy có sẵn một project tham khảo tại

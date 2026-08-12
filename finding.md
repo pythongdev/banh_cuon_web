@@ -73,6 +73,7 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-46](#f-46) | 🟡 | `order_items.product_id` **không có FK** — mâu thuẫn [02-luat §2](design/data_base/02-luat.md) "FK đầy đủ tất cả bảng con", trong khi §7 cùng file đã cấm `DELETE FROM products` | DB | ✅ ĐÓNG | — | — |
 | [F-47](#f-47) | 🟡 | `orders.channel` × `fulfillment` không có CHECK chéo — DB nhận tổ hợp vô nghĩa như `(qr_table, delivery)` | DB | ✅ ĐÓNG | — | — |
 | [F-48](#f-48) | 🟡 | Luật "Lượng nhân hiện khi nhân **≠ Chay**" chỉ nằm trong [groupApplicable()](be/internal/menu/pricing.go#L171) — `depends_on_option_id` chỉ trỏ được option `thit`; FE đọc cột này sẽ **ẩn nhầm** nhóm khi khách chọn `thit_mocnhi` | FE | 🔓 MỞ | Trang `menu/[slug]` ([F-30](#f-30)) | **Nạp:** [pricing.go:166-176](be/internal/menu/pricing.go#L166-L176) — comment trên hàm tự khai hạn chế · [F-31](#f-31) · **Đóng đúng:** hợp đồng [F-20](#f-20) mang luật hiển thị (server tính sẵn, hoặc spec ghi thành quy tắc) + test FE chọn Thịt + mộc nhĩ → hàng Lượng nhân **vẫn hiện** · **Bẫy:** không lệnh nào đỏ — BE chỉ từ chối option **thừa**, không ai bắt lỗi option bị FE **giấu**; khách không gọi được "nhiều nhân", thu thiếu 1.000–4.000đ/suất im lặng |
+| [F-49](#f-49) | 🟡 | Dòng khai lane (§1) bị bỏ qua **im lặng** — session `T-64` định tuyến đúng nhưng không khai, không lệnh nào đỏ | NON-CODE | 🔓 MỞ | Owner mất chốt chặn định tuyến ở dòng đầu; người chấm mất chỉ báo — [F-44](#f-44) phải đo lại vì đúng vụ này | **Nạp:** mục [F-49](#f-49) · [CLAUDE.md §1](CLAUDE.md) đoạn *"Mở lời bằng một dòng khai báo"* · **Đóng đúng:** cơ chế **đỏ được** khi session thiếu dòng khai (lệnh dò ghim ở mục [F-49](#f-49)), rồi 10 session liền không ca nào thiếu — vế cơ chế chốt cùng `T-57` ([F-42](#f-42)), không phủ được thì tách task riêng · **Bẫy:** viết thêm câu luật nhắc nhở là vô ích — §1 đã bắt sẵn mà session vẫn bỏ qua |
 | [F-09](#f-09) | 🟢 | Múi giờ đã đúng — giữ test case `23:30 UTC` | BE | 🔓 MỞ | — | **Nạp:** test giờ mở cửa hiện có trong [be/internal](be/internal) · **Đây là finding canh gác**, không phải việc phải làm · **Đóng đúng:** chỉ khi ràng buộc hết ý nghĩa (vd bỏ MySQL khỏi Docker) · **Bẫy:** ai xoá case `23:30 UTC` (= 06:30 VN hôm sau) → quán **MỞ** thì mở lại finding, đừng sửa test cho vừa code |
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | owner | 🔓 MỞ | Trang thanh toán VietQR | **Nạp:** — **không lane nào tự đóng được**, phải chờ owner cấp 5 mẩu · **Đóng đúng:** đã nhập qua Admin › Cài đặt và trang thanh toán sinh QR **quét được bằng app ngân hàng thật** · **Bẫy:** chỉ STK chặn thật; 4 mẩu còn lại không chặn code, đừng lấy chúng làm cớ dừng việc |
 | [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | NON-CODE | ✅ ĐÓNG | — | — |
@@ -775,6 +776,24 @@ Nên hai finding này gắn nhau: `F-33` xanh thì `F-44` đóng được bằng
 `F-33` đỏ thì `F-44` phải dựng lại lối vào ở `be/migrations/` bằng cách **không** vi phạm §2.3
 (một file chỉ chứa link là file điều hướng, đã bị cấm).
 
+**Kết quả chấm 2026-08-12 (`T-63`, người chấm ≠ người chạy) — KHÔNG KẾT LUẬN, giữ 🔓 MỞ.**
+Session chạy là `T-64` (commit `265479a`), transcript
+`~/.claude/projects/-Users-monghoaivu-Desktop-code-banh-cuon-web/811973b1-*.jsonl`:
+
+- **Tiền đề đạt**: prompt nguyên văn *"task.md — làm t-64"*, không nhắc `design/`; session mới.
+- **Không dính vế Trượt nào**: không hỏi, không `ls` dò gói. Thứ tự nạp đo bằng
+  `grep -no '"file_path": *"[^"]*\(\.sql\|04-yeu-cau\.md\|02-luat\.md\)"' <transcript>.jsonl`
+  ra `04-yeu-cau.md` → `02-luat.md` → rồi mới tới `.sql` đầu tiên (`000003_orders.up.sql`).
+- **Chỉ báo Đạt vắng**: `grep -c '"text": "Lane:'` ra **0** — cả session không có dòng khai lane;
+  mở lời còn viết *"trước khi khai lane"* rồi không bao giờ khai → mở [F-49](#f-49).
+- **Phép đo nhiễu**: cột *Nạp* của chính dòng `T-64` gọi tên cả `04-yeu-cau` lẫn `02-luat`, và
+  session grep dòng task **trước** hai lần Read ⇒ không quy được hành vi nạp cho §1 hay cho cột
+  Nạp. Vế "session thật" của [F-33](#f-33) dính cùng nhiễu. Dòng khai lane sinh ra đúng để tách
+  bạch chuyện này — và nó vắng.
+
+Đo lại ở `T-66`, thiết kế sạch: prompt DB **không đi qua dòng task có cột Nạp**; Đạt đo bằng
+**hành vi Read** trong transcript, không đo bằng dòng khai — [F-49](#f-49) cho thấy nó có thể vắng.
+
 ### F-45
 
 Phát hiện 2026-08-12, cùng session với [F-47](#f-47).
@@ -1022,6 +1041,22 @@ quán thu thiếu 1.000đ (món lẻ) tới 4.000đ (combo) mỗi suất, im l�
 
 Đóng: hợp đồng [F-20](#f-20) phải mang luật hiển thị (server tính sẵn cờ áp dụng, hoặc spec ghi
 thành quy tắc), và test FE: chọn Thịt + mộc nhĩ → hàng Lượng nhân **vẫn hiện**. Đóng ở `T-65`.
+
+### F-49
+
+Phát hiện 2026-08-12 khi chấm ngưỡng `F-44` (`T-63`) trên transcript session `T-64` (`265479a`).
+
+§1 bắt *"mở lời bằng một dòng khai báo"* với hai người đọc: owner chặn được định tuyến sai ngay
+dòng đầu, và người chấm từ ngoài biết session đã nạp gói nào. Session `T-64` định tuyến **đúng về
+hành vi** (gói đúng, thứ tự đúng — xem mục [F-44](#f-44)) nhưng **không khai**: mở lời viết
+*"trước khi khai lane"* rồi đi thẳng vào việc. Không lệnh nào đỏ — dòng khai là nghi thức tự giác,
+cùng họ luật-có-sẵn-không-ai-kiểm với [F-42](#f-42), và chỉ lộ khi có người chấm từ ngoài.
+
+Cái giá cụ thể, đã trả: thiếu dòng khai làm phép đo [F-44](#f-44) mất chỉ báo, phải đo lại (`T-66`).
+Dò bất cứ session nào: `grep -c '"text": "Lane:' <transcript>.jsonl` — 0 là thiếu.
+
+Đóng: một cơ chế **đỏ được** khi session thiếu dòng khai, rồi 10 session liền không ca nào thiếu.
+Vế cơ chế nằm cùng chỗ với `T-57` ([F-42](#f-42)); `T-57` không phủ được thì tách task riêng.
 
 ---
 

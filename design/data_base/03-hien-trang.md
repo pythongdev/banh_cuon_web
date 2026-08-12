@@ -49,7 +49,7 @@ Tất cả `ENGINE=InnoDB`, `utf8mb4_unicode_ci`.
 `order_items` giữ `product_name`, `base_price`, `options_price`, `unit_price`, `line_total`;
 `order_item_options` giữ `group_name`, `option_name`, `price_delta`.
 → Tăng giá menu sau này **không làm sai đơn cũ và báo cáo doanh thu**.
-(Lưu ý: bảng đã có cột, nhưng **code ghi vào chưa được viết** — xem [02-backend.md](../../status/02-backend.md).)
+(Lưu ý: bảng đã có cột, nhưng **code ghi vào chưa được viết** — xem [03-hien-trang.md](../backend/03-hien-trang.md).)
 
 ### Seed thực đơn thật — [seed.sql](../../be/migrations/seed.sql) (133 dòng)
 

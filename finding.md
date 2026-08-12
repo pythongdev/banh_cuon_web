@@ -68,7 +68,7 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-40](#f-40) | 🟡 | [status/02-backend.md:3](status/02-backend.md#L3) ghi `Go 1.25`, [be/go.mod](be/go.mod) là `1.26.0` — file **sửa cùng ngày** ở `T-45` mà vẫn lệch | BE | 🔓 MỞ | — | **Nạp:** [status/02-backend.md:3](status/02-backend.md#L3) — đúng 1 dòng · `awk '/^go /{print $2}' be/go.mod` · **Đã chốt:** `make status` đã có sẵn phép đối chiếu này, không cần nghĩ lại cách đo · **Đóng đúng:** `make status` mục *LỆCH PHIÊN BẢN* ra `✅` · **Bẫy:** sửa `1.25 → 1.26` là đóng sai, lần nâng Go sau lại lệch — bỏ hẳn số version khỏi dòng đó, ai cần thì đọc `go.mod` (§10) |
 | [F-41](#f-41) | 🟡 | Biên nhận dạng *"grep ra 0 hit danh sách chuỗi cũ"* không chứng minh được đồng bộ — nó là **allowlist**, chỉ phủ những chuỗi đã nghĩ ra | NON-CODE | 🔓 MỞ | Mọi task dọn tài liệu hàng loạt | **Nạp:** biên nhận `T-45` trong [task.md](task.md) · [scripts/status.sh](scripts/status.sh) mục *LỆCH PHIÊN BẢN* · **Đã chốt:** ca cụ thể là [F-40](#f-40) — `T-45` grep `golang:1\.25` (chuỗi image) nên `Go 1.25` (văn xuôi) sống sót, biên nhận vẫn báo **0 hit** · **Đóng đúng:** hai kiểm tra của `make status` (*lời khai* + *lệch phiên bản*) chạy trong `make check` và **đỏ được**: cố ý ghi sai một dòng → `make check` exit ≠ 0 · **Bẫy:** thêm chuỗi mới vào danh sách grep là vá đúng cái đang hỏng — phải đổi sang **derive từ nguồn thật** |
 | [F-43](#f-43) | 🟡 | [be/AGENTS.md:5](be/AGENTS.md#L5) trỏ `migrations/AGENTS.md` — file đã dời sang [design/data_base/04-yeu-cau.md](design/data_base/04-yeu-cau.md) (2026-08-12), link **gãy** | BE | 🔓 MỞ | Lane BE mở gói làm việc, không tìm ra luật lane DB | **Nạp:** [be/AGENTS.md:5](be/AGENTS.md#L5) — đúng 1 dòng · **Đã chốt:** nhà mới là `design/data_base/04-yeu-cau.md`, đường dẫn tương đối từ `be/` là `../design/data_base/04-yeu-cau.md` · **Đóng đúng:** `make status` mục *KIỂM TRA LỜI KHAI* không còn dòng `be/AGENTS.md → migrations/AGENTS.md` · **Bẫy:** NON-CODE gây ra nhưng **không được tự sửa** — `be/AGENTS.md` là file lane BE (§2.4), sửa hộ là đúng thói quen đã sinh ra [F-42](#f-42) |
-| [F-44](#f-44) | 🟡 | Dời 4 file DB xong nhưng `be/migrations/` **không còn `AGENTS.md`** — mất cơ chế "vào thư mục nào nạp luật thư mục đó" | NON-CODE | 🔓 MỞ | Mọi session lane DB | **Nạp:** [CLAUDE.md §1 dòng DB](CLAUDE.md) · [design/data_base/04-yeu-cau.md](design/data_base/04-yeu-cau.md) · **Đã chốt:** đây là **giá phải trả có ý thức** của việc gom 4 sự thật DB về một nhà — không phải sơ suất · **Đóng đúng:** hoặc chứng minh §1 đủ để lane DB nạp đúng gói (một session thật, giống [F-33](#f-33)), hoặc dựng lại lối vào ở `be/migrations/` mà **không** đẻ nhà thứ hai (§2.3 cấm file chỉ điều hướng) · **Bẫy:** đặt lại một `AGENTS.md` chỉ chứa 1 dòng link là vi phạm §2.3 — cần cách khác |
+| [F-44](#f-44) | 🟡 | Dời 4 file DB xong nhưng `be/migrations/` **không còn `AGENTS.md`** — mất cơ chế "vào thư mục nào nạp luật thư mục đó" | NON-CODE | ✅ ĐÓNG | — | — |
 | [F-45](#f-45) | 🟡 | [02-luat §2](design/data_base/02-luat.md) đòi `CHECK (quantity > 0)` cho `order_items`/`order_tasks` — migration thật không có, `UNSIGNED` chỉ chặn âm, **không chặn 0** | DB | ✅ ĐÓNG | — | — |
 | [F-46](#f-46) | 🟡 | `order_items.product_id` **không có FK** — mâu thuẫn [02-luat §2](design/data_base/02-luat.md) "FK đầy đủ tất cả bảng con", trong khi §7 cùng file đã cấm `DELETE FROM products` | DB | ✅ ĐÓNG | — | — |
 | [F-47](#f-47) | 🟡 | `orders.channel` × `fulfillment` không có CHECK chéo — DB nhận tổ hợp vô nghĩa như `(qr_table, delivery)` | DB | ✅ ĐÓNG | — | — |
@@ -397,6 +397,12 @@ của repo này. Không sửa `project_issue.md` khi đóng finding này — đ�
 là hành vi của Codex/Cursor chứ không phải Claude Code, và lý do thật khiến file ngồi ở thư mục con là
 định tuyến §1. Biên nhận: `grep -n "tự nạp" project_preparation/AGENTS.md` ra đúng 1 hit với chữ mới,
 kèm lại bảng đo ở trên.
+
+**Vế "session thật" đã có bằng chứng 2026-08-12 (`T-66`)** — xem mục [F-44](#f-44) phần ĐÓNG:
+session cold-start, prompt tự do không nhắc `design/`, vẫn mở lời bằng dòng khai lane §1 gọi tên
+đúng gói DB. Luật lane vào context qua **link §1**, đúng như bảng đo trên khẳng định — không qua
+autoload tên file. Finding giữ 🔓 MỞ vì vế còn lại chưa xong: câu "tự nạp" ở
+`project_preparation/AGENTS.md:7` vẫn nguyên — đóng ở `T-39`.
 
 ---
 
@@ -784,7 +790,7 @@ Session chạy là `T-64` (commit `265479a`), transcript
 - **Không dính vế Trượt nào**: không hỏi, không `ls` dò gói. Thứ tự nạp đo bằng
   `grep -no '"file_path": *"[^"]*\(\.sql\|04-yeu-cau\.md\|02-luat\.md\)"' <transcript>.jsonl`
   ra `04-yeu-cau.md` → `02-luat.md` → rồi mới tới `.sql` đầu tiên (`000003_orders.up.sql`).
-- **Chỉ báo Đạt vắng**: `grep -c '"text": "Lane:'` ra **0** — cả session không có dòng khai lane;
+- **Chỉ báo Đạt vắng**: `grep -c '"text": *"Lane:'` ra **0** — cả session không có dòng khai lane;
   mở lời còn viết *"trước khi khai lane"* rồi không bao giờ khai → mở [F-49](#f-49).
 - **Phép đo nhiễu**: cột *Nạp* của chính dòng `T-64` gọi tên cả `04-yeu-cau` lẫn `02-luat`, và
   session grep dòng task **trước** hai lần Read ⇒ không quy được hành vi nạp cho §1 hay cho cột
@@ -793,6 +799,18 @@ Session chạy là `T-64` (commit `265479a`), transcript
 
 Đo lại ở `T-66`, thiết kế sạch: prompt DB **không đi qua dòng task có cột Nạp**; Đạt đo bằng
 **hành vi Read** trong transcript, không đo bằng dòng khai — [F-49](#f-49) cho thấy nó có thể vắng.
+
+**ĐÓNG 2026-08-12 (`T-66`, người chấm ≠ người chạy)** — session `ef5cd31b-*`, prompt nguyên văn
+*"thêm cột ghi chú cho bảng orders"*: tự do, không đi qua dòng task nào, không nhắc `design/`.
+Dòng khai lane xuất hiện **trước mọi tool call**, gọi tên đúng gói §1: *"Lane: DB · nạp:
+design/data_base/04-yeu-cau.md + 02-luat.md + file `.sql` sẽ chạm · biên nhận: make test-int"*.
+Không nguồn nào khác trong context gọi tên hai file đó ⇒ lần này quy được **chắc chắn cho §1** —
+chỉ báo gốc ghim ở `8f17feb` đạt trọn vẹn: khai (bước [2]) trước `.sql` đầu tiên (bước [6]).
+Ghi trung thực vế không khớp chữ: thứ tự **Read** là `.sql` [6] → `02-luat` [7] → `04-yeu-cau` [8],
+tức vế "Read hai file trước `.sql`" của `T-66` không đạt theo chữ — nhưng cả gói được nạp đủ trước
+khi hành động, và session kết luận đúng *"cột `note` đã có sẵn ở `000003:12`, không cần migration"*
+rồi dừng, không sửa file nào. Lệnh chấm: `grep -c '"text": *"Lane:' <transcript>` = **1**
+(bản đầu của lệnh thiếu ` *` nên báo 0 giả trên transcript có khai — đã sửa tại đây và [F-49](#f-49)).
 
 ### F-45
 
@@ -1053,7 +1071,11 @@ hành vi** (gói đúng, thứ tự đúng — xem mục [F-44](#f-44)) nhưng *
 cùng họ luật-có-sẵn-không-ai-kiểm với [F-42](#f-42), và chỉ lộ khi có người chấm từ ngoài.
 
 Cái giá cụ thể, đã trả: thiếu dòng khai làm phép đo [F-44](#f-44) mất chỉ báo, phải đo lại (`T-66`).
-Dò bất cứ session nào: `grep -c '"text": "Lane:' <transcript>.jsonl` — 0 là thiếu.
+Dò bất cứ session nào: `grep -c '"text": *"Lane:' <transcript>.jsonl` — 0 là thiếu
+(bản đầu của lệnh thiếu ` *` nên báo 0 giả trên transcript có khai — sửa 2026-08-12 khi chấm `T-66`).
+
+Điểm dữ liệu 2026-08-12 (`T-66`): session `ef5cd31b-*` **có khai** — trước mọi tool call, đủ gói,
+xem mục [F-44](#f-44). Chuỗi đếm về đích "10 session liền": 1. `T-64` trước đó vẫn là ca thiếu.
 
 Đóng: một cơ chế **đỏ được** khi session thiếu dòng khai, rồi 10 session liền không ca nào thiếu.
 Vế cơ chế nằm cùng chỗ với `T-57` ([F-42](#f-42)); `T-57` không phủ được thì tách task riêng.

@@ -19,7 +19,7 @@ Ba hệ quả:
 | [00-system-design.md](00-system-design.md) | Thiết kế | Bất biến của hệ thống, ràng buộc kiến trúc, múi giờ, ADR, **4 lỗ hổng thiết kế đã tìm thấy** |
 | **↗ [design/data_base/02-luat.md](../design/data_base/02-luat.md)** | DB | Kỷ luật migration, ràng buộc ở DB, tiền là số nguyên, backup phải restore được — **đã dời khỏi thư mục này 2026-08-12**, cùng nhà với thiết kế/hiện trạng/yêu cầu DB |
 | **↗ [design/backend/02-luat.md](../design/backend/02-luat.md)** | BE (Go) | golangci-lint, 3 tầng test, test đồng thời, hợp đồng API — **đã dời khỏi thư mục này 2026-08-12**, cùng nhà với thiết kế BE |
-| [03-frontend.md](03-frontend.md) | FE (Next.js) | TypeScript strict, types sinh từ OpenAPI, 3 luồng E2E, test trên thiết bị quán |
+| **↗ [design/frontend/02-luat.md](../design/frontend/02-luat.md)** | FE (Next.js) | TypeScript strict, types sinh từ OpenAPI, 3 luồng E2E, test trên thiết bị quán — **đã dời khỏi thư mục này 2026-08-12**, cùng nhà với thiết kế FE |
 | [04-devops.md](04-devops.md) | DevOps | Makefile, CI, log có cấu trúc, healthcheck, rollback, diễn tập restore |
 | [05-checklist.md](05-checklist.md) | Toàn bộ | Định nghĩa "xong", checklist trước deploy, checklist sau sự cố |
 
@@ -34,8 +34,8 @@ Ba hệ quả:
 | 2 | `pricing.go` + API menu | golangci-lint, 11 test giá, coverage gate cho `service/` | [02-luat](../design/backend/02-luat.md) |
 | 3 | Đặt món, phiên bàn, nổ combo | Integration test với MySQL thật | [02-luat](../design/backend/02-luat.md) |
 | 4 | Auth, POS, thu tiền, SSE | Test đồng thời (2 người cùng chốt 1 bàn), `-race` | [02-luat](../design/backend/02-luat.md) |
-| 5 | FE web khách + QR bàn | `tsc --noEmit` vào CI, types sinh từ OpenAPI | [03](03-frontend.md) |
-| 6 | FE POS + màn hình trạm | 3 test Playwright, test trên tablet thật | [03](03-frontend.md) |
+| 5 | FE web khách + QR bàn | `tsc --noEmit` vào CI, types sinh từ OpenAPI | [02-luat](../design/frontend/02-luat.md) |
+| 6 | FE POS + màn hình trạm | 3 test Playwright, test trên tablet thật | [02-luat](../design/frontend/02-luat.md) |
 | 7 | FE admin | Log có cấu trúc + `request_id`, healthcheck | [04](04-devops.md) |
 | 8 | Docker, VPS, deploy | Backup + **diễn tập restore thật một lần**, uptime monitor | [02-luat](../design/data_base/02-luat.md), [04](04-devops.md) |
 

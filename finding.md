@@ -41,13 +41,13 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-16](#f-16) | 🟠 | Chưa có tầng `internal/service/` | BE | 🔓 MỞ | Đặt đơn (mảnh khoá) | **Nạp:** [be/AGENTS.md](be/AGENTS.md) · [design/backend/01-thiet-ke.md](design/backend/01-thiet-ke.md) · [design/backend/02-luat](design/backend/02-luat.md) · **Đã chốt:** chuỗi 5 việc trong **một** transaction, viết sẵn ở [mục F-16](#f-16) · **Đóng đúng:** `make check` xanh + test đi trọn transaction đó (product → `CalcItemPrice` → `orders`/`order_items`/`order_item_options` → nổ `order_tasks` → `order_status_history`), lỗi giữa chừng rollback sạch · **Bẫy:** nhét logic vào handler ⇒ QR/POS/bếp mỗi nơi chép lại một bản |
 | [F-17](#f-17) | 🟠 | Cột snapshot đã có, **code ghi chưa có** | BE | 🔓 MỞ | Đúng đắn báo cáo doanh thu | **Nạp:** [README quy tắc #2](README.md#quy-tắc-không-được-phá) · [000003_orders.up.sql](be/migrations/000003_orders.up.sql) · **Đóng đúng:** test đặt đơn → đổi `base_price` sản phẩm → đọc lại đơn cũ, `product_name`/`unit_price`/`line_total` **không đổi**. Đóng cùng [F-16](#f-16) |
 | [F-18](#f-18) | 🟠 | Chưa có test đồng thời chứng minh `open_key` chặn thật | BE | 🔓 MỞ | Nghiệm thu F-01 | **Nạp:** [session_openkey_integration_test.go](be/internal/store/session_openkey_integration_test.go) — phần tuần tự đã xong · 4 luồng đồng thời ở [mục F-18](#f-18) · **Đóng đúng:** 10 goroutine cùng `OpenSession(tableID)` chạy `-race` → **đúng 1 thành công, 9 nhận lại phiên đang mở**, DB chỉ 1 phiên · **Bẫy:** khai 4 luồng thì đóng 4, hoặc đóng 1 và ghi rõ còn nợ 3 (§7) |
-| [F-20](#f-20) | 🟠 | Chưa có `openapi.yaml` | BE | 🔓 MỞ | Sinh type FE | **Nạp:** [be/internal/handler](be/internal/handler) — các endpoint **đang chạy thật** · [quality/03](quality/03-frontend.md) · **Đóng đúng:** `be/api/openapi.yaml` validate được và FE sinh type từ nó **không sửa tay dòng nào** · **Bẫy:** tả endpoint chưa tồn tại = lời hứa, không phải hợp đồng kiểm chứng được (§8) |
+| [F-20](#f-20) | 🟠 | Chưa có `openapi.yaml` | BE | 🔓 MỞ | Sinh type FE | **Nạp:** [be/internal/handler](be/internal/handler) — các endpoint **đang chạy thật** · [design/frontend/02-luat.md](design/frontend/02-luat.md) · **Đóng đúng:** `be/api/openapi.yaml` validate được và FE sinh type từ nó **không sửa tay dòng nào** · **Bẫy:** tả endpoint chưa tồn tại = lời hứa, không phải hợp đồng kiểm chứng được (§8) |
 | [F-23](#f-23) | 🟠 | Chưa có `Makefile` — `make check` không tồn tại | DEVOPS | ✅ ĐÓNG | — | — |
 | [F-24](#f-24) | 🟠 | Chưa có `.golangci.yml`, chưa lint lần nào | BE | ✅ ĐÓNG | — | — |
 | [F-35](#f-35) | 🟠 | Migration + test đóng [F-01](#f-01) **chưa vào git**, chỉ nằm trên working tree | DB+BE ⚠️ | ✅ ĐÓNG | — | — |
 | [F-25](#f-25) | 🟠 | Chưa có CI | DEVOPS | 🔓 MỞ | — | **Nạp:** [quality/04 §3](quality/04-devops.md) · [Makefile](Makefile) · **Đã chốt:** CI **gọi lại** `make check` — một chỗ định nghĩa, hai nơi dùng · **Đóng đúng:** workflow gọi đúng `make check` + **1 lần chạy xanh trên remote** · **Bẫy:** chép lệnh sang YAML là đẻ nhà thứ hai (§2.1); **hết bị chặn 2026-08-12** — remote đã mang `main` thật, nhưng `.github/workflows/` vẫn **chưa tồn tại** ⇒ có chỗ chạy ≠ đã chạy, đừng đóng theo [F-22](#f-22); repo đang **public** ⇒ log CI công khai, xem [F-56](#f-56) |
 | [F-26](#f-26) | 🟠 | `.down.sql` viết rồi nhưng **chưa từng chạy thử** | DEVOPS | 🔓 MỞ | Rollback migration | **Nạp:** [Makefile](Makefile) · [be/migrations/](be/migrations/) — 4 cặp up/down · **Đóng đúng:** `up → down -all → up → seed` chạy trọn vòng trên DB sạch, assert **8 món** · **Bẫy:** đây là thao tác của 7h sáng đang cháy, phải xanh ngay lần bấm đầu; seed hiện chỉ có menu ([F-12](#f-12)) nên đừng assert bàn |
-| [F-30](#f-30) | 🟠 | Frontend 0% — chưa có thư mục `fe/` | FE | 🔓 MỞ | Toàn bộ trải nghiệm khách | **Nạp:** [fe/AGENTS.md](fe/AGENTS.md) · [quality/03](quality/03-frontend.md) · [step.md Bước 4](step.md) · **Đã chốt:** thứ tự 4 bước ở [mục F-30](#f-30); nhóm route `(shop)/menu` làm được ngay, 3 nhóm còn lại bị BE chặn · **Đóng đúng:** `npm run build` + `tsc --noEmit` xanh và trang `menu` gọi **API thật** · **Bẫy:** mock BE cho xong là cấm (§8) — type phải sinh từ [F-20](#f-20) |
+| [F-30](#f-30) | 🟠 | Frontend 0% — chưa có thư mục `fe/` | FE | 🔓 MỞ | Toàn bộ trải nghiệm khách | **Nạp:** [fe/AGENTS.md](fe/AGENTS.md) · [design/frontend/02-luat.md](design/frontend/02-luat.md) · [design/frontend/01-thiet-ke.md](design/frontend/01-thiet-ke.md) · **Đã chốt:** thứ tự 4 bước ở [mục F-30](#f-30); nhóm route `(shop)/menu` làm được ngay, 3 nhóm còn lại bị BE chặn · **Đóng đúng:** `npm run build` + `tsc --noEmit` xanh và trang `menu` gọi **API thật** · **Bẫy:** mock BE cho xong là cấm (§8) — type phải sinh từ [F-20](#f-20) |
 | [F-36](#f-36) | 🟠 | Bước ĐIỂM LÙI (§3) không thi hành được: §3 đòi sạch toàn repo, §11 cấm dọn hộ lane khác | NON-CODE | ✅ ĐÓNG *(vế nguyên nhân; vế kết quả đo ở `T-60`)* | — | **Nạp:** [CLAUDE.md §3](CLAUDE.md) + [§11](CLAUDE.md) — đúng 2 mục, đừng đọc cả file · **Đã chốt:** mâu thuẫn và 2 cách lách đã dùng đều mô tả sẵn ở [mục F-36](#f-36) · **Đóng đúng:** phạm vi "sạch" bám theo lane đã khai ở §1, sửa **tại chỗ không thêm dòng**, `wc -l < CLAUDE.md` ≤ 175, và 6 commit sau không session nào phải tự chế cách lách |
 | [F-42](#f-42) | 🟠 | **Nhiều session cùng ghi một cây làm việc** — không luật nào cấm, không lệnh nào bắt | NON-CODE | 🔓 MỞ | Mọi session: điểm lùi (§3) và `git add` từng đường dẫn (§11) đều mất tác dụng | **Nạp:** [CLAUDE.md §6](CLAUDE.md) + [§11](CLAUDE.md) — đúng 2 mục · các ca đã đo ở [mục F-42](#f-42) (đếm: `grep -c '^> \*\*Ca thứ' finding.md`) · **Đã chốt:** đây là **nguyên nhân** của `F-35` và của tỉ lệ sổ/code, không phải hệ quả — chẩn đoán ở [project_issue.md](project_preparation/project_issue.md) `P-14` · **Đóng đúng:** một luật thi hành được (một session một cây, **hoặc** worktree riêng mỗi lane) **và** một lệnh phát hiện được vi phạm; rồi 10 commit liên tiếp không ca nào tái diễn · **Bẫy:** luật tự giác không đóng được finding này — chính §6/§11 đã cấm sẵn mà 3 ca vẫn xảy ra |
 | [F-39](#f-39) | 🟠 | §4 bắt chép **một** sự thật vào 4–7 nơi, mâu thuẫn §2.1 — sổ ăn 80% mọi thay đổi | NON-CODE | ✅ ĐÓNG | — | — |
@@ -60,7 +60,7 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-21](#f-21) | 🟡 | Chưa có rate limit và `request_id` trong log | BE | 🔓 MỞ | Chống spam QR, debug sự cố | **Nạp:** [be/cmd/server/main.go:120](be/cmd/server/main.go#L120) · [design/backend/02-luat](design/backend/02-luat.md) · **Đóng đúng:** một `request_id` truy được qua **nhiều dòng log** của cùng request; test bắn quá hạn mức theo token bàn (vd 6 đơn/5 phút) → **429**; `/staff/login` chặn brute force PIN 4 số |
 | [F-28](#f-28) | 🟡 | Log plaintext, chưa xoay vòng | DEVOPS | 🔓 MỞ | Ổ đĩa VPS | **Nạp:** [deploy/docker-compose.yml](deploy/docker-compose.yml) mục `logging:` · **Đóng đúng:** log có trần dung lượng + số file, đọc ra được từ container đang chạy · **Bẫy:** đi kèm [F-21](#f-21) — xoay vòng mà log không có `request_id` thì vẫn không truy được sự cố |
 | [F-29](#f-29) | 🟡 | Build tại chỗ, không tag theo git SHA → không rollback 30s | DEVOPS | 🔓 MỞ | Quy trình deploy | **Nạp:** [quality/04 §6](quality/04-devops.md) · **Đóng đúng:** image mang tag = git SHA và **bấm giờ rollback thật** về SHA trước ≤ 30 giây · **Bẫy:** chỉ cần khi đã có production; cần [F-22](#f-22) trước — không có commit thì không có SHA để tag |
-| [F-31](#f-31) | 🟡 | Ràng buộc UI đã chốt là **nghiệp vụ**, dễ bị coi là gu thẩm mỹ | FE | 🔓 MỞ | Trang `menu/[slug]` | **Nạp:** 4 ràng buộc ở [mục F-31](#f-31) · [step.md Bước 4](step.md) · **Đã chốt:** cả 4 là **yêu cầu nghiệp vụ**, không mở lại bằng lý do thẩm mỹ · **Đóng đúng:** cả 4 thành **test tự động** (chọn Chay ⇒ hàng "Lượng nhân" biến mất hẳn; nút to không dropdown; task quá 7 phút đổi đỏ; nút disable khi đang gửi) · **Bẫy:** ghi vào checklist review là chưa đóng |
+| [F-31](#f-31) | 🟡 | Ràng buộc UI đã chốt là **nghiệp vụ**, dễ bị coi là gu thẩm mỹ | FE | 🔓 MỞ | Trang `menu/[slug]` | **Nạp:** 4 ràng buộc ở [mục F-31](#f-31) · [design/frontend/01-thiet-ke.md](design/frontend/01-thiet-ke.md) · **Đã chốt:** cả 4 là **yêu cầu nghiệp vụ**, không mở lại bằng lý do thẩm mỹ · **Đóng đúng:** cả 4 thành **test tự động** (chọn Chay ⇒ hàng "Lượng nhân" biến mất hẳn; nút to không dropdown; task quá 7 phút đổi đỏ; nút disable khi đang gửi) · **Bẫy:** ghi vào checklist review là chưa đóng |
 | [F-33](#f-33) | 🟡 | `AGENTS.md` được khai là "tự nạp" — Claude Code 2.1.131 **không** nạp tên file đó | NON-CODE | 🔓 MỞ | Mọi quyết định dựa trên "luật lane tự vào context" | **Nạp:** [CLAUDE.md §1](CLAUDE.md) · 5 file `AGENTS.md` của các lane · **Đóng đúng:** chứng minh bằng **một session thật** rằng luật lane vào được context, **hoặc** sửa chữ cho khớp hành vi thật (§1 bắt mở tay) · **Bẫy:** đóng bằng "đọc lại thấy ổn" là cấm (§7) — phải có phiên chạy thật |
 | [F-34](#f-34) | 🟡 | [design/backend/02-luat §1](design/backend/02-luat.md) chép mẫu `.golangci.yml` **schema v1**, file thật là v2 | NON-CODE | 🔓 MỞ | Ai chép theo thước sẽ được config linter không chạy | **Nạp:** [design/backend/02-luat §1](design/backend/02-luat.md) · [be/.golangci.yml](be/.golangci.yml) · **Đóng đúng:** `grep -c "linters-settings" design/backend/02-luat.md` = 0 — khối YAML chép tay thay bằng **link tới file thật** + lý do chọn bộ linter · **Bẫy:** cập nhật khối YAML cho đúng v2 là đóng sai, nó sẽ lệch lần nữa (§2.1) |
 | [F-37](#f-37) | 🟡 | `make lint` chỉ kiểm golangci-lint **có tồn tại**, không ghim version → hai máy "lint xanh" bằng hai bộ linter khác nhau | DEVOPS | 🔓 MỞ | Ý nghĩa của `make check` | **Nạp:** target `lint` trong [Makefile](Makefile) · [be/.golangci.yml](be/.golangci.yml) — version cài đã ghi ở đó · **Đóng đúng:** `make lint` in ra version đang dùng và **dừng có báo lỗi** khi lệch version đã ghim |
@@ -81,6 +81,8 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-55](#f-55) | 🟡 | `git remote -v` đã có `origin` và branch đã là `main`, 4 chỗ tài liệu vẫn khai **"chưa có remote"** — trong đó có [CLAUDE.md §11](CLAUDE.md) | DEVOPS | 🔓 MỞ | Không chặn code; chặn việc đọc đúng hiện trạng điểm lùi (§11 đang khai sai) | **Nạp:** [mục F-55](#f-55) — 4 dòng kèm lệnh đọc lại · **Đã chốt:** ~~remote rỗng~~ — **2026-08-12 đã push thật**, `git ls-remote --heads origin` ra `main` ⇒ vế *"đẩy lên remote"* của [F-22](#f-22) **đóng nốt**, nay 4 dòng kia sai theo chiều ngược lại · **Còn 3/4 dòng:** [mục F-22](#f-22) đã sửa; chưa sửa `CLAUDE.md:151`, `status/04-devops.md:20`, `task.md:62` — mỗi dòng thuộc lane khác, không sửa kèm (§2.4, §7) · **Đóng đúng:** `grep -rn 'chưa có remote' --include='*.md' .` chỉ còn hit trong mục F-42/F-55/F-56 kể lại lịch sử · **Bẫy:** đừng coi việc sửa chữ là xong — chữ chỉ đúng vì `git ls-remote` đã đo, không phải ngược lại |
 | [F-56](#f-56) | 🟠 | Remote đã push nhưng là repo **public**, trong khi `T-06` chốt *"remote **riêng tư**"* — chưa ai quyết đổi, chỉ là chưa ai đo | DEVOPS | 🔓 MỞ | Không chặn code; mã nguồn + log CI tương lai công khai, và `.env.example` là bản đồ biến môi trường thật | **Nạp:** [mục F-56](#f-56) · [task.md:68](task.md#L68) `T-06` · **Đã đo:** `gh api repos/pythongdev/banh_cuon_web --jq .private` → `false`; `git ls-files` chỉ track `.env.example`, `.env` đã trong `.gitignore` ⇒ **chưa lộ secret**, nên 🟠 không 🔴 · **Đóng đúng:** owner chọn một trong hai — đổi repo sang private, **hoặc** sửa `T-06` bỏ chữ *"riêng tư"* — rồi lệnh đo và chữ khai cùng một kết quả · **Bẫy:** đổi sang private là việc **owner** (§11), agent không tự chạy; và đừng sửa chữ cho khớp mà không hỏi — đó là chọn hộ owner |
 | [F-54](#f-54) | 🟡 | Gói làm việc lane BE nói `lint` **chưa** nằm trong `make check`, [Makefile:29](Makefile#L29) là `check: build vet lint test` — doc ≠ code | BE | 🔓 MỞ | Session BE tin lời khai, bỏ qua lint hoặc đi gắn lại thứ đã có | **Nạp:** [design/backend/04-yeu-cau.md](design/backend/04-yeu-cau.md) mục *Biên nhận của lane này* — 2 dòng (khối `bash` + câu dưới) · [Makefile:29](Makefile#L29) · **Đã chốt:** `T-03` đã bật lint và [F-24](#f-24) đã ✅ ĐÓNG — chữ ở đây là tàn dư, code thắng (§2.2) · **Đóng đúng:** `make -n check` và khối `bash` trong file khai **cùng một chuỗi bước**, chứng minh bằng 2 output dán cạnh nhau · **Bẫy:** `T-68` thấy nhưng không sửa kèm (§7) — đừng gộp tiếp vào commit dời nhà |
+| [F-57](#f-57) | 🟡 | `T-74` dời thiết kế + luật FE về `design/frontend/` ⇒ 3 con trỏ ở 2 lane khác còn trỏ nhà cũ `quality/03-frontend.md` / `step.md` Bước 4 | FE+BE ⚠️ | 🔓 MỞ | Session FE đọc gói của mình bị dẫn tới file không tồn tại | **Nạp:** [mục F-57](#f-57) — từng dòng kèm lệnh đọc lại · **Đã chốt:** NON-CODE **cố ý không sửa hộ** (§2.4), đúng khuôn [F-50](#f-50)/[F-52](#f-52); 5 dòng *sử liệu* (`project_issue.md`, mục [F-42](#f-42)) **không** thuộc finding này · **Đóng đúng:** `make status` mục *KIỂM TRA LỜI KHAI* hết 2 dòng `quality/03-frontend.md` ghi ở mục dưới — FE ở `T-75`, BE ở `T-77` · **Bẫy:** 3 dòng `status/03-frontend.md` trỏ `step.md §4.x` **không đỏ** (file còn sống, ruột đã đi) — đóng theo `make status` là bỏ sót chúng |
+| [F-58](#f-58) | 🟡 | `design/frontend/` mới có `01`+`02`; `03-hien-trang.md` và `04-yeu-cau.md` chưa tạo, 4 link đặt trước đang gãy | FE | 🔓 MỞ | Nhà FE mới nửa vời — hiện trạng vẫn ở `status/03-frontend.md`, yêu cầu vẫn ở `fe/AGENTS.md` | **Nạp:** [mục F-58](#f-58) · khuôn `T-68` (`857561b`) đã làm y hệt cho BE · **Đã chốt:** `T-74` **cố ý không tạo file rỗng giữ chỗ** — file rỗng là điều hướng, §2.3 cấm; link đặt trước theo khuôn `design/data_base/` · **Đóng đúng:** `git mv` hai file vào nhà mới, `make status` hết 4 dòng ⛔ ghi ở mục dưới — `T-76`, lane FE · **Bẫy:** `T-75` sửa con trỏ **trong** 2 file mà `T-76` sẽ dời ⇒ làm `T-75` trước, không song song ([F-42](#f-42)) |
 | [F-09](#f-09) | 🟢 | Múi giờ đã đúng — giữ test case `23:30 UTC` | BE | 🔓 MỞ | — | **Nạp:** test giờ mở cửa hiện có trong [be/internal](be/internal) · **Đây là finding canh gác**, không phải việc phải làm · **Đóng đúng:** chỉ khi ràng buộc hết ý nghĩa (vd bỏ MySQL khỏi Docker) · **Bẫy:** ai xoá case `23:30 UTC` (= 06:30 VN hôm sau) → quán **MỞ** thì mở lại finding, đừng sửa test cho vừa code |
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | owner | 🔓 MỞ | Trang thanh toán VietQR | **Nạp:** — **không lane nào tự đóng được**, phải chờ owner cấp 5 mẩu · **Đóng đúng:** đã nhập qua Admin › Cài đặt và trang thanh toán sinh QR **quét được bằng app ngân hàng thật** · **Bẫy:** chỉ STK chặn thật; 4 mẩu còn lại không chặn code, đừng lấy chúng làm cớ dừng việc |
 | [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | NON-CODE | ✅ ĐÓNG | — | — |
@@ -952,7 +954,7 @@ Không hại gì, nhưng đừng nhầm "đã có trong env" với "đã chạy"
 ### F-20
 **🟠 Chưa có `be/api/openapi.yaml`** *(S3)*
 
-[quality/03-frontend.md](quality/03-frontend.md) muốn FE sinh type từ spec, không gõ tay. Chưa có spec thì
+[design/frontend/02-luat.md](design/frontend/02-luat.md) muốn FE sinh type từ spec, không gõ tay. Chưa có spec thì
 FE sẽ gõ tay và lệch BE — lỗi tích hợp phổ biến nhất. Viết tay spec cho ~25 endpoint, kèm quy tắc:
 **đổi shape response mà không sửa `openapi.yaml` = PR bị từ chối.**
 
@@ -1429,6 +1431,79 @@ Nên mức 🟠 chứ không 🔴. Nhưng `.env.example` là **bản đồ đầ
 **Bẫy:** hướng thứ hai rẻ hơn nên dễ chọn nhầm — sửa chữ cho khớp hiện trạng là **chọn hộ owner**
 một quyết định bảo mật, đúng kiểu lệch mà [F-55](#f-55) đã dạy: chữ phải chạy theo phép đo, còn
 phép đo phải chạy theo ý định, không phải ngược lại.
+
+---
+
+### F-57
+
+Mở 2026-08-12 bởi `T-74` (dời thiết kế + luật FE về `design/frontend/`), **biết trước từ lúc nhận
+task** — cùng cơ chế [F-50](#f-50) và [F-52](#f-52): dời nhà thì con trỏ của lane khác gãy, và lane
+dời **không được sửa hộ** (§2.4).
+
+`make status` mục *KIỂM TRA LỜI KHAI* ngay sau commit `T-74`, phần thuộc finding này:
+
+```
+⛔ fe/AGENTS.md                     →  ../quality/03-frontend.md      (KHÔNG TỒN TẠI)  — lane FE, T-75
+⛔ status/03-frontend.md            →  ../quality/03-frontend.md      (KHÔNG TỒN TẠI)  — lane FE, T-75  (2 hit: dòng 22, 67)
+⛔ design/backend/03-hien-trang.md  →  ../../quality/03-frontend.md   (KHÔNG TỒN TẠI)  — lane BE, T-77
+```
+
+**Ba dòng nữa không đỏ nhưng cũng chết** — `status/03-frontend.md` dòng 21, 24, 49 trỏ
+`step.md §4`/`§4.2`/`§4.3`. `step.md` vẫn tồn tại nên `make status` im lặng, nhưng Bước 4 ở đó giờ
+chỉ còn 4 dòng con trỏ. Cùng lane FE, cùng `T-75`. Lệnh riêng cho chúng vì `make status` không thấy:
+
+```bash
+grep -n 'step\.md §4' status/03-frontend.md          # nay 3 hit, đóng đúng = 0
+```
+
+Một dòng nữa cùng họ, **lane BE**, cũng không đỏ vì là chữ thường chứ không phải link:
+[design/backend/02-luat.md:262](design/backend/02-luat.md#L262) ghi `(xem 03-frontend.md)`. Gộp vào
+`T-77` cho đủ một commit.
+
+**Cố ý để nguyên, không thuộc finding này** — 5 dòng là **ghi chép lịch sử**, không phải con trỏ
+sống: [project_preparation/project_issue.md](project_preparation/project_issue.md) dòng 93, 146, 192
+và [finding.md](finding.md) dòng 399, 461. Cả 5 kể lại *"hồi đó từng khai gì, thật ra là gì"*. Sửa
+chúng cho khớp hiện trạng là **viết lại quá khứ**, và làm hỏng đúng thứ chúng tồn tại để giữ. Cùng
+lý do 2 dòng ⛔ `project_issue.md` đã được [F-50](#f-50) và [F-52](#f-52) chừa lại từ hai đợt trước.
+
+Lệnh đọc lại (đóng đúng = cả hai ra rỗng / `0`):
+
+```bash
+make status 2>&1 | grep 'quality/03-frontend.md'     # nay 3 dòng ⛔, đóng đúng = rỗng
+grep -rn 'step\.md §4' --include='*.md' .            # nay 3 hit ở status/03-frontend.md, đóng đúng = 0
+```
+
+---
+
+### F-58
+
+Mở 2026-08-12 bởi `T-74`, cùng lúc với [F-57](#f-57) nhưng **khác loại việc**: F-57 là *sửa con trỏ*,
+finding này là *tạo nốt hai file còn thiếu*. Tách ra vì hai lệnh đóng khác nhau và một trong hai
+phải làm trước ([F-42](#f-42) — hai session cùng chạm một file).
+
+`design/frontend/` sau `T-74` có đúng 2 file. Cả `01` lẫn `02` đều đặt sẵn link tới `03`/`04` theo
+khuôn `design/data_base/`, nên 4 dòng ⛔:
+
+```
+⛔ design/frontend/01-thiet-ke.md  →  03-hien-trang.md   (KHÔNG TỒN TẠI)
+⛔ design/frontend/01-thiet-ke.md  →  04-yeu-cau.md      (KHÔNG TỒN TẠI)
+⛔ design/frontend/02-luat.md      →  03-hien-trang.md   (KHÔNG TỒN TẠI)
+⛔ design/frontend/02-luat.md      →  04-yeu-cau.md      (KHÔNG TỒN TẠI)
+```
+
+Đây là **đánh đổi có ý thức, đã lặp lần thứ ba**: `T-61` để lại y hệt cho `design/data_base/`,
+`T-67` để lại y hệt cho `design/backend/` ([F-50](#f-50)), và cả hai lần đều đóng gọn ở task kế
+tiếp của đúng lane. Cách rẻ hơn — tạo hai file rỗng giữ chỗ — bị §2.3 cấm: file không giữ sự thật
+mới nào là file điều hướng.
+
+Nhà thật của hai sự thật đó **hôm nay vẫn còn sống**, chỉ là chưa dọn về:
+[status/03-frontend.md](status/03-frontend.md) (hiện trạng) và [fe/AGENTS.md](fe/AGENTS.md) (yêu cầu
+khi làm việc) — đúng cặp mà `T-68` đã `git mv` cho BE. Lane FE làm, `T-76`.
+
+**Thứ tự bắt buộc:** `T-75` sửa con trỏ **bên trong** hai file mà `T-76` sẽ dời đi. Làm ngược hoặc
+làm song song là hai session cùng chạm một file ([F-42](#f-42)).
+
+Lệnh đọc lại: `make status 2>&1 | grep -c 'design/frontend/.*KHÔNG TỒN TẠI'` → nay `4`, đóng đúng `0`.
 
 ---
 

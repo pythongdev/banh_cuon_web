@@ -1,6 +1,8 @@
-# 03 — Chất lượng Frontend (Next.js 16 + TypeScript)
+# 02 — Luật Frontend (Next.js 16 + TypeScript)
 
-> Liên quan: [step.md — Bước 4](../step.md), [design/backend/02-luat.md](../design/backend/02-luat.md) (hợp đồng API)
+> Cập nhật **2026-08-12** · Lane sở hữu: **FE** · Dời từ `quality/03-frontend.md` (`git log --follow`).
+> Sự thật FE khác: [thiết kế](01-thiet-ke.md) · [hiện trạng](03-hien-trang.md) · [yêu cầu khi làm việc](04-yeu-cau.md) — 03 và 04 chưa tạo (lane FE), link đặt trước.
+> Ngoài thư mục này: [design/backend/02-luat.md](../backend/02-luat.md) (hợp đồng API) · [quality/04-devops.md](../../quality/04-devops.md)
 
 FE của hệ thống này phục vụ **ba loại người dùng trên ba loại thiết bị khác nhau**. Chất lượng không chỉ là "không lỗi JS" — mà là nhân viên bấm trúng nút khi tay dính bột, và khách quét QR trên 4G yếu vẫn đặt được món.
 
@@ -122,7 +124,7 @@ Chrome DevTools → Device Toolbar + Network throttle "Slow 3G".
 
 ### Nguyên tắc UI theo loại người dùng
 
-Từ `step.md` mục 4.3, biến thành thứ kiểm tra được:
+Từ [01-thiet-ke.md mục 4.3](01-thiet-ke.md), biến thành thứ kiểm tra được:
 
 | Người dùng | Nguyên tắc | Cách kiểm |
 |-----------|-----------|-----------|
@@ -142,7 +144,7 @@ Mọi nút gửi request phải disable trong lúc chờ:
 </button>
 ```
 
-FE disable là lớp thứ nhất, idempotency key ở BE (xem [design/backend/02-luat.md](../design/backend/02-luat.md)) là lớp thứ hai. Cần cả hai — mạng chập chờn thì FE có thể reload mất state.
+FE disable là lớp thứ nhất, idempotency key ở BE (xem [design/backend/02-luat.md](../backend/02-luat.md)) là lớp thứ hai. Cần cả hai — mạng chập chờn thì FE có thể reload mất state.
 
 ---
 
@@ -175,7 +177,7 @@ test('mất mạng khi gửi đơn → hiện lỗi + nút thử lại', async (
 
 ## 6. Giỏ hàng — nơi dễ mất dữ liệu
 
-Giỏ dùng Zustand + localStorage (`step.md` mục 4.4). Ba thứ phải test:
+Giỏ dùng Zustand + localStorage ([01-thiet-ke.md mục 4.4](01-thiet-ke.md)). Ba thứ phải test:
 
 1. **Reload trang không mất giỏ** — khách chọn 5 món rồi trình duyệt reload.
 2. **Giá trong giỏ phải gọi `/orders/quote` lại trước khi checkout** — không tin giá lưu trong localStorage từ hôm qua.

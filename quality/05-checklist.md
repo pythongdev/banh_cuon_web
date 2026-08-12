@@ -1,6 +1,6 @@
 # 05 — Checklist tổng hợp
 
-> In ra dán lên tường. Đây là bản rút gọn của [02-luat](../design/data_base/02-luat.md), [02](02-backend.md), [03](03-frontend.md), [04](04-devops.md).
+> In ra dán lên tường. Đây là bản rút gọn của [02-luat DB](../design/data_base/02-luat.md), [02-luat BE](../design/backend/02-luat.md), [03](03-frontend.md), [04](04-devops.md).
 
 ---
 

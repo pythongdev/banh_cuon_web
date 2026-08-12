@@ -33,12 +33,12 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-27](#f-27) | 🔴 | Chưa có backup, chưa từng restore thử | DEVOPS | 🔓 MỞ | Chạy thật ở quán | **Nạp:** [quality/04](quality/04-devops.md) · [step.md Bước 6](step.md) · **Đã chốt:** 3 việc bắt buộc khi có backup, liệt kê ở [mục F-27](#f-27) · **Đóng đúng:** restore **thật** vào DB tạm rồi đối chiếu số đơn + doanh thu với sổ giấy; dump `gzip -t` xanh, size > 10KB, **nằm ngoài VPS** · **Bẫy:** viết xong script mà chưa restore lần nào = chưa đóng |
 | [F-02](#f-02) | 🟠 | `session.total` là cache, chưa có `RecalcSession` | BE | 🔓 MỞ | `service/order.go`, checkout | **Nạp:** [quality/00 §1 bất biến I2](quality/00-system-design.md) · [F-16](#f-16) · **Đã chốt:** 3 lớp phải làm **cả ba**, mô tả ở [mục F-02](#f-02) · **Đóng đúng:** đúng **một** hàm `RecalcSession(ctx, tx, sessionID)` ghi `subtotal/discount/total`, checkout tính lại từ đầu không tin cache, query đối chiếu I2 ra **0 phiên lệch** sau test huỷ/sửa món |
 | [F-03](#f-03) | 🟠 | Bàn `free` ⟺ phiên chưa đóng — hai nguồn sự thật (I8) | NON-CODE+BE ⚠️ | 🔓 MỞ | Luồng dọn bàn | **Nạp:** [quality/00 §1 bất biến I8](quality/00-system-design.md) · [000002_tables_staff.up.sql](be/migrations/000002_tables_staff.up.sql) · **Đã chốt:** hai hướng đã liệt kê ở [mục F-03](#f-03), việc còn lại là **chọn một** · **Đóng đúng:** hướng đã chọn ghi vào [design/data_base/01-thiet-ke.md](design/data_base/01-thiet-ke.md), code theo đúng nó, query đối chiếu I8 ra **0 bàn lệch** |
-| [F-05](#f-05) | 🟠 | 3 việc trong scope chưa có thiết kế | NON-CODE | 🔓 MỞ | Luồng ship, quầy sửa/huỷ món | **Nạp:** [00-scope.md](project_preparation/00-scope.md) · bảng 3 dòng ở [mục F-05](#f-05) · **Đã chốt:** cả 3 việc đã có đề xuất sẵn — không phải nghĩ lại từ đầu · **Đóng đúng:** 2 việc đầu (đóng gói, sửa/huỷ món) thành mục thật trong [step.md Bước 3](step.md) đủ chi tiết để code thẳng; việc gộp/tách phiếu ghi rõ **hoãn sang v2** |
+| [F-05](#f-05) | 🟠 | 3 việc trong scope chưa có thiết kế | NON-CODE | 🔓 MỞ | Luồng ship, quầy sửa/huỷ món | **Nạp:** [00-scope.md](project_preparation/00-scope.md) · bảng 3 dòng ở [mục F-05](#f-05) · **Đã chốt:** cả 3 việc đã có đề xuất sẵn — không phải nghĩ lại từ đầu · **Đóng đúng:** 2 việc đầu (đóng gói, sửa/huỷ món) thành mục thật trong [design/backend/01-thiet-ke.md](design/backend/01-thiet-ke.md) đủ chi tiết để code thẳng; việc gộp/tách phiếu ghi rõ **hoãn sang v2** |
 | [F-06](#f-06) | 🟠 | `order_tasks.status` có `waiting` chưa ai định nghĩa | NON-CODE+DB ⚠️ | 🔓 MỞ *(đã có đề xuất chốt)* | Nổ combo thành việc bếp | **Nạp:** [README quy tắc #5](README.md#quy-tắc-không-được-phá) · [000003_orders.up.sql:67](be/migrations/000003_orders.up.sql#L67) · **Đã chốt:** bảng `channel → task sinh ở đâu` + 2 hệ quả nằm sẵn ở [mục F-06](#f-06) · **Đóng đúng:** bảng đó thành **comment của `ENUM` trong migration**, kèm màn trạm query `IN ('todo','doing')` và đồng hồ chờ đếm từ lúc lên `todo` · **Bẫy:** chốt xong chỉ ghi vào tài liệu thì người viết code không thấy |
 | [F-07](#f-07) | 🟠 | `orders.status` 8 giá trị, không có bảng chuyển trạng thái | BE | 🔓 MỞ | `service/order.go` | **Nạp:** [000003_orders.up.sql](be/migrations/000003_orders.up.sql) (8 giá trị `ENUM`) · [status/02](status/02-backend.md) · **Đóng đúng:** map `from → []to` ở tầng service + test chứng minh bước nhảy sai bị **chặn** (`pending → completed` phải lỗi) · **Bẫy:** `order_status_history` chỉ ghi lịch sử, không chặn — ghi log rồi cho qua là chưa đóng |
 | [F-08](#f-08) | 🟠 | Ràng buộc ẩn: BE **chỉ chạy 1 instance** vì SSE in-memory | DEVOPS | 🔓 MỞ | Compose prod | **Nạp:** [step.md Bước 6](step.md) · code SSE ở [be/internal/handler](be/internal/handler) · **Đã chốt:** muốn scale ngang phải có Redis pub/sub trước — không thương lượng lại ở đây · **Đóng đúng:** `docker-compose.prod.yml` có comment cảnh báo **ngay cạnh service `be`**, cấm `replicas > 1` · **Bẫy:** ghi trong tài liệu là chưa đóng, người thêm `replicas` không đọc tài liệu |
 | [F-12](#f-12) | 🟠 | `seed.sql` thiếu `staff` và `tables` (không có `qr_token`) | DB | 🔓 MỞ | Auth, toàn bộ luồng QR | **Nạp:** [be/migrations/seed.sql](be/migrations/seed.sql) · [000002_tables_staff.up.sql](be/migrations/000002_tables_staff.up.sql) · **Đóng đúng:** `make test-int` trên DB vừa seed đếm ra ≥ 1 `staff` có PIN hash + 11 `tables`, **mỗi bàn một `qr_token`** · **Bẫy:** test của [F-01](#f-01) đang phải tự tạo bàn tạm vì thiếu seed — đóng đúng thì gỡ được đoạn đó |
-| [F-16](#f-16) | 🟠 | Chưa có tầng `internal/service/` | BE | 🔓 MỞ | Đặt đơn (mảnh khoá) | **Nạp:** [be/AGENTS.md](be/AGENTS.md) · [step.md Bước 3](step.md) · [quality/02](quality/02-backend.md) · **Đã chốt:** chuỗi 5 việc trong **một** transaction, viết sẵn ở [mục F-16](#f-16) · **Đóng đúng:** `make check` xanh + test đi trọn transaction đó (product → `CalcItemPrice` → `orders`/`order_items`/`order_item_options` → nổ `order_tasks` → `order_status_history`), lỗi giữa chừng rollback sạch · **Bẫy:** nhét logic vào handler ⇒ QR/POS/bếp mỗi nơi chép lại một bản |
+| [F-16](#f-16) | 🟠 | Chưa có tầng `internal/service/` | BE | 🔓 MỞ | Đặt đơn (mảnh khoá) | **Nạp:** [be/AGENTS.md](be/AGENTS.md) · [design/backend/01-thiet-ke.md](design/backend/01-thiet-ke.md) · [design/backend/02-luat](design/backend/02-luat.md) · **Đã chốt:** chuỗi 5 việc trong **một** transaction, viết sẵn ở [mục F-16](#f-16) · **Đóng đúng:** `make check` xanh + test đi trọn transaction đó (product → `CalcItemPrice` → `orders`/`order_items`/`order_item_options` → nổ `order_tasks` → `order_status_history`), lỗi giữa chừng rollback sạch · **Bẫy:** nhét logic vào handler ⇒ QR/POS/bếp mỗi nơi chép lại một bản |
 | [F-17](#f-17) | 🟠 | Cột snapshot đã có, **code ghi chưa có** | BE | 🔓 MỞ | Đúng đắn báo cáo doanh thu | **Nạp:** [README quy tắc #2](README.md#quy-tắc-không-được-phá) · [000003_orders.up.sql](be/migrations/000003_orders.up.sql) · **Đóng đúng:** test đặt đơn → đổi `base_price` sản phẩm → đọc lại đơn cũ, `product_name`/`unit_price`/`line_total` **không đổi**. Đóng cùng [F-16](#f-16) |
 | [F-18](#f-18) | 🟠 | Chưa có test đồng thời chứng minh `open_key` chặn thật | BE | 🔓 MỞ | Nghiệm thu F-01 | **Nạp:** [session_openkey_integration_test.go](be/internal/store/session_openkey_integration_test.go) — phần tuần tự đã xong · 4 luồng đồng thời ở [mục F-18](#f-18) · **Đóng đúng:** 10 goroutine cùng `OpenSession(tableID)` chạy `-race` → **đúng 1 thành công, 9 nhận lại phiên đang mở**, DB chỉ 1 phiên · **Bẫy:** khai 4 luồng thì đóng 4, hoặc đóng 1 và ghi rõ còn nợ 3 (§7) |
 | [F-20](#f-20) | 🟠 | Chưa có `openapi.yaml` | BE | 🔓 MỞ | Sinh type FE | **Nạp:** [be/internal/handler](be/internal/handler) — các endpoint **đang chạy thật** · [quality/03](quality/03-frontend.md) · **Đóng đúng:** `be/api/openapi.yaml` validate được và FE sinh type từ nó **không sửa tay dòng nào** · **Bẫy:** tả endpoint chưa tồn tại = lời hứa, không phải hợp đồng kiểm chứng được (§8) |
@@ -57,12 +57,12 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-14](#f-14) | 🟡 | Cổng fallback compose `3308/8081` lệch `.env`/README `3306/8080` | DEVOPS | ✅ ĐÓNG | — | — |
 | [F-15](#f-15) | 🟡 | `FE_HOST_PORT` khai báo nhưng compose không có service `fe` | DEVOPS | 🔓 MỞ | Chạy FE bằng Docker | **Nạp:** [deploy/docker-compose.yml](deploy/docker-compose.yml) · [.env.example:17](.env.example#L17) · **Đóng đúng:** có service `fe` dùng thật biến đó và `make up` mở được trang, **hoặc** gỡ biến khỏi `.env.example` · **Bẫy:** chặn bởi [F-30](#f-30) — chưa có FE thì chọn vế gỡ biến, đừng viết service rỗng |
 | [F-19](#f-19) | 🟡 | `JWT_SECRET`/`QR_SECRET`/`TELEGRAM_*` đọc vào config, chưa code nào dùng | BE | 🔓 MỞ | — | **Nạp:** [be/internal/config](be/internal/config) · **Đóng đúng:** cả 3 nhóm secret có code dùng thật (auth · sinh token bàn · báo đơn ship), **hoặc** bị gỡ khỏi config · **Bẫy:** "đã có trong env" ≠ "đã chạy" |
-| [F-21](#f-21) | 🟡 | Chưa có rate limit và `request_id` trong log | BE | 🔓 MỞ | Chống spam QR, debug sự cố | **Nạp:** [be/cmd/server/main.go:120](be/cmd/server/main.go#L120) · [quality/02](quality/02-backend.md) · **Đóng đúng:** một `request_id` truy được qua **nhiều dòng log** của cùng request; test bắn quá hạn mức theo token bàn (vd 6 đơn/5 phút) → **429**; `/staff/login` chặn brute force PIN 4 số |
+| [F-21](#f-21) | 🟡 | Chưa có rate limit và `request_id` trong log | BE | 🔓 MỞ | Chống spam QR, debug sự cố | **Nạp:** [be/cmd/server/main.go:120](be/cmd/server/main.go#L120) · [design/backend/02-luat](design/backend/02-luat.md) · **Đóng đúng:** một `request_id` truy được qua **nhiều dòng log** của cùng request; test bắn quá hạn mức theo token bàn (vd 6 đơn/5 phút) → **429**; `/staff/login` chặn brute force PIN 4 số |
 | [F-28](#f-28) | 🟡 | Log plaintext, chưa xoay vòng | DEVOPS | 🔓 MỞ | Ổ đĩa VPS | **Nạp:** [deploy/docker-compose.yml](deploy/docker-compose.yml) mục `logging:` · **Đóng đúng:** log có trần dung lượng + số file, đọc ra được từ container đang chạy · **Bẫy:** đi kèm [F-21](#f-21) — xoay vòng mà log không có `request_id` thì vẫn không truy được sự cố |
 | [F-29](#f-29) | 🟡 | Build tại chỗ, không tag theo git SHA → không rollback 30s | DEVOPS | 🔓 MỞ | Quy trình deploy | **Nạp:** [quality/04 §6](quality/04-devops.md) · **Đóng đúng:** image mang tag = git SHA và **bấm giờ rollback thật** về SHA trước ≤ 30 giây · **Bẫy:** chỉ cần khi đã có production; cần [F-22](#f-22) trước — không có commit thì không có SHA để tag |
 | [F-31](#f-31) | 🟡 | Ràng buộc UI đã chốt là **nghiệp vụ**, dễ bị coi là gu thẩm mỹ | FE | 🔓 MỞ | Trang `menu/[slug]` | **Nạp:** 4 ràng buộc ở [mục F-31](#f-31) · [step.md Bước 4](step.md) · **Đã chốt:** cả 4 là **yêu cầu nghiệp vụ**, không mở lại bằng lý do thẩm mỹ · **Đóng đúng:** cả 4 thành **test tự động** (chọn Chay ⇒ hàng "Lượng nhân" biến mất hẳn; nút to không dropdown; task quá 7 phút đổi đỏ; nút disable khi đang gửi) · **Bẫy:** ghi vào checklist review là chưa đóng |
 | [F-33](#f-33) | 🟡 | `AGENTS.md` được khai là "tự nạp" — Claude Code 2.1.131 **không** nạp tên file đó | NON-CODE | 🔓 MỞ | Mọi quyết định dựa trên "luật lane tự vào context" | **Nạp:** [CLAUDE.md §1](CLAUDE.md) · 5 file `AGENTS.md` của các lane · **Đóng đúng:** chứng minh bằng **một session thật** rằng luật lane vào được context, **hoặc** sửa chữ cho khớp hành vi thật (§1 bắt mở tay) · **Bẫy:** đóng bằng "đọc lại thấy ổn" là cấm (§7) — phải có phiên chạy thật |
-| [F-34](#f-34) | 🟡 | [quality/02 §1](quality/02-backend.md) chép mẫu `.golangci.yml` **schema v1**, file thật là v2 | NON-CODE | 🔓 MỞ | Ai chép theo thước sẽ được config linter không chạy | **Nạp:** [quality/02 §1](quality/02-backend.md) · [be/.golangci.yml](be/.golangci.yml) · **Đóng đúng:** `grep -c "linters-settings" quality/02-backend.md` = 0 — khối YAML chép tay thay bằng **link tới file thật** + lý do chọn bộ linter · **Bẫy:** cập nhật khối YAML cho đúng v2 là đóng sai, nó sẽ lệch lần nữa (§2.1) |
+| [F-34](#f-34) | 🟡 | [design/backend/02-luat §1](design/backend/02-luat.md) chép mẫu `.golangci.yml` **schema v1**, file thật là v2 | NON-CODE | 🔓 MỞ | Ai chép theo thước sẽ được config linter không chạy | **Nạp:** [design/backend/02-luat §1](design/backend/02-luat.md) · [be/.golangci.yml](be/.golangci.yml) · **Đóng đúng:** `grep -c "linters-settings" design/backend/02-luat.md` = 0 — khối YAML chép tay thay bằng **link tới file thật** + lý do chọn bộ linter · **Bẫy:** cập nhật khối YAML cho đúng v2 là đóng sai, nó sẽ lệch lần nữa (§2.1) |
 | [F-37](#f-37) | 🟡 | `make lint` chỉ kiểm golangci-lint **có tồn tại**, không ghim version → hai máy "lint xanh" bằng hai bộ linter khác nhau | DEVOPS | 🔓 MỞ | Ý nghĩa của `make check` | **Nạp:** target `lint` trong [Makefile](Makefile) · [be/.golangci.yml](be/.golangci.yml) — version cài đã ghi ở đó · **Đóng đúng:** `make lint` in ra version đang dùng và **dừng có báo lỗi** khi lệch version đã ghim |
 | [F-38](#f-38) | 🟡 | Nâng `mysql:8.0` → `8.4` là **một chiều**; mới diễn tập trên volume dev, chưa trên dữ liệu thật | DEVOPS | 🔓 MỞ | Ngày nâng MySQL trên VPS | **Nạp:** [deploy/docker-compose.yml](deploy/docker-compose.yml) · ghi chú ở [mục F-38](#f-38) · **Đóng đúng:** diễn tập nâng trên **bản sao dữ liệu thật**, giữ dump 8.0 làm đường lùi, chạy ngoài giờ bán 6h–11h · **Bẫy:** volume dev rỗng nâng trơn tru không chứng minh được gì; hạ cấp ngược thì không có đường |
 | [F-40](#f-40) | 🟡 | [status/02-backend.md:3](status/02-backend.md#L3) ghi `Go 1.25`, [be/go.mod](be/go.mod) là `1.26.0` — file **sửa cùng ngày** ở `T-45` mà vẫn lệch | BE | 🔓 MỞ | — | **Nạp:** [status/02-backend.md:3](status/02-backend.md#L3) — đúng 1 dòng · `awk '/^go /{print $2}' be/go.mod` · **Đã chốt:** `make status` đã có sẵn phép đối chiếu này, không cần nghĩ lại cách đo · **Đóng đúng:** `make status` mục *LỆCH PHIÊN BẢN* ra `✅` · **Bẫy:** sửa `1.25 → 1.26` là đóng sai, lần nâng Go sau lại lệch — bỏ hẳn số version khỏi dòng đó, ai cần thì đọc `go.mod` (§10) |
@@ -74,6 +74,7 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-47](#f-47) | 🟡 | `orders.channel` × `fulfillment` không có CHECK chéo — DB nhận tổ hợp vô nghĩa như `(qr_table, delivery)` | DB | ✅ ĐÓNG | — | — |
 | [F-48](#f-48) | 🟡 | Luật "Lượng nhân hiện khi nhân **≠ Chay**" chỉ nằm trong [groupApplicable()](be/internal/menu/pricing.go#L171) — `depends_on_option_id` chỉ trỏ được option `thit`; FE đọc cột này sẽ **ẩn nhầm** nhóm khi khách chọn `thit_mocnhi` | FE | 🔓 MỞ | Trang `menu/[slug]` ([F-30](#f-30)) | **Nạp:** [pricing.go:166-176](be/internal/menu/pricing.go#L166-L176) — comment trên hàm tự khai hạn chế · [F-31](#f-31) · **Đóng đúng:** hợp đồng [F-20](#f-20) mang luật hiển thị (server tính sẵn, hoặc spec ghi thành quy tắc) + test FE chọn Thịt + mộc nhĩ → hàng Lượng nhân **vẫn hiện** · **Bẫy:** không lệnh nào đỏ — BE chỉ từ chối option **thừa**, không ai bắt lỗi option bị FE **giấu**; khách không gọi được "nhiều nhân", thu thiếu 1.000–4.000đ/suất im lặng |
 | [F-49](#f-49) | 🟡 | Dòng khai lane (§1) bị bỏ qua **im lặng** — session `T-64` định tuyến đúng nhưng không khai, không lệnh nào đỏ | NON-CODE | 🔓 MỞ | Owner mất chốt chặn định tuyến ở dòng đầu; người chấm mất chỉ báo — [F-44](#f-44) phải đo lại vì đúng vụ này | **Nạp:** mục [F-49](#f-49) · [CLAUDE.md §1](CLAUDE.md) đoạn *"Mở lời bằng một dòng khai báo"* · **Đóng đúng:** cơ chế **đỏ được** khi session thiếu dòng khai (lệnh dò ghim ở mục [F-49](#f-49)), rồi 10 session liền không ca nào thiếu — vế cơ chế chốt cùng `T-57` ([F-42](#f-42)), không phủ được thì tách task riêng · **Bẫy:** viết thêm câu luật nhắc nhở là vô ích — §1 đã bắt sẵn mà session vẫn bỏ qua |
+| [F-50](#f-50) | 🟡 | Sau đợt dời BE về `design/backend/` (`T-67`): con trỏ lane khác còn trỏ nhà cũ, `03/04` chưa tạo | BE+DB ⚠️ | 🔓 MỞ | `make status` đỏ mục *LỜI KHAI* tới khi lane BE/DB dọn xong | **Nạp:** [mục F-50](#f-50) — liệt kê từng dòng kèm lệnh đọc lại · **Đã chốt:** NON-CODE **không sửa hộ** (§2.4 — vết xe [F-43](#f-43)); phần BE là `T-68`, phần DB là `T-69` · **Đóng đúng:** `make status` mục *KIỂM TRA LỜI KHAI* hết mọi dòng ghi ở [mục F-50](#f-50) · **Bẫy:** sửa hộ từ session NON-CODE là tái diễn đúng ca [F-42](#f-42)/[F-43](#f-43) đã ghi |
 | [F-09](#f-09) | 🟢 | Múi giờ đã đúng — giữ test case `23:30 UTC` | BE | 🔓 MỞ | — | **Nạp:** test giờ mở cửa hiện có trong [be/internal](be/internal) · **Đây là finding canh gác**, không phải việc phải làm · **Đóng đúng:** chỉ khi ràng buộc hết ý nghĩa (vd bỏ MySQL khỏi Docker) · **Bẫy:** ai xoá case `23:30 UTC` (= 06:30 VN hôm sau) → quán **MỞ** thì mở lại finding, đừng sửa test cho vừa code |
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | owner | 🔓 MỞ | Trang thanh toán VietQR | **Nạp:** — **không lane nào tự đóng được**, phải chờ owner cấp 5 mẩu · **Đóng đúng:** đã nhập qua Admin › Cài đặt và trang thanh toán sinh QR **quét được bằng app ngân hàng thật** · **Bẫy:** chỉ STK chặn thật; 4 mẩu còn lại không chặn code, đừng lấy chúng làm cớ dừng việc |
 | [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | NON-CODE | ✅ ĐÓNG | — | — |
@@ -407,7 +408,7 @@ autoload tên file. Finding giữ 🔓 MỞ vì vế còn lại chưa xong: câu
 ---
 
 ### F-34
-**🟡 [quality/02 §1](quality/02-backend.md) chép mẫu `.golangci.yml` theo schema v1, file thật là v2** *(S8, 2026-08-11)*
+**🟡 [design/backend/02-luat §1](design/backend/02-luat.md) (lúc phát hiện là `quality/02 §1`, dời 2026-08-12) chép mẫu `.golangci.yml` theo schema v1, file thật là v2** *(S8, 2026-08-11)*
 
 Thước ghi một khối YAML dùng `linters.enable` + `linters-settings` + `issues.exclude-rules` — đó là
 schema **v1**. golangci-lint từ `2.0` bắt buộc `version: "2"` và đổi chỗ: `linters.settings`,
@@ -420,9 +421,9 @@ còn nghĩa là "hết cảnh báo" (chi tiết ở [F-24](#f-24)).
 Cùng một họ với [F-04](#f-04)/[F-10](#f-10): **sự thật ghi ở hai nơi thì sớm muộn cũng lệch.** Cách chữa
 gốc là thước **trỏ** sang `be/.golangci.yml` chứ đừng chép lại nội dung nó (§2.1).
 
-**Đóng bằng** (`T-40`, lane NON-CODE): thay khối YAML trong quality/02 §1 bằng link tới
+**Đóng bằng** (`T-40`, lane NON-CODE): thay khối YAML trong design/backend/02-luat.md §1 bằng link tới
 [be/.golangci.yml](be/.golangci.yml) + một câu giải thích *vì sao* chọn bộ linter đó. Biên nhận:
-`grep -c "linters-settings" quality/02-backend.md` = 0.
+`grep -c "linters-settings" design/backend/02-luat.md` = 0.
 
 ---
 
@@ -967,7 +968,7 @@ bị bỏ quên trong transaction nghĩa là commit một transaction đã hỏn
 
 **Đã đóng bằng:**
 1. [be/.golangci.yml](be/.golangci.yml) — đủ 10 linter trên, `errcheck` bật `check-type-assertions`
-   + `check-blank`. Đặt ở `be/` chứ không phải gốc repo, đúng như [quality/02 §1](quality/02-backend.md)
+   + `check-blank`. Đặt ở `be/` chứ không phải gốc repo, đúng như [design/backend/02-luat §1](design/backend/02-luat.md)
    chỉ định (nhưng **schema v2**, không phải v1 như bản chép trong thước — [F-34](#f-34)).
 2. [Makefile](Makefile): `check = build → vet → lint → test`. `lint` tự tìm binary ở
    `$(go env GOPATH)/bin` vì `go install` bỏ nó ở chỗ không nằm trong `PATH` — chỉ dựa vào `PATH`
@@ -1079,6 +1080,32 @@ xem mục [F-44](#f-44). Chuỗi đếm về đích "10 session liền": 1. `T-6
 
 Đóng: một cơ chế **đỏ được** khi session thiếu dòng khai, rồi 10 session liền không ca nào thiếu.
 Vế cơ chế nằm cùng chỗ với `T-57` ([F-42](#f-42)); `T-57` không phủ được thì tách task riêng.
+
+---
+
+### F-50
+
+Mở 2026-08-12 bởi `T-67` (dời thiết kế + luật BE về `design/backend/`), **biết trước từ lúc nhận
+task** — NON-CODE cố ý không sửa vì mọi dòng dưới là file hoặc việc của lane khác (§2.4, vết xe [F-43](#f-43)).
+
+`make status` mục *KIỂM TRA LỜI KHAI* ngay sau commit `T-67`, phần thuộc finding này:
+
+```
+⛔ be/AGENTS.md              →  ../quality/02-backend.md      (KHÔNG TỒN TẠI)   — lane BE, T-68
+⛔ status/02-backend.md      →  ../quality/02-backend.md      (KHÔNG TỒN TẠI)   — lane BE, T-68
+⛔ design/backend/02-luat.md →  03-hien-trang.md, 04-yeu-cau.md (KHÔNG TỒN TẠI) — lane BE, T-68
+```
+
+`01-thiet-ke.md` cũng đặt trước 2 link `03/04` đó theo khuôn `design/data_base/` — cùng vế `T-68`
+(tạo file, không phải sửa link). Chưa đỏ nhưng cùng họ:
+[design/data_base/03-hien-trang.md:52](design/data_base/03-hien-trang.md#L52) đang trỏ
+[status/02-backend.md](status/02-backend.md) — còn sống hôm nay, sẽ gãy khi `T-68` dời hiện trạng BE
+về `design/backend/03-hien-trang.md`. Lane DB sửa — `T-69`, cần `T-68` xong trước.
+
+Hai dòng ⛔ của `project_preparation/project_issue.md` **không thuộc finding này**: gãy từ trước
+(file không đổi từ `c61765e`, 2026-08-11) và là tài liệu nguồn đã chốt giữ nguyên trạng.
+
+Lệnh đọc lại: `make status 2>&1 | grep '⛔'` — đối chiếu với danh sách trên.
 
 ---
 

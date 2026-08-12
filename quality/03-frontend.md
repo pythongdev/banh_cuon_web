@@ -1,6 +1,6 @@
 # 03 — Chất lượng Frontend (Next.js 16 + TypeScript)
 
-> Liên quan: [step.md — Bước 4](../step.md), [02-backend.md](02-backend.md) (hợp đồng API)
+> Liên quan: [step.md — Bước 4](../step.md), [design/backend/02-luat.md](../design/backend/02-luat.md) (hợp đồng API)
 
 FE của hệ thống này phục vụ **ba loại người dùng trên ba loại thiết bị khác nhau**. Chất lượng không chỉ là "không lỗi JS" — mà là nhân viên bấm trúng nút khi tay dính bột, và khách quét QR trên 4G yếu vẫn đặt được món.
 
@@ -142,7 +142,7 @@ Mọi nút gửi request phải disable trong lúc chờ:
 </button>
 ```
 
-FE disable là lớp thứ nhất, idempotency key ở BE (xem [02-backend.md](02-backend.md)) là lớp thứ hai. Cần cả hai — mạng chập chờn thì FE có thể reload mất state.
+FE disable là lớp thứ nhất, idempotency key ở BE (xem [design/backend/02-luat.md](../design/backend/02-luat.md)) là lớp thứ hai. Cần cả hai — mạng chập chờn thì FE có thể reload mất state.
 
 ---
 

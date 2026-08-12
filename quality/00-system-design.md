@@ -220,7 +220,7 @@ Chạy checklist này **mỗi khi thêm bảng mới hoặc thêm luồng nghi�
 
 - [ ] Tính năng này đụng vào bất biến nào ở mục 1? Bất biến đó còn được bảo vệ không?
 - [ ] Có sinh ra **nguồn sự thật thứ hai** cho một con số tiền không? Nếu có: ai là nguồn chính, đối chiếu thế nào?
-- [ ] Hai người bấm cùng lúc thì sao? (xem [02-backend.md](02-backend.md) mục 3)
+- [ ] Hai người bấm cùng lúc thì sao? (xem [design/backend/02-luat.md](../design/backend/02-luat.md) mục 3)
 - [ ] Mất mạng giữa chừng thì dữ liệu ở trạng thái nào? Có transaction chưa?
 - [ ] Có phá ràng buộc kiến trúc nào ở mục 2 không? (nhất là "BE 1 instance")
 - [ ] Có so sánh thời gian không? Đã dùng giờ VN chưa? (mục 3)

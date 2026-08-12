@@ -13,13 +13,13 @@
 Mở lời bằng một dòng khai báo, để owner chặn được ngay nếu định tuyến sai:
 
 ```
-Lane: BE · task T-08 · nạp: be/AGENTS.md + quality/02 · biên nhận: make check
+Lane: BE · task T-08 · nạp: be/AGENTS.md + design/backend/02 · biên nhận: make check
 ```
 
 | Lane | Prompt nói tới | Lane sở hữu file nào | Nạp đúng gói này | Biên nhận |
 |------|----------------|----------------------|------------------|-----------|
 | **DB** | bảng, cột, index, migration, seed, ràng buộc, `.sql` | `be/migrations/**`, `design/data_base/**` | [design/data_base/04-yeu-cau.md](design/data_base/04-yeu-cau.md) + file `.sql` đang chạm + [02-luat](design/data_base/02-luat.md) | `make test-int` |
-| **BE** | API, endpoint, handler, service, store, Go, transaction, auth, SSE, tính giá | `be/**` trừ `migrations/` | [be/AGENTS.md](be/AGENTS.md) + [quality/02](quality/02-backend.md) + [status/02](status/02-backend.md) | `make check` |
+| **BE** | API, endpoint, handler, service, store, Go, transaction, auth, SSE, tính giá | `be/**` trừ `migrations/`, `design/backend/**` | [be/AGENTS.md](be/AGENTS.md) + [design/backend/02-luat](design/backend/02-luat.md) + [status/02](status/02-backend.md) | `make check` |
 | **FE** | trang, giao diện, Next, component, giỏ hàng, màn hình trạm, QR bàn | `fe/**` | [fe/AGENTS.md](fe/AGENTS.md) + [quality/03](quality/03-frontend.md) + `be/api/openapi.yaml` | `npm run build` + `tsc --noEmit` (`make test-fe` gắn ở `T-23`) |
 | **DEVOPS** | docker, compose, Makefile, CI, deploy, Caddy, backup, cổng, biến môi trường | `deploy/**`, `Makefile`, `.env*`, `.github/**` | [deploy/AGENTS.md](deploy/AGENTS.md) + [quality/04](quality/04-devops.md) + [status/04](status/04-devops.md) | `make up && curl -s localhost:8080/healthz && make down` |
 | **NON-CODE** | chốt thiết kế, sửa tài liệu, lập kế hoạch, rà soát, hỏi hiện trạng | `task.md`, `finding.md`, `step.md`, `status/`, `quality/`, `project_preparation/`, `README.md`, `CLAUDE.md` | [project_preparation/AGENTS.md](project_preparation/AGENTS.md) + đúng file sẽ sửa | **lệnh đọc lại** chứng minh chữ khớp code (§8) |
@@ -29,8 +29,8 @@ Bốn luật định tuyến:
 1. **Một session một lane.** Prompt chạm nhiều lane ⇒ chọn lane của **đầu ra kiểm chứng được**,
    phần còn lại thành dòng task mới trong [task.md](task.md) ngay lúc đó.
 2. **Không rõ lane ⇒ NON-CODE**, vì lane đó không sửa code: đọc, đối chiếu, hỏi lại một câu gọn.
-3. **Cấm nạp ngoài gói.** Cần file thứ 4 ⇒ nói ra lý do trước khi mở. `step.md` (1.330 dòng) chỉ
-   đọc **đúng mục** dòng task chỉ tên, không đọc trọn.
+3. **Cấm nạp ngoài gói.** Cần file thứ 4 ⇒ nói ra lý do trước khi mở. `step.md` chỉ
+   đọc **đúng mục** dòng task chỉ tên, không đọc trọn (dài — đếm bằng `wc -l`, đừng ghi số ở đây).
 4. **Đổi lane giữa chừng = dừng** (§6): commit, ghi sổ, mở task mới. Không kéo lane cũ theo.
 
 ## 2. One fact one home
@@ -40,8 +40,8 @@ Bốn luật định tuyến:
 | Làm gì tiếp, theo thứ tự nào | [task.md](task.md) | task.md |
 | Vấn đề đã biết: mức, trạng thái, cách kiểm chứng | [finding.md](finding.md) | finding.md |
 | Hệ thống **hiện** có gì | [status/](status/README.md) + code · DB: [design/data_base/03](design/data_base/03-hien-trang.md) | **code** |
-| Xây thế nào, thiết kế chi tiết | [step.md](step.md) · DB: [design/data_base/01](design/data_base/01-thiet-ke.md) | step.md, trừ khi code đã chạy khác ⇒ mở finding |
-| "Đúng" nghĩa là gì, định nghĩa XONG | [quality/](quality/README.md) · DB: [design/data_base/02](design/data_base/02-luat.md) | quality/ |
+| Xây thế nào, thiết kế chi tiết | [step.md](step.md) · DB: [design/data_base/01](design/data_base/01-thiet-ke.md) · BE: [design/backend/01](design/backend/01-thiet-ke.md) | step.md, trừ khi code đã chạy khác ⇒ mở finding |
+| "Đúng" nghĩa là gì, định nghĩa XONG | [quality/](quality/README.md) · DB: [design/data_base/02](design/data_base/02-luat.md) · BE: [design/backend/02](design/backend/02-luat.md) | quality/ |
 | **Mọi sự thật về DB** (4 file: thiết kế · luật · hiện trạng · yêu cầu) | [design/data_base/](design/data_base/01-thiet-ke.md) | code trong `be/migrations/` |
 | Phạm vi, bảng giá, menu đã chốt | [00-scope.md](project_preparation/00-scope.md) | scope |
 | Cách chạy + luật nghiệp vụ không được phá | [README.md](README.md) | code ⇒ lệch thì mở finding |

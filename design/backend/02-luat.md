@@ -1,6 +1,8 @@
-# 02 — Chất lượng Backend (Go + Gin + sqlc)
+# 02 — Luật Backend (Go + Gin + sqlc)
 
-> Liên quan: [step.md — Bước 3](../step.md), [design/data_base/02-luat.md](../design/data_base/02-luat.md), [04-devops.md](04-devops.md)
+> Cập nhật **2026-08-12** · Lane sở hữu: **BE** · Dời từ `quality/02-backend.md` (`git log --follow`).
+> Sự thật BE khác: [thiết kế](01-thiet-ke.md) · [hiện trạng](03-hien-trang.md) · [yêu cầu khi làm việc](04-yeu-cau.md) — 03 và 04 chưa tạo (lane BE), link đặt trước.
+> Ngoài thư mục này: [design/data_base/02-luat.md](../data_base/02-luat.md) · [quality/04-devops.md](../../quality/04-devops.md)
 
 BE là nơi giữ tiền. Frontend có thể bị sửa, DB có thể bị query sai, nhưng **giá luôn phải tính lại ở BE từ dữ liệu trong DB**.
 
@@ -65,7 +67,7 @@ cd be && golangci-lint run
 
 ### Tầng 1 — Tính giá (`service/pricing_test.go`)
 
-Đây là test quan trọng nhất trong toàn dự án. Bảng 11 case ở `step.md` mục 3.3 viết thành table-driven test:
+Đây là test quan trọng nhất trong toàn dự án. Bảng 11 case ở [01-thiet-ke.md §3.3](01-thiet-ke.md) viết thành table-driven test:
 
 ```go
 func TestCalcItemPrice(t *testing.T) {
@@ -112,7 +114,7 @@ func TestCalcItemPrice(t *testing.T) {
 
 sqlc sinh code từ SQL nên lỗi cú pháp query bị bắt lúc `sqlc generate`. Nhưng **logic transaction thì không** — phải test bằng DB thật.
 
-Dùng `dockertest` (hoặc MySQL service container trong CI, xem [04-devops.md](04-devops.md)):
+Dùng `dockertest` (hoặc MySQL service container trong CI, xem [quality/04-devops.md](../../quality/04-devops.md)):
 
 ```go
 func TestMain(m *testing.M) {
@@ -176,7 +178,7 @@ func TestOpenSession_Concurrent(t *testing.T) {
 }
 ```
 
-Chống bằng `UNIQUE(open_key)` ở DB (xem [design/data_base/02-luat.md](../design/data_base/02-luat.md)) — BE bắt lỗi duplicate key và trả về phiên đang mở, không tạo mới.
+Chống bằng `UNIQUE(open_key)` ở DB (xem [design/data_base/02-luat.md](../data_base/02-luat.md)) — BE bắt lỗi duplicate key và trả về phiên đang mở, không tạo mới.
 
 ### b. Hai trạm cùng cập nhật một task
 

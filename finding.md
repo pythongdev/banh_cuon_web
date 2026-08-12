@@ -75,6 +75,7 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-48](#f-48) | 🟡 | Luật "Lượng nhân hiện khi nhân **≠ Chay**" chỉ nằm trong [groupApplicable()](be/internal/menu/pricing.go#L171) — `depends_on_option_id` chỉ trỏ được option `thit`; FE đọc cột này sẽ **ẩn nhầm** nhóm khi khách chọn `thit_mocnhi` | FE | 🔓 MỞ | Trang `menu/[slug]` ([F-30](#f-30)) | **Nạp:** [pricing.go:166-176](be/internal/menu/pricing.go#L166-L176) — comment trên hàm tự khai hạn chế · [F-31](#f-31) · **Đóng đúng:** hợp đồng [F-20](#f-20) mang luật hiển thị (server tính sẵn, hoặc spec ghi thành quy tắc) + test FE chọn Thịt + mộc nhĩ → hàng Lượng nhân **vẫn hiện** · **Bẫy:** không lệnh nào đỏ — BE chỉ từ chối option **thừa**, không ai bắt lỗi option bị FE **giấu**; khách không gọi được "nhiều nhân", thu thiếu 1.000–4.000đ/suất im lặng |
 | [F-49](#f-49) | 🟡 | Dòng khai lane (§1) bị bỏ qua **im lặng** — session `T-64` định tuyến đúng nhưng không khai, không lệnh nào đỏ | NON-CODE | 🔓 MỞ | Owner mất chốt chặn định tuyến ở dòng đầu; người chấm mất chỉ báo — [F-44](#f-44) phải đo lại vì đúng vụ này | **Nạp:** mục [F-49](#f-49) · [CLAUDE.md §1](CLAUDE.md) đoạn *"Mở lời bằng một dòng khai báo"* · **Đóng đúng:** cơ chế **đỏ được** khi session thiếu dòng khai (lệnh dò ghim ở mục [F-49](#f-49)), rồi 10 session liền không ca nào thiếu — vế cơ chế chốt cùng `T-57` ([F-42](#f-42)), không phủ được thì tách task riêng · **Bẫy:** viết thêm câu luật nhắc nhở là vô ích — §1 đã bắt sẵn mà session vẫn bỏ qua |
 | [F-50](#f-50) | 🟡 | Sau đợt dời BE về `design/backend/` (`T-67`): con trỏ lane khác còn trỏ nhà cũ, `03/04` chưa tạo | BE+DB ⚠️ | 🔓 MỞ | `make status` đỏ mục *LỜI KHAI* tới khi lane BE/DB dọn xong | **Nạp:** [mục F-50](#f-50) — liệt kê từng dòng kèm lệnh đọc lại · **Đã chốt:** NON-CODE **không sửa hộ** (§2.4 — vết xe [F-43](#f-43)); phần BE là `T-68`, phần DB là `T-69` · **Đóng đúng:** `make status` mục *KIỂM TRA LỜI KHAI* hết mọi dòng ghi ở [mục F-50](#f-50) · **Bẫy:** sửa hộ từ session NON-CODE là tái diễn đúng ca [F-42](#f-42)/[F-43](#f-43) đã ghi |
+| [F-51](#f-51) | 🟡 | 3 con trỏ sót lại từ đợt dời `T-61` — trỏ nhà cũ ở `step.md`, cộng một số dòng chết trong `CLAUDE.md` | NON-CODE | 🔓 MỞ | Session đọc `T-38`/`T-21` bị dẫn tới mục đã dời đi | **Nạp:** [mục F-51](#f-51) — 3 dòng kèm bản vá và lệnh đọc lại · **Đã chốt:** bản vá đã viết ở `1da4623` rồi **lùi lại** ở commit sau (owner bắt tách, §7 cấm sửa kèm) — `git show 1da4623 -- task.md CLAUDE.md` lấy nguyên · **Đóng đúng:** 3 lệnh đọc lại ở [mục F-51](#f-51) đều đạt, trong **một** commit của `T-70` · **Bẫy:** `CLAUDE.md:32` bỏ hẳn số, thay số mới là đẻ [F-13](#f-13) lần nữa |
 | [F-09](#f-09) | 🟢 | Múi giờ đã đúng — giữ test case `23:30 UTC` | BE | 🔓 MỞ | — | **Nạp:** test giờ mở cửa hiện có trong [be/internal](be/internal) · **Đây là finding canh gác**, không phải việc phải làm · **Đóng đúng:** chỉ khi ràng buộc hết ý nghĩa (vd bỏ MySQL khỏi Docker) · **Bẫy:** ai xoá case `23:30 UTC` (= 06:30 VN hôm sau) → quán **MỞ** thì mở lại finding, đừng sửa test cho vừa code |
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | owner | 🔓 MỞ | Trang thanh toán VietQR | **Nạp:** — **không lane nào tự đóng được**, phải chờ owner cấp 5 mẩu · **Đóng đúng:** đã nhập qua Admin › Cài đặt và trang thanh toán sinh QR **quét được bằng app ngân hàng thật** · **Bẫy:** chỉ STK chặn thật; 4 mẩu còn lại không chặn code, đừng lấy chúng làm cớ dừng việc |
 | [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | NON-CODE | ✅ ĐÓNG | — | — |
@@ -1106,6 +1107,34 @@ Hai dòng ⛔ của `project_preparation/project_issue.md` **không thuộc find
 (file không đổi từ `c61765e`, 2026-08-11) và là tài liệu nguồn đã chốt giữ nguyên trạng.
 
 Lệnh đọc lại: `make status 2>&1 | grep '⛔'` — đối chiếu với danh sách trên.
+
+---
+
+### F-51
+
+Mở 2026-08-12 trong `T-67`. Không phải phát hiện mới của đợt dời BE — đây là **sót lại của `T-61`**
+(dời DB, `178dc9a`): ba chỗ vẫn trỏ `step.md` như thể Bước 2/Bước 3 còn ruột ở đó.
+
+| Chỗ | Đang ghi | Phải thành |
+|---|---|---|
+| [task.md:110](task.md#L110) `T-38` *Bẫy* + *Đầu ra* | ghi 3 quyết định thiết kế vào `step.md` | [design/backend/01-thiet-ke.md](design/backend/01-thiet-ke.md) — nhà mới của thiết kế BE |
+| [task.md:132](task.md#L132) `T-21` *Nạp* | `step.md §2.3` | [design/data_base/01-thiet-ke.md](design/data_base/01-thiet-ke.md) §2.3 — dời từ `T-61` |
+| [CLAUDE.md:32](CLAUDE.md#L32) §1 luật 3 | `step.md` **(1.330 dòng)** | bỏ hẳn số — số đó đã chết từ `T-61`, và số trong tài liệu hỏng sớm nhất ([F-13](#f-13), §10). Đếm bằng `wc -l < step.md` |
+
+**Vì sao thành finding chứ không sửa luôn:** `T-67` trót sửa kèm cả 3 chỗ trong `1da4623`, owner bắt
+tách ⇒ commit ngay sau đã **lùi cả 3 về nguyên trạng**. §7 cấm sửa kèm, và ba dòng này không phải thứ
+`T-67` làm hỏng. Bản vá không mất: `git show 1da4623 -- task.md CLAUDE.md` in ra nguyên văn.
+
+Cùng họ [F-50](#f-50) nhưng **khác lane**: F-50 là file lane BE/DB (không được sửa hộ), F-51 nằm trọn
+trong file NON-CODE sở hữu — chỉ tách ra vì kỷ luật một-commit-một-việc.
+
+**Đóng bằng** (`T-70`, lane NON-CODE), ba lệnh đọc lại — không dùng số dòng vì chúng trôi:
+
+```bash
+sed -n '/^| \*\*T-38\*\*/p' task.md | grep -c 'design/backend/01-thiet-ke.md'    # = 2
+sed -n '/^| \*\*T-21\*\*/p' task.md | grep -c 'design/data_base/01-thiet-ke.md'  # = 1
+grep -c '1\.330' CLAUDE.md                                                        # = 0
+```
 
 ---
 

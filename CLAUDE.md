@@ -29,8 +29,8 @@ Bốn luật định tuyến:
 1. **Một session một lane.** Prompt chạm nhiều lane ⇒ chọn lane của **đầu ra kiểm chứng được**,
    phần còn lại thành dòng task mới trong [task.md](task.md) ngay lúc đó.
 2. **Không rõ lane ⇒ NON-CODE**, vì lane đó không sửa code: đọc, đối chiếu, hỏi lại một câu gọn.
-3. **Cấm nạp ngoài gói.** Cần file thứ 4 ⇒ nói ra lý do trước khi mở. `step.md` chỉ
-   đọc **đúng mục** dòng task chỉ tên, không đọc trọn (dài — đếm bằng `wc -l`, đừng ghi số ở đây).
+3. **Cấm nạp ngoài gói.** Cần file thứ 4 ⇒ nói ra lý do trước khi mở. `step.md` (1.330 dòng) chỉ
+   đọc **đúng mục** dòng task chỉ tên, không đọc trọn.
 4. **Đổi lane giữa chừng = dừng** (§6): commit, ghi sổ, mở task mới. Không kéo lane cũ theo.
 
 ## 2. One fact one home

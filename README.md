@@ -98,3 +98,4 @@ bảng test trong [be/internal/menu/pricing_test.go](be/internal/menu/pricing_te
 5. **Đơn từ QR phải được quầy duyệt** trước khi xuống bếp.
 6. **Múi giờ `Asia/Ho_Chi_Minh`** ở MySQL, Go, Docker và VPS — quán chỉ bán
    06:00–11:00 nên lệch múi giờ là hỏng toàn bộ logic mở/đóng cửa.
+# banh_cuon_web

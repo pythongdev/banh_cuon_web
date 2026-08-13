@@ -81,10 +81,12 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-55](#f-55) | 🟡 | `git remote -v` đã có `origin` và branch đã là `main`, 4 chỗ tài liệu vẫn khai **"chưa có remote"** — trong đó có [CLAUDE.md §11](CLAUDE.md) | DEVOPS | 🔓 MỞ | Không chặn code; chặn việc đọc đúng hiện trạng điểm lùi (§11 đang khai sai) | **Nạp:** [mục F-55](#f-55) — 4 dòng kèm lệnh đọc lại · **Đã chốt:** ~~remote rỗng~~ — **2026-08-12 đã push thật**, `git ls-remote --heads origin` ra `main` ⇒ vế *"đẩy lên remote"* của [F-22](#f-22) **đóng nốt**, nay 4 dòng kia sai theo chiều ngược lại · **Còn 3/4 dòng:** [mục F-22](#f-22) đã sửa; chưa sửa `CLAUDE.md:151`, `status/04-devops.md:20`, `task.md:62` — mỗi dòng thuộc lane khác, không sửa kèm (§2.4, §7) · **Đóng đúng:** `grep -rn 'chưa có remote' --include='*.md' .` chỉ còn hit trong mục F-42/F-55/F-56 kể lại lịch sử · **Bẫy:** đừng coi việc sửa chữ là xong — chữ chỉ đúng vì `git ls-remote` đã đo, không phải ngược lại |
 | [F-56](#f-56) | 🟠 | Remote đã push nhưng là repo **public**, trong khi `T-06` chốt *"remote **riêng tư**"* — chưa ai quyết đổi, chỉ là chưa ai đo | DEVOPS | 🔓 MỞ | Không chặn code; mã nguồn + log CI tương lai công khai, và `.env.example` là bản đồ biến môi trường thật | **Nạp:** [mục F-56](#f-56) · [task.md:68](task.md#L68) `T-06` · **Đã đo:** `gh api repos/pythongdev/banh_cuon_web --jq .private` → `false`; `git ls-files` chỉ track `.env.example`, `.env` đã trong `.gitignore` ⇒ **chưa lộ secret**, nên 🟠 không 🔴 · **Đóng đúng:** owner chọn một trong hai — đổi repo sang private, **hoặc** sửa `T-06` bỏ chữ *"riêng tư"* — rồi lệnh đo và chữ khai cùng một kết quả · **Bẫy:** đổi sang private là việc **owner** (§11), agent không tự chạy; và đừng sửa chữ cho khớp mà không hỏi — đó là chọn hộ owner |
 | [F-54](#f-54) | 🟡 | Gói làm việc lane BE nói `lint` **chưa** nằm trong `make check`, [Makefile:29](Makefile#L29) là `check: build vet lint test` — doc ≠ code | BE | 🔓 MỞ | Session BE tin lời khai, bỏ qua lint hoặc đi gắn lại thứ đã có | **Nạp:** [design/backend/04-yeu-cau.md](design/backend/04-yeu-cau.md) mục *Biên nhận của lane này* — 2 dòng (khối `bash` + câu dưới) · [Makefile:29](Makefile#L29) · **Đã chốt:** `T-03` đã bật lint và [F-24](#f-24) đã ✅ ĐÓNG — chữ ở đây là tàn dư, code thắng (§2.2) · **Đóng đúng:** `make -n check` và khối `bash` trong file khai **cùng một chuỗi bước**, chứng minh bằng 2 output dán cạnh nhau · **Bẫy:** `T-68` thấy nhưng không sửa kèm (§7) — đừng gộp tiếp vào commit dời nhà |
-| [F-57](#f-57) | 🟡 | `T-74` dời thiết kế + luật FE về `design/frontend/` ⇒ 3 con trỏ ở 2 lane khác còn trỏ nhà cũ `quality/03-frontend.md` / `step.md` Bước 4 | FE+BE ⚠️ | 🔓 MỞ | Session FE đọc gói của mình bị dẫn tới file không tồn tại | **Nạp:** [mục F-57](#f-57) — từng dòng kèm lệnh đọc lại · **Đã chốt:** NON-CODE **cố ý không sửa hộ** (§2.4), đúng khuôn [F-50](#f-50)/[F-52](#f-52); 5 dòng *sử liệu* (`project_issue.md`, mục [F-42](#f-42)) **không** thuộc finding này · **Phần FE ✅ 2026-08-12** (`T-75`+`T-76` gộp một commit): cả 5 dòng FE đã sửa trong lúc dời file, `grep -c 'step\.md §4' design/frontend/03-hien-trang.md` → `0`, `make status \| grep -c 'quality/03-frontend.md'` xuống `3`→`1` · **Còn 1/3 dòng:** [design/backend/03-hien-trang.md](design/backend/03-hien-trang.md) + 1 dòng chữ thường ở `02-luat.md:262` — lane BE, `T-77` · **Bẫy:** 3 dòng `status/03-frontend.md` trỏ `step.md §4.x` **không đỏ** (file còn sống, ruột đã đi) — đóng theo `make status` là bỏ sót chúng |
+| [F-57](#f-57) | 🟡 | `T-74` dời thiết kế + luật FE về `design/frontend/` ⇒ 3 con trỏ ở 2 lane khác còn trỏ nhà cũ `quality/03-frontend.md` / `step.md` Bước 4 | FE+BE ⚠️ | ✅ **ĐÓNG 2026-08-13** (`T-77`) | Session FE đọc gói của mình bị dẫn tới file không tồn tại | **Nạp:** [mục F-57](#f-57) — từng dòng kèm lệnh đọc lại · **Đã chốt:** NON-CODE **cố ý không sửa hộ** (§2.4), đúng khuôn [F-50](#f-50)/[F-52](#f-52); 5 dòng *sử liệu* (`project_issue.md`, mục [F-42](#f-42)) **không** thuộc finding này · **Phần FE ✅ 2026-08-12** (`T-75`+`T-76` gộp một commit): `grep -c 'step\.md §4' design/frontend/03-hien-trang.md` → `0`, `make status \| grep -c 'quality/03-frontend.md'` xuống `3`→`1` · **Phần BE ✅ 2026-08-13** (`T-77`): `make status 2>&1 \| grep -c 'design/backend/.*quality/03-frontend'` **`1`→`0`** và `grep -c '03-frontend' design/backend/02-luat.md` **`1`→`0`**; lệnh gốc `make status \| grep -c 'quality/03-frontend.md'` nay **`0`**, `make check` **EXIT=0** · **Bẫy:** 3 dòng `status/03-frontend.md` trỏ `step.md §4.x` **không đỏ** (file còn sống, ruột đã đi) — đóng theo `make status` là bỏ sót chúng |
 | [F-58](#f-58) | 🟡 | `design/frontend/` mới có `01`+`02`; `03-hien-trang.md` và `04-yeu-cau.md` chưa tạo, 4 link đặt trước đang gãy | FE | ✅ ĐÓNG 2026-08-12 | `make status 2>&1 \| grep -c 'design/frontend/.*KHÔNG TỒN TẠI'` → `4` trước, **`0`** sau (`T-76`) | **Nạp:** [mục F-58](#f-58) · khuôn `T-68` (`857561b`) đã làm y hệt cho BE · **Đã chốt:** `T-74` **cố ý không tạo file rỗng giữ chỗ** — file rỗng là điều hướng, §2.3 cấm; link đặt trước theo khuôn `design/data_base/` · **Đã đóng:** `git mv` hai file vào nhà mới, 4 dòng ⛔ hết sạch · **Đẻ ra:** [F-59](#f-59) (biên nhận lane FE không chạy được) và [F-60](#f-60) (7 con trỏ lane khác gãy theo) — đúng cơ chế [F-52](#f-52)/[F-57](#f-57) |
 | [F-59](#f-59) | 🟠 | [CLAUDE.md §1](CLAUDE.md) cấp cho lane FE biên nhận `npm run build` + `tsc --noEmit`, nhưng **không lệnh nào chạy được** — `fe/` rỗng, không `package.json`/`tsconfig.json`/`node_modules` | FE | 🔓 MỞ | **Mọi task lane FE** từ nay tới `T-23` không có biên nhận thật ⇒ §4 không đánh ✅ được, hoặc đánh ✅ bằng lời khai | **Nạp:** [mục F-59](#f-59) · [design/frontend/04-yeu-cau.md](design/frontend/04-yeu-cau.md) mục *Biên nhận của lane này* · **Đã chốt:** tạm **vay biên nhận lane NON-CODE** = lệnh đọc lại (§8), và **phải ghi rõ là vay** ở dòng task · **Đóng đúng:** `T-23` dựng `fe/` + gắn `make test-fe`, rồi `make test-fe` **chạy thật và xanh**, dán output · **Bẫy:** vay mà không khai là khai sai biên nhận — đúng loại lệch [F-40](#f-40)/[F-53](#f-53) đã dạy; và đừng "đóng" bằng cách sửa §1 cho khớp, chữ phải chạy theo phép đo ([F-55](#f-55)) |
 | [F-60](#f-60) | 🟡 | `T-76` dời `status/03-frontend.md` + `fe/AGENTS.md` đi ⇒ **5 dòng ⛔ ở 4 file NON-CODE** + 1 dòng sống trong `finding.md` còn trỏ nhà cũ | NON-CODE | ✅ **ĐÓNG 2026-08-13** (`T-78`) | Session đọc `CLAUDE.md §1` được dẫn tới `fe/AGENTS.md` — file không còn; lối vào lane FE mất | **Nạp:** [mục F-60](#f-60) — từng dòng kèm 2 lệnh đọc lại · **Đã chốt:** lane FE **cố ý không sửa hộ** (§2.4), đúng khuôn [F-50](#f-50)/[F-52](#f-52)/[F-57](#f-57) — lần thứ tư · **Đóng đúng:** 2 lệnh ở mục dưới cùng ra `0`, trong **một** commit của `T-78` · **Bẫy:** dòng `finding.md` trong mục [F-58](#f-58) là **sử liệu**, không thuộc finding này ⇒ `make status` vẫn còn ⛔ `finding.md` sau khi đóng; đếm cả nó là rơi đúng bẫy [F-53](#f-53) |
+| [F-61](#f-61) | 🟡 | Dòng task **không khai file sẽ chạm** ⇒ §9 (≤ 3 file) chỉ kiểm được **sau** khi làm, ở bước TỰ RÀ; 6 dòng đang mở khai 2 lane mà chưa chẻ | NON-CODE | 🔓 MỞ | Không chặn task nào — làm §9 mất răng ở tầng bảng | **Nạp:** [quality/prompt_guiline.md](quality/prompt_guiline.md) · số đo 2026-08-13 ở [mục F-61](#f-61) · **Đã chốt:** vế *"task này chạm file nào"* **chưa có nhà nào** ⇒ thêm nhãn `Chạm:` không phải chép (§2.1); nhãn `Khuôn:` chỉ chuẩn hoá cái 4 dòng đã tự dùng · **Đóng đúng:** `T-80` khai 2 nhãn, lệnh đếm `·` trong `Chạm:` > 3 ra **rỗng**, **và** `git diff --stat` của một session làm sau đó là **tập con** của mẩu `Chạm:` đã khai — khai xong mà không đối chiếu là chưa đóng · **Bẫy:** backfill 48 dòng đang mở làm nhiễu phép đo `T-52` ([F-39](#f-39)) |
+| [F-62](#f-62) | 🟡 | [design/backend/02-luat.md:4](design/backend/02-luat.md#L4) khai *"03 và 04 chưa tạo (lane BE), link đặt trước"* — **sai từ `T-68`**: cả hai file đã tồn tại, link không còn là đặt trước | BE | 🔓 MỞ | Lời khai sai **không đỏ** ở `make status` (link trỏ đúng file có thật) — session BE đọc header tin là chưa có hiện trạng/yêu cầu, bỏ qua đúng 2 file gói nạp của lane mình (§1) | **Nạp:** [mục F-61](#f-61) — 1 dòng, 1 lệnh · **Đã chốt:** `T-77` phát hiện khi sửa cùng file nhưng **cố ý không sửa kèm** (§7 — sửa kèm là cách diff nuốt việc ngoài kế hoạch); nhà mới đã có từ `T-68` (`857561b`) · **Đóng đúng:** bỏ mệnh đề *"— 03 và 04 chưa tạo (lane BE), link đặt trước"*, `grep -c 'chưa tạo (lane BE)' design/backend/02-luat.md` → **`0`**, kèm `make check` EXIT=0 và đổi ngày *Cập nhật* cùng commit (§10) · **Bẫy:** đây là **lời khai sai**, không phải con trỏ gãy — `make status` không bao giờ bắt được, đừng lấy nó làm biên nhận |
 | [F-09](#f-09) | 🟢 | Múi giờ đã đúng — giữ test case `23:30 UTC` | BE | 🔓 MỞ | — | **Nạp:** test giờ mở cửa hiện có trong [be/internal](be/internal) · **Đây là finding canh gác**, không phải việc phải làm · **Đóng đúng:** chỉ khi ràng buộc hết ý nghĩa (vd bỏ MySQL khỏi Docker) · **Bẫy:** ai xoá case `23:30 UTC` (= 06:30 VN hôm sau) → quán **MỞ** thì mở lại finding, đừng sửa test cho vừa code |
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | owner | 🔓 MỞ | Trang thanh toán VietQR | **Nạp:** — **không lane nào tự đóng được**, phải chờ owner cấp 5 mẩu · **Đóng đúng:** đã nhập qua Admin › Cài đặt và trang thanh toán sinh QR **quét được bằng app ngân hàng thật** · **Bẫy:** chỉ STK chặn thật; 4 mẩu còn lại không chặn code, đừng lấy chúng làm cớ dừng việc |
 | [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | NON-CODE | ✅ ĐÓNG | — | — |
@@ -656,6 +658,12 @@ thật một lần ở [F-22](#f-22)/[F-23](#f-23): *"file này từng ghi 🔴 
 < 1,5×*. Nó chỉ đo được **sau** khi có 12 commit mới, nên nằm ở `T-52`. Ghi ra để không ai đọc dấu
 ✅ rồi tưởng đã chứng minh xong: hôm nay mới gỡ **nguyên nhân**, chưa đo **kết quả**.
 
+> **Cảnh báo cho người chấm `T-52` (ghi trước 2026-08-13, session `T-79`):** khoảng commit sắp đo
+> có **`T-79` + `T-80`** — hai commit **thuần sổ**, sửa chính khuôn dòng task ([F-61](#f-61)).
+> Chúng đẩy tỉ lệ sổ/code lên mà không phải vì bước GHI SỔ bắt chép. Ghim trước để khỏi cãi nhau
+> lúc chấm: đo **loại trừ** hai commit đó và ghi rõ đã loại, **hoặc** kéo dài khoảng đo cho đủ 12
+> commit **không** tính chúng. Tuyệt đối không nới ngưỡng 1,5× cho vừa số đo (§7).
+
 **Không được cắt cái gì:** khối *"Đã đóng bằng"* + lệnh kiểm chứng trong mục chi tiết là **bằng
 chứng**, không phải sổ thừa — [§4](CLAUDE.md) đòi nó và nó đã bắt được bẫy `max-same-issues`
 ([F-24](#f-24)). Cắt nhầm chỗ đó là quay về "đóng finding vì đọc lại thấy ổn" mà [§7](CLAUDE.md) cấm.
@@ -757,6 +765,21 @@ thì thấy ngay: một cây một session, hoặc `git worktree` riêng mỗi l
 > file**, không phải ở cây làm việc, nên `git worktree` riêng mỗi lane **không** chặn được nó —
 > `T-57` chốt cơ chế cần tính thêm vế này.
 > Dò lại bất cứ lúc nào: `grep -o '^| ~*\**T-[0-9]*' task.md | grep -o 'T-[0-9]*' | sort | uniq -d`
+
+> **Ca thứ 5 — lần đầu bắt được *đang lúc xảy ra*, không phải suy ngược từ commit** (S12, 2026-08-13,
+> session `T-79`). Mở session: `git status --short` ra đúng 1 dòng (`quality/prompt_guiline.md`).
+> Commit điểm lùi xong, chạy lại **vài giây sau**: thêm `M design/backend/02-luat.md` +
+> `M design/backend/03-hien-trang.md` — nội dung đúng bằng bản vá `T-77` (lane BE, 2 con trỏ nhà cũ
+> FE). Không stage, không `git restore` (§11). Ba ca đầu chỉ đọc ra được **sau khi** commit đã gom
+> nhầm file; ca này chứng minh phát hiện **tại chỗ** là chuyện rẻ, chỉ cần một lệnh so hai lần chụp:
+>
+> ```bash
+> a=$(git status --short); sleep 5
+> [ "$a" = "$(git status --short)" ] || echo "⛔ CÓ SESSION KHÁC ĐANG GÕ TRONG CÙNG CÂY"
+> ```
+>
+> `T-57` nên lấy thẳng lệnh này làm vế *"lệnh phát hiện vi phạm"* — nó bắt được cả ca cây làm việc
+> lẫn ca sửa cùng file, thứ mà `git worktree` riêng mỗi lane không bắt.
 
 > **Ca thứ 5, đo được (2026-08-12, `T-63`): hai session cùng làm một mã task.** Owner giao *"làm T-63"*
 > cho một session; session đó `grep` dòng `T-63` lúc HEAD còn `178dc9a` — cột đầu ra là câu ngắn
@@ -1475,6 +1498,25 @@ make status 2>&1 | grep -c 'quality/03-frontend.md'   # nay 3, đóng đúng = 0
 grep -c 'step\.md §4' status/03-frontend.md           # nay 3, đóng đúng = 0
 ```
 
+**ĐÓNG 2026-08-13 bởi `T-77`** (phần BE, vế cuối). Hai dòng lane BE đã về nhà mới
+[design/frontend/02-luat.md](design/frontend/02-luat.md): `03-hien-trang.md:111` từ link gãy
+`../../quality/03-frontend.md` → `../frontend/02-luat.md`; `02-luat.md:262` từ chữ thường
+`(xem 03-frontend.md)` → `(xem ../frontend/02-luat.md)` — dòng này nằm **trong khối ```**, nên
+để dạng đường dẫn trần chứ không phải link markdown (link trong code fence không render). Đo:
+
+```bash
+make status 2>&1 | grep -c 'design/backend/.*quality/03-frontend'   # 1 → 0
+grep -c '03-frontend' design/backend/02-luat.md                     # 1 → 0
+make status 2>&1 | grep -c 'quality/03-frontend.md'                 # 1 → 0  (lệnh gốc ghim ở trên)
+make check                                                          # EXIT=0
+```
+
+**Ghi lại cho đợt dời nhà sau:** `make status` chỉ bắt được **1 trong 2** dòng của lane BE — dòng
+`02-luat.md:262` là chữ thường trong code fence, không phải link, nên vĩnh viễn im lặng. Đóng
+finding này bằng riêng `make status` là bỏ sót nó. Cùng họ với 3 dòng `step.md §4.x` ghi ở trên và
+với [F-62](#f-62) mà `T-77` phát hiện: **lời khai sai không có công cụ nào bắt** — chỉ `grep` đúng
+chuỗi mới thấy.
+
 **Cấm quét cả repo cho lệnh thứ hai.** `grep -rn 'step\.md §4' --include='*.md' .` ra **6** hit, vì
 chính dòng bảng và mục này phải *trích* chuỗi đó để mô tả lỗi — lệnh ấy không bao giờ về 0 được.
 Đúng cái bẫy [F-53](#f-53) đang mở: lời khai và bằng chứng trích dẫn bị đếm chung. Quét đúng file.
@@ -1649,6 +1691,106 @@ trạng thái finding, không phải cảm giác "dòng này cũ rồi".
 chưa bao giờ trỏ vào `status/03-frontend.md` hay `fe/AGENTS.md`. Đổi lại, hai file **không** có
 trong danh sách đoán mà **thật sự gãy**: `step.md` và `finding.md`. Đây là lý do danh sách file phải
 lấy từ `make status`, không lấy từ trí nhớ (§10).
+
+---
+
+### F-61
+**🟡 Dòng task không giữ vế *"chạm file nào"* — §9 chỉ kiểm được sau khi đã sửa xong** *(S12, 2026-08-13)*
+
+Mở khi rà 5 kỹ thuật prompt ([quality/prompt_guiline.md](quality/prompt_guiline.md)) đối chiếu với
+khuôn dòng task. Kết quả rà — **form hiện tại tốt hơn dự đoán**, 4/5 vế prompt đã có nhà:
+
+```bash
+grep -c '^| \*\*T-\|^| ~~\*\*T-' task.md              # 78 dòng (48 mở / 30 ✅)
+grep '^| \*\*T-' task.md | grep -vc '\*\*Nạp:\*\*'    # 0  ← cột Context được tuân thủ
+grep '^| \*\*T-' task.md | grep -vc '\*\*Bẫy:\*\*'    # 0
+grep '^| \*\*T-' task.md | grep -c  '⚠️'              # 6  ← khai 2 lane, §9 bắt chẻ, chưa chẻ
+grep -o 'khuôn `[^`]*`' task.md | wc -l               # 4  ← few-shot tự phát sinh, chưa thành nhãn
+```
+
+**Vế thiếu duy nhất có hậu quả:** [§3-PLAN](CLAUDE.md) bắt khai *"chạm file nào"* trước khi sửa,
+nhưng **không file nào giữ vế đó** — nó chỉ sống trong lời session tự nói rồi trôi mất. Hệ quả:
+
+1. §9 (≤ 3 file) **không đo được lúc mở task**, chỉ lòi ra ở bước TỰ RÀ khi diff đã bẩn. 6 dòng
+   khai 2 lane nằm nguyên trong bảng là bằng chứng: không lệnh nào bắt chúng phải chẻ.
+2. Bước TỰ RÀ **không có gì để đối chiếu** — `git diff --stat` so với cái gì? Nên ca gom nhầm file
+   của [F-35](#f-35) và cả họ [F-42](#f-42) chỉ phát hiện được bằng mắt.
+3. Cột *Nạp* đang gánh hai loại khác nhau — file **đọc để hiểu** và file **sẽ sửa** — nên nó che
+   mất lane của đầu ra. Bắt được ngay trong ngày: `T-79` chỉ **đặt tên file** cho ô *Đầu ra* của
+   `T-07` và `T-38`, lập tức lộ ra cả hai đều phải ghi vào
+   [design/backend/01-thiet-ke.md](design/backend/01-thiet-ke.md) — **file lane BE**, trong khi hai
+   dòng đó khai lane NON-CODE và đã nằm như vậy nhiều phiên.
+
+**Đóng bằng `T-80`:** hai nhãn mới trong cột *Context* — `Chạm:` (≤ 3 đường dẫn thật) và `Khuôn:`
+(`<SHA>` tiền lệ cùng hình dạng việc). Cả hai **không chép nhà nào**: vế *chạm* chưa có nhà, vế
+*khuôn* là con trỏ SHA (`git show` là nhà). Ngưỡng ghim, §7 cấm nới:
+
+```bash
+# 1. không dòng nào khai quá 3 file — phải CẮT mẩu Chạm: tại nhãn kế tiếp,
+#    tách cả cột Context bằng '·' thì đếm nhầm sang Khuôn:/Đã chốt:/Bẫy: (đã dính lúc chạy thử)
+awk -F'|' '/^\| \*\*T-/ { c=$5
+  if (match(c, /\*\*Chạm:\*\*/)) { s=substr(c, RSTART+RLENGTH)
+    if (match(s, /\*\*[^*]+:\*\*/)) s=substr(s,1,RSTART-1)
+    if (split(s,b,"·") > 3) print $2 } }' task.md
+# 2. sau đó: git diff --stat của một session bất kỳ phải là TẬP CON của mẩu Chạm: đã khai
+```
+
+**Vế 2 mới là vế thật.** Khai xong mà không ai đối chiếu thì `Chạm:` chỉ là thêm một dòng chữ —
+đúng thứ [F-42](#f-42) đã dạy: luật tự giác không đóng được cái gì.
+
+**Bẫy khi làm:** cấm backfill 48 dòng đang mở. 10 dòng đã dài > 800 byte; thêm 2 nhãn vào tất cả là
+một commit thuần sổ vài KB rơi đúng khoảng đo của `T-52` ([F-39](#f-39)) — cảnh báo đã ghi sang mục
+đó. Điền cho dòng **mới hoặc đang sửa vì lý do khác**; ba dòng `T-79`–`T-81` làm mẫu.
+
+**Đã cố ý *không* làm** (rà xong thấy không có hậu quả — ghi ra để không ai đề xuất lại): cột
+*"đối tượng đọc"* — đã khai **một lần** ở đầu [task.md](task.md), thêm vào 78 dòng là chép (§2.1);
+mẩu *"các bước suy nghĩ"* cho từng dòng — [§3](CLAUDE.md) đã là chuỗi 8 bước dùng chung. Vế *phân
+vai + chuỗi suy nghĩ* giải bằng cột *Prompt mở session*, và khi `T-81` xong thì cột đó **sinh được
+bằng lệnh**, không phải chép tay.
+
+---
+
+### F-62
+
+Mở 2026-08-13 bởi `T-77`, phát hiện **trong lúc** sửa 2 con trỏ của [F-57](#f-57) ở cùng file.
+Không sửa kèm (§7): sửa kèm là cách diff nuốt việc ngoài kế hoạch, và vế này cần biên nhận riêng.
+
+[design/backend/02-luat.md:4](design/backend/02-luat.md#L4) — dòng header — khai:
+
+```
+> Sự thật BE khác: thiết kế → 01-thiet-ke.md · hiện trạng → 03-hien-trang.md · yêu cầu khi làm việc → 04-yeu-cau.md — 03 và 04 chưa tạo (lane BE), link đặt trước.
+```
+
+*(Trích ở trên đã **bỏ cú pháp link**, đổi dạng `ngoặc-vuông + ngoặc-tròn` thành `chữ → đích`
+— câu này **cố ý không viết ra cú pháp đó**, vì viết ra là lại đẻ một dòng ⛔ nữa. Chép nguyên văn vào
+khối ``` làm `make status` đẻ thêm **3 dòng ⛔ `finding.md`** — `01/03/04-yeu-cau.md` giải từ gốc
+repo chứ không từ `design/backend/`. Đúng cảnh báo [F-60](#f-60) đã ghi và **đây là lần thứ hai**:
+`scripts/status.sh` quét văn bản thô, code fence không che được gì. Đã sửa trong cùng commit `T-77`,
+số dòng ⛔ `finding.md` về lại **4** như trước.)*
+
+Mệnh đề sau dấu gạch ngang **sai từ `T-68`** (`857561b`, 2026-08-12): `git mv` đã tạo cả
+[03-hien-trang.md](design/backend/03-hien-trang.md) lẫn [04-yeu-cau.md](design/backend/04-yeu-cau.md).
+Chính `T-77` vừa sửa dòng 111 của `03-hien-trang.md` — file mà header này khai là chưa tồn tại.
+
+**Vì sao không công cụ nào bắt được:** hai link **trỏ đúng file có thật**, nên
+`scripts/status.sh` im lặng — nó kiểm *đích của link*, không kiểm *câu văn quanh link*. Đây là
+**lời khai sai**, khác loại với con trỏ gãy của [F-50](#f-50)/[F-52](#f-52)/[F-57](#f-57)/[F-60](#f-60):
+bốn cái kia `make status` bắt được, cái này thì không bao giờ. Cùng họ với dòng `02-luat.md:262`
+mà [F-57](#f-57) phải `grep` tay mới thấy, và với [F-53](#f-53).
+
+**Hại thật, không phải lỗi chính tả:** header là thứ session BE đọc **đầu tiên**. Nó nói hai file
+trong gói nạp của lane (§1) chưa tồn tại ⇒ session tin và không mở, tức là làm việc thiếu đúng
+phần *hiện trạng* + *yêu cầu*. Cùng cơ chế [F-60](#f-60) đã xử: gói nạp sai làm hỏng mọi session sau.
+
+Lệnh đọc lại (đóng đúng = `0`):
+
+```bash
+grep -c 'chưa tạo (lane BE)' design/backend/02-luat.md   # nay 1, đóng đúng = 0
+```
+
+**Đóng đúng:** bỏ mệnh đề `— 03 và 04 chưa tạo (lane BE), link đặt trước`, giữ nguyên 3 link;
+`make check` EXIT=0; đổi ngày *Cập nhật* cùng commit (§10). **Bẫy:** đừng lấy `make status` làm
+biên nhận cho finding này — nó xanh cả trước lẫn sau.
 
 ---
 

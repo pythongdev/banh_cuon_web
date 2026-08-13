@@ -22,6 +22,7 @@ Ba hệ quả:
 | **↗ [design/frontend/02-luat.md](../design/frontend/02-luat.md)** | FE (Next.js) | TypeScript strict, types sinh từ OpenAPI, 3 luồng E2E, test trên thiết bị quán — **đã dời khỏi thư mục này 2026-08-12**, cùng nhà với thiết kế FE |
 | [04-devops.md](04-devops.md) | DevOps | Makefile, CI, log có cấu trúc, healthcheck, rollback, diễn tập restore |
 | [05-checklist.md](05-checklist.md) | Toàn bộ | Định nghĩa "xong", checklist trước deploy, checklist sau sự cố |
+| [06-lich-su-du-an.md](06-lich-su-du-an.md) | Quy trình | Dòng thời gian 6 giai đoạn (dựng lại từ transcript) + **giải phẫu sổ finding theo nguyên nhân** — cái nào là bệnh, cái nào là giá phải trả cho §2.4 |
 
 ## Áp dụng khi nào — khớp lộ trình 8 tuần
 

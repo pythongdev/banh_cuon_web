@@ -92,6 +92,7 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-09](#f-09) | 🟢 | Múi giờ đã đúng — giữ test case `23:30 UTC` | BE | 🔓 MỞ | — | **Nạp:** test giờ mở cửa hiện có trong [be/internal](be/internal) · **Đây là finding canh gác**, không phải việc phải làm · **Đóng đúng:** chỉ khi ràng buộc hết ý nghĩa (vd bỏ MySQL khỏi Docker) · **Bẫy:** ai xoá case `23:30 UTC` (= 06:30 VN hôm sau) → quán **MỞ** thì mở lại finding, đừng sửa test cho vừa code |
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | owner | 🔓 MỞ | Trang thanh toán VietQR | **Nạp:** — **không lane nào tự đóng được**, phải chờ owner cấp 5 mẩu · **Đóng đúng:** đã nhập qua Admin › Cài đặt và trang thanh toán sinh QR **quét được bằng app ngân hàng thật** · **Bẫy:** chỉ STK chặn thật; 4 mẩu còn lại không chặn code, đừng lấy chúng làm cớ dừng việc |
 | [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | NON-CODE | ✅ ĐÓNG | — | — |
+| [F-65](#f-65) | 🟡 | Sổ này gánh **hai việc**: ~23/64 dòng là *"chưa có X"* — nợ xây dựng, không phải lỗi ⇒ không bao giờ đóng được, kéo cột MỞ lên 43 và làm sổ mất khả năng báo động | NON-CODE | 🔓 MỞ | Đọc đúng mức khẩn của sổ | **Nạp:** [quality/06-lich-su-du-an.md §3.1](quality/06-lich-su-du-an.md) (phân loại + lệnh đếm) · [task.md](task.md) · **Đóng đúng:** mỗi dòng `nợ` đã có dòng task tương ứng và bị gỡ khỏi bảng này, lệnh đếm ở [mục F-65](#f-65) giảm về ≤ 5 · **Bẫy:** đừng xoá dòng khi chưa có task nhận — làm thế là mất việc, không phải dọn sổ |
 
 **Hai cột dành cho session mới, đọc một dòng là đủ bắt tay vào việc** — cùng bộ nhãn với
 [task.md](task.md) để hai sổ đọc giống nhau:
@@ -841,6 +842,14 @@ chứng minh lệnh không đỏ-mọi-lúc. Kịch bản dựng ca: `scratchpad
 > **Nhãn ca trong mục này lệch 1** — hai khối cùng ghi *"Ca thứ 5"* (`T-79` và `T-63`), nên ca mới
 > là thứ **8** chứ không phải 7; giữ nguyên nhãn cũ (§7 — không sửa kèm). Đếm cho đúng:
 > `grep -c '^> \*\*Ca thứ' finding.md` **cộng 3** ca đầu nằm ở danh sách đánh số phía trên.
+>
+> **Ca thứ 9, đo được (2026-08-14) — cả hai phép đo mới của `T-86` cùng đỏ trong một session.** Session
+> NON-CODE này (viết `quality/06-lich-su-du-an.md`) mở lúc HEAD = `77e692c`; trước khi commit, HEAD đã là
+> **`0b81508`** — một session **cùng lane NON-CODE** dựng lại `quality/prompt_guiline.md` và commit chen
+> vào lúc 06:34. Đồng thời `git status --short` mọc dòng session này không tạo ra:
+> `?? quality/prompt_guiline copy.md` (mtime 06:32). Hai file không chồng lên nhau nên deliverable không
+> hỏng, nhưng đây là **ca đầu tiên cả hai phép đo của luật mới cùng bắt được** — luật `T-86` chạy đúng.
+> **Cửa sổ 10 commit đếm từ `1260f4d` đứt ở commit thứ 3** (`7278089`, `77e692c`, `0b81508`), đếm lại từ đầu.
 
 **Vế "lối thoát" đã đóng — `T-86`, 2026-08-13, commit `1260f4d`.** Chốt theo hướng **bỏ hẳn**, không
 viết thêm mệnh đề miễn trừ. Đo tại chỗ trước khi sửa: lệnh gác ra **4** trong khi `git status --short`
@@ -1999,3 +2008,41 @@ grep -o '^| ~*\**T-[0-9]*' task.md | grep -o 'T-[0-9]*' | sort | uniq -d
 Nó bắt được ca 4 (trùng mã đã ghi ra file) nhưng **không** bắt được ca 5-`T-63` (trùng *việc*, không
 trùng mã). Vế thứ hai còn để ngỏ: cách một session tuyên bố "tôi đang giữ `T-xx`" mà session kia đọc
 được — và tuyên bố đó phải rẻ hơn cái hỏng nó chặn, không thì lại là luật tự giác.
+
+---
+
+### F-65
+
+**🟡 Sổ finding gánh hai việc — danh sách lỗi và backlog xây dựng nằm chung một bảng** *(mở bởi lượt
+giải phẫu 64 finding, 2026-08-14)*
+
+Đếm trên chính bảng tổng hợp:
+
+```bash
+grep -E '^\| \[F-[0-9]+\]' finding.md | grep -v '\[F-65\]' | grep -ciE 'chưa (có|từng|ai|tạo|code|test)'
+```
+
+Ra **23**/65 (loại chính dòng này ra, vì nó cũng chứa chữ "chưa có"). Đó là những dòng dạng *"chưa có backup"*, *"chưa có CI"*, *"chưa có `openapi.yaml`"*, *"chưa
+có tầng `service/`"*, *"chưa có `fe/`"*. Chúng **không phải phát hiện** — chúng là lộ trình xây dựng,
+nhà của chúng là [task.md](task.md) và [step.md](step.md) (§2: *one fact one home*).
+
+Hai hậu quả đo được:
+
+- Những dòng ấy **không thể đóng** trước khi sản phẩm xây xong, nên chúng đọng vĩnh viễn ở cột MỞ. Con
+  số 43 MỞ đọc như "hệ thống đang hỏng 43 chỗ", trong khi phần lớn là món nợ chưa tới lượt.
+- Mức 🔴/🟠 mất nghĩa: `F-27` (chưa backup — mất dữ liệu thật) nằm cùng hạng với `F-20` (chưa viết
+  `openapi.yaml` — chỉ là việc tuần sau). Sổ kêu đều thì không còn là chuông báo.
+
+Nhóm thứ hai cùng bệnh nhưng khác nguyên nhân, ghi ở [quality/06 §3.5](quality/06-lich-su-du-an.md):
+7 dòng (`F-13` `F-40` `F-34` `F-11` `F-55` `F-62` `F-54`) đều sinh ra vì tài liệu **ghi con số/phiên bản
+thay vì ghi lệnh sinh ra chúng** — đúng thứ §10 đã cấm, nhưng §10 không có lệnh nào cưỡng chế.
+
+**Cách sửa đề xuất:** thêm cột *Loại* vào bảng tổng hợp với hai giá trị `lỗi` / `nợ`. Mỗi dòng `nợ` phải
+có một dòng task nhận nó **trước khi** bị gỡ khỏi bảng, và để lại con trỏ tới mã task. Việc này thuộc
+lane NON-CODE, chẻ theo §9 vì đụng cả `finding.md` lẫn `task.md`.
+
+**Đóng đúng:** lệnh đếm ở trên ra ≤ 5, **và** bảng *Đối chiếu finding → task* ở cuối [task.md](task.md)
+không còn dòng nào trỏ tới finding đã gỡ.
+
+**Bẫy:** gỡ dòng khi chưa có task nhận = mất việc, không phải dọn sổ. Và đừng hạ mức 🔴/🟠 của nhóm `nợ`
+cho "sổ đỡ đỏ" — mức đo hậu quả khi chạy thật, không đo việc đã tới lượt hay chưa.

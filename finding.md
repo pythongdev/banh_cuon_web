@@ -49,7 +49,7 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-26](#f-26) | 🟠 | `.down.sql` viết rồi nhưng **chưa từng chạy thử** | DEVOPS | 🔓 MỞ | Rollback migration | **Nạp:** [Makefile](Makefile) · [be/migrations/](be/migrations/) — 4 cặp up/down · **Đóng đúng:** `up → down -all → up → seed` chạy trọn vòng trên DB sạch, assert **8 món** · **Bẫy:** đây là thao tác của 7h sáng đang cháy, phải xanh ngay lần bấm đầu; seed hiện chỉ có menu ([F-12](#f-12)) nên đừng assert bàn |
 | [F-30](#f-30) | 🟠 | Frontend 0% — chưa có thư mục `fe/` | FE | 🔓 MỞ | Toàn bộ trải nghiệm khách | **Nạp:** [design/frontend/04-yeu-cau.md](design/frontend/04-yeu-cau.md) · [design/frontend/02-luat.md](design/frontend/02-luat.md) · [design/frontend/01-thiet-ke.md](design/frontend/01-thiet-ke.md) · **Đã chốt:** thứ tự 4 bước ở [mục F-30](#f-30); nhóm route `(shop)/menu` làm được ngay, 3 nhóm còn lại bị BE chặn · **Đóng đúng:** `npm run build` + `tsc --noEmit` xanh và trang `menu` gọi **API thật** · **Bẫy:** mock BE cho xong là cấm (§8) — type phải sinh từ [F-20](#f-20) |
 | [F-36](#f-36) | 🟠 | Bước ĐIỂM LÙI (§3) không thi hành được: §3 đòi sạch toàn repo, §11 cấm dọn hộ lane khác | NON-CODE | ✅ ĐÓNG *(vế nguyên nhân; vế kết quả đo ở `T-60`)* | — | **Nạp:** [CLAUDE.md §3](CLAUDE.md) + [§11](CLAUDE.md) — đúng 2 mục, đừng đọc cả file · **Đã chốt:** mâu thuẫn và 2 cách lách đã dùng đều mô tả sẵn ở [mục F-36](#f-36) · **Đóng đúng:** phạm vi "sạch" bám theo lane đã khai ở §1, sửa **tại chỗ không thêm dòng**, `wc -l < CLAUDE.md` ≤ 175, và 6 commit sau không session nào phải tự chế cách lách |
-| [F-42](#f-42) | 🟠 | **Nhiều session cùng ghi một cây làm việc** — ~~không luật nào cấm, không lệnh nào bắt~~ luật + lệnh gác đã có (`T-57`), còn cửa sổ quan sát | NON-CODE | 🔓 MỞ | Mọi session: điểm lùi (§3) và `git add` từng đường dẫn (§11) đều mất tác dụng | **Nạp:** [CLAUDE.md §6](CLAUDE.md) + [§11](CLAUDE.md) — đúng 2 mục · các ca đã đo ở [mục F-42](#f-42) (đếm: `grep -c '^> \*\*Ca thứ' finding.md`) · **Đã chốt:** đây là **nguyên nhân** của `F-35` và của tỉ lệ sổ/code, không phải hệ quả — chẩn đoán ở [project_issue.md](project_preparation/project_issue.md) `P-14` · **Đóng đúng:** ~~một luật thi hành được **và** một lệnh phát hiện vi phạm~~ **xong `T-57` 2026-08-13** (chọn *một cây một session*, bác worktree — lý do + biên nhận ở [mục F-42](#f-42)); còn **2 vế**: 10 commit liên tiếp gác xanh, và mệnh đề miễn trừ khi gác đỏ triền miên · **Bẫy:** luật tự giác không đóng được finding này — chính §6/§11 đã cấm sẵn mà các ca vẫn xảy ra |
+| [F-42](#f-42) | 🟠 | **Nhiều session cùng ghi một cây làm việc** — ~~không luật nào cấm, không lệnh nào bắt~~ luật + lệnh gác đã có (`T-57`), còn cửa sổ quan sát | NON-CODE | 🔓 MỞ | Mọi session: điểm lùi (§3) và `git add` từng đường dẫn (§11) đều mất tác dụng | **Nạp:** [CLAUDE.md §6](CLAUDE.md) + [§11](CLAUDE.md) — đúng 2 mục · các ca đã đo ở [mục F-42](#f-42) (đếm: `grep -c '^> \*\*Ca thứ' finding.md`) · **Đã chốt:** đây là **nguyên nhân** của `F-35` và của tỉ lệ sổ/code, không phải hệ quả — chẩn đoán ở [project_issue.md](project_preparation/project_issue.md) `P-14` · **Đóng đúng:** ~~một luật thi hành được **và** một lệnh phát hiện vi phạm~~ **xong `T-57` 2026-08-13** (chọn *một cây một session*, bác worktree — lý do + biên nhận ở [mục F-42](#f-42)); còn **1 vế**: 10 commit liên tiếp không ca mới, đếm từ `1260f4d` — vế miễn trừ **xong `T-86` 2026-08-13** (bỏ hẳn cổng chặn `lsof`, xem [mục F-42](#f-42)); vế ca 4 + ca 5-`T-63` tách sang [F-64](#f-64) · **Bẫy:** luật tự giác không đóng được finding này — chính §6/§11 đã cấm sẵn mà các ca vẫn xảy ra |
 | [F-39](#f-39) | 🟠 | §4 bắt chép **một** sự thật vào 4–7 nơi, mâu thuẫn §2.1 — sổ ăn 80% mọi thay đổi | NON-CODE | ✅ ĐÓNG | — | — |
 | [F-10](#f-10) | 🟡 | Ba phiên bản `open_key` khác nhau ở ba tài liệu | NON-CODE | ✅ ĐÓNG | — | — |
 | [F-11](#f-11) | 🟡 | Index đề xuất trong `design/data_base/02-luat.md` lệch index thực tế | NON-CODE | 🔓 MỞ | — | **Nạp:** [02-luat](design/data_base/02-luat.md) · `SHOW INDEX FROM <bảng>` trên DB đang chạy · **Đóng đúng:** mỗi index trong tài liệu khớp migration thật, **hoặc** bị thay bằng lệnh đọc ra index · **Bẫy:** danh sách chép tay hỏng ngay ở migration sau (§10) |
@@ -87,6 +87,7 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-60](#f-60) | 🟡 | `T-76` dời `status/03-frontend.md` + `fe/AGENTS.md` đi ⇒ **5 dòng ⛔ ở 4 file NON-CODE** + 1 dòng sống trong `finding.md` còn trỏ nhà cũ | NON-CODE | ✅ **ĐÓNG 2026-08-13** (`T-78`) | Session đọc `CLAUDE.md §1` được dẫn tới `fe/AGENTS.md` — file không còn; lối vào lane FE mất | **Nạp:** [mục F-60](#f-60) — từng dòng kèm 2 lệnh đọc lại · **Đã chốt:** lane FE **cố ý không sửa hộ** (§2.4), đúng khuôn [F-50](#f-50)/[F-52](#f-52)/[F-57](#f-57) — lần thứ tư · **Đóng đúng:** 2 lệnh ở mục dưới cùng ra `0`, trong **một** commit của `T-78` · **Bẫy:** dòng `finding.md` trong mục [F-58](#f-58) là **sử liệu**, không thuộc finding này ⇒ `make status` vẫn còn ⛔ `finding.md` sau khi đóng; đếm cả nó là rơi đúng bẫy [F-53](#f-53) |
 | [F-61](#f-61) | 🟡 | Dòng task **không khai file sẽ chạm** ⇒ §9 (≤ 3 file) chỉ kiểm được **sau** khi làm, ở bước TỰ RÀ; 6 dòng đang mở khai 2 lane mà chưa chẻ | NON-CODE | 🔓 MỞ | Không chặn task nào — làm §9 mất răng ở tầng bảng | **Nạp:** [quality/prompt_guiline.md](quality/prompt_guiline.md) · số đo 2026-08-13 ở [mục F-61](#f-61) · **Đã chốt:** vế *"task này chạm file nào"* **chưa có nhà nào** ⇒ thêm nhãn `Chạm:` không phải chép (§2.1); nhãn `Khuôn:` chỉ chuẩn hoá cái 4 dòng đã tự dùng · **Đóng đúng:** `T-80` khai 2 nhãn, lệnh đếm `·` trong `Chạm:` > 3 ra **rỗng**, **và** `git diff --stat` của một session làm sau đó là **tập con** của mẩu `Chạm:` đã khai — khai xong mà không đối chiếu là chưa đóng · **Bẫy:** backfill 48 dòng đang mở làm nhiễu phép đo `T-52` ([F-39](#f-39)) |
 | [F-62](#f-62) | 🟡 | [design/backend/02-luat.md:4](design/backend/02-luat.md#L4) khai *"03 và 04 chưa tạo (lane BE), link đặt trước"* — **sai từ `T-68`**: cả hai file đã tồn tại, link không còn là đặt trước | BE | 🔓 MỞ | Lời khai sai **không đỏ** ở `make status` (link trỏ đúng file có thật) — session BE đọc header tin là chưa có hiện trạng/yêu cầu, bỏ qua đúng 2 file gói nạp của lane mình (§1) | **Nạp:** [mục F-61](#f-61) — 1 dòng, 1 lệnh · **Đã chốt:** `T-77` phát hiện khi sửa cùng file nhưng **cố ý không sửa kèm** (§7 — sửa kèm là cách diff nuốt việc ngoài kế hoạch); nhà mới đã có từ `T-68` (`857561b`) · **Đóng đúng:** bỏ mệnh đề *"— 03 và 04 chưa tạo (lane BE), link đặt trước"*, `grep -c 'chưa tạo (lane BE)' design/backend/02-luat.md` → **`0`**, kèm `make check` EXIT=0 và đổi ngày *Cập nhật* cùng commit (§10) · **Bẫy:** đây là **lời khai sai**, không phải con trỏ gãy — `make status` không bao giờ bắt được, đừng lấy nó làm biên nhận |
+| [F-64](#f-64) | 🟡 | **Hai session cùng lane đụng nhau khi cả hai còn chưa commit** — hai phép đo ở [CLAUDE.md §11](CLAUDE.md) (HEAD đổi · `status` mọc dòng lạ) chỉ thấy va chạm **đã ghi vào cây**; ca 4 và ca 5-`T-63` của [F-42](#f-42) hỏng ở *nội dung file* lúc chưa ai commit ⇒ lọt cả hai | NON-CODE | 🔓 MỞ | Cấp trùng mã task, hoặc hai session làm cùng một mã — chỉ lộ ra **sau khi** commit đã đôi | **Nạp:** ca 4 + ca 5-`T-63` ở [mục F-42](#f-42) · [CLAUDE.md §11](CLAUDE.md) 2 phép đo + §3 ô ĐỊNH VỊ · **Đã chốt:** tách khỏi `F-42` lúc `T-86` đóng vế lối thoát — `F-42` giữ vế cửa sổ 10 commit, vế này sang đây (§7: khai 5 vế thì đóng 5 vế) · **Đóng đúng:** một lệnh chạy thật bắt được ca trùng **trước** khi session sửa file — mầm sẵn có: `grep -o '^\| ~*\**T-[0-9]*' task.md \| grep -o 'T-[0-9]*' \| sort \| uniq -d` · **Bẫy:** đây là bước ĐỊNH VỊ không nguyên tử, không phải chuyện cây làm việc — chia cây hay `git worktree` đều không chặn |
 | [F-63](#f-63) | 🟡 | Cột *Finding phải đóng* của [task.md](task.md) mang **hai nghĩa ngược nhau**: mục *Cách đọc* định nghĩa là **điều kiện trước khi mở task**, nhưng 8 dòng đang mở điền chính finding mà task đó **sẽ đóng** ⇒ đọc đúng luật thì 8 task ấy không bao giờ được mở | NON-CODE | 🔓 MỞ | Không chặn ai (vì không ai đọc đúng luật) — nhưng cột này vô dụng khi dò thứ tự ưu tiên | **Nạp:** [task.md](task.md) mục *Cách đọc cột Finding* · lệnh dò + danh sách 8 dòng ở [mục F-63](#f-63) · **Đã chốt:** nghĩa đúng là **điều kiện**; vế *"task này đóng finding nào"* đã có nhà ở cột *Đầu ra* (§2.1) · **Đóng đúng:** lệnh dò ra **rỗng** (trừ `T-21` đã ghi là dương tính giả) **và** mục *Cách đọc* nói rõ điền gì khi task vừa bị chặn vừa đóng finding khác · **Bẫy:** đừng sửa định nghĩa cho khớp 8 dòng — thế là bỏ mất cổng chặn duy nhất của bảng |
 | [F-09](#f-09) | 🟢 | Múi giờ đã đúng — giữ test case `23:30 UTC` | BE | 🔓 MỞ | — | **Nạp:** test giờ mở cửa hiện có trong [be/internal](be/internal) · **Đây là finding canh gác**, không phải việc phải làm · **Đóng đúng:** chỉ khi ràng buộc hết ý nghĩa (vd bỏ MySQL khỏi Docker) · **Bẫy:** ai xoá case `23:30 UTC` (= 06:30 VN hôm sau) → quán **MỞ** thì mở lại finding, đừng sửa test cho vừa code |
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | owner | 🔓 MỞ | Trang thanh toán VietQR | **Nạp:** — **không lane nào tự đóng được**, phải chờ owner cấp 5 mẩu · **Đóng đúng:** đã nhập qua Admin › Cài đặt và trang thanh toán sinh QR **quét được bằng app ngân hàng thật** · **Bẫy:** chỉ STK chặn thật; 4 mẩu còn lại không chặn code, đừng lấy chúng làm cớ dừng việc |
@@ -841,14 +842,27 @@ chứng minh lệnh không đỏ-mọi-lúc. Kịch bản dựng ca: `scratchpad
 > là thứ **8** chứ không phải 7; giữ nguyên nhãn cũ (§7 — không sửa kèm). Đếm cho đúng:
 > `grep -c '^> \*\*Ca thứ' finding.md` **cộng 3** ca đầu nằm ở danh sách đánh số phía trên.
 
-**Còn nợ 2 vế, `F-42` giữ 🔓 MỞ** (§7 — không bóp finding cho vừa cái đã làm):
+**Vế "lối thoát" đã đóng — `T-86`, 2026-08-13, commit `1260f4d`.** Chốt theo hướng **bỏ hẳn**, không
+viết thêm mệnh đề miễn trừ. Đo tại chỗ trước khi sửa: lệnh gác ra **4** trong khi `git status --short`
+**rỗng** và HEAD `ccd6985` đứng yên — tức đỏ mà **không có gì đang hỏng**, vì `lsof` đếm cả cửa sổ
+VS Code nhàn rỗi (3 tiến trình, cùng `ppid 1138`). Đỏ là trạng thái *mặc định* của cây này, nên cổng
+chặn cũ vừa chặn nhầm vừa buộc mọi session xin miễn trừ bằng miệng. [CLAUDE.md §11](CLAUDE.md) nay:
+`lsof` hạ xuống **cảnh báo** (báo owner con số, commit hẹp lại), cổng chặn chuyển sang **hai phép đo
+ghi thật** — `[ "$H" = "$(git rev-parse HEAD)" ]` sai, hoặc `git status --short` mọc dòng session này
+không tạo ra — và **mỗi lần dừng để lại đúng 1 dòng `> **Ca thứ N`**, thứ `grep -c` đếm được. Căn cứ:
+cả 8 ca trên đều gây hại qua một hành vi **ghi**; không ca nào gây hại chỉ vì 2 tiến trình cùng tồn tại.
+Con trỏ §3 (ô ĐIỂM LÙI) sửa cùng commit. Biên nhận §12: `wc -l` → **162** ≤ 175, §11 = **14** ≤ 14,
+không dòng nào > 400 byte.
 
-1. **Cửa sổ quan sát 10 commit liên tiếp không ca nào tái diễn** — chưa bắt đầu được, vì lệnh gác
-   *đang đỏ* (3 session). Đếm từ commit đầu tiên có gác xanh, không phải từ `dce3b94`.
-2. **Luật đang không có lối thoát cho ca gác đỏ triền miên.** Owner chạy nhiều cửa sổ VS Code thì
-   §11 chặn mọi commit; `T-57` đã commit `dce3b94` và ghi sổ **dưới lệnh cho phép của owner** khi gác
-   đỏ — tức lần áp dụng đầu tiên đã phải miễn trừ bằng miệng, đúng dạng "luật tự giác" mà finding này
-   nói không đóng được gì. Chốt mệnh đề miễn trừ (hoặc bỏ hẳn) trước khi tính vế 1.
+**Còn nợ 1 vế, `F-42` giữ 🔓 MỞ** (§7 — không bóp finding cho vừa cái đã làm):
+
+1. **Cửa sổ quan sát 10 commit liên tiếp không ca nào tái diễn.** Mốc đếm **không** còn là *"commit
+   đầu tiên gác xanh"* — khái niệm đó chết cùng cổng chặn cũ; mốc là **`1260f4d`**, commit đầu tiên
+   sống dưới luật mới. Biên nhận ở dòng `T-86` [task.md](task.md).
+
+**Một vế `F-42` khai mà luật mới *không* phủ ⇒ tách ra [F-64](#f-64), không nuốt vào đây:** ca 4 và
+ca 5-`T-63` hỏng ở **nội dung file** giữa hai session cùng lane, chưa commit dòng nào — hai phép đo
+ghi ở §11 đều không thấy. Đóng `F-42` mà không nói vế này ra là bóp finding cho vừa cái đã làm.
 
 ### F-43
 
@@ -1950,3 +1964,38 @@ là "chưa có `Makefile`". Nói "làm F-02" là mơ hồ, và nguy hiểm hơn:
 Đây là biến thể của bài học ở [F-04](#f-04) và [F-10](#f-10): **cùng một sự thật ghi ở hai nơi
 thì sớm muộn cũng lệch.** [F-22](#f-22) là ví dụ sống — file này từng ghi 🔴 MỞ trong khi `task.md`
 đã ghi đóng; [F-23](#f-23) lặp lại đúng lỗi đó và chỉ được phát hiện khi dọn hai sổ này.
+
+### F-64
+
+**🟡 Va chạm trước-commit giữa hai session cùng lane — không phép đo nào của §11 thấy** *(tách khỏi
+[F-42](#f-42) bởi `T-86`, 2026-08-13)*
+
+`T-86` hạ lệnh `lsof` xuống cảnh báo và đưa cổng chặn về **hai phép đo ghi thật**:
+
+```bash
+[ "$H" = "$(git rev-parse HEAD)" ]   # ai đó đã COMMIT chen vào
+git status --short                    # ai đó đã GHI vào cây, so với ảnh chụp $S
+```
+
+Cả hai chỉ nhìn thấy va chạm **đã đáp xuống cây làm việc**. Hai ca đã đo của `F-42` không đáp xuống:
+
+- **Ca 4** — hai session cùng `grep` mã task lớn nhất trong `task.md`, cùng ra "mã kế tiếp", cùng cấp
+  `T-55`. Lúc va chạm xảy ra, chưa file nào đổi và chưa ai commit: hỏng nằm trong **ý định** của hai
+  session, hiện ra ở `6248132` sau đó.
+- **Ca 5-`T-63`** — hai session cùng lane NON-CODE cùng nhận *"làm T-63"*. Session đến sau đọc lại
+  dòng task thì chữ đã khác, vì session kia commit `8f17feb` vào giữa hai lần đọc.
+
+Chung một hình dạng: bước **ĐỊNH VỊ** (§3 — *một task tại một thời điểm*) **không nguyên tử**. Đây
+không phải chuyện cây làm việc, nên `git worktree` riêng mỗi lane cũng không chặn — `F-42` đã kết
+luận đúng điều đó, và luật mới của `T-86` vẫn không phủ.
+
+**Đóng đúng:** một lệnh chạy được **trước** khi session sửa file, gắn vào ô ĐỊNH VỊ của §3. Mầm đã có
+sẵn trong `F-42`, hiện chạy ra rỗng:
+
+```bash
+grep -o '^| ~*\**T-[0-9]*' task.md | grep -o 'T-[0-9]*' | sort | uniq -d
+```
+
+Nó bắt được ca 4 (trùng mã đã ghi ra file) nhưng **không** bắt được ca 5-`T-63` (trùng *việc*, không
+trùng mã). Vế thứ hai còn để ngỏ: cách một session tuyên bố "tôi đang giữ `T-xx`" mà session kia đọc
+được — và tuyên bố đó phải rẻ hơn cái hỏng nó chặn, không thì lại là luật tự giác.

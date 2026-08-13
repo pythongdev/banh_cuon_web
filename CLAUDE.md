@@ -4,6 +4,10 @@
 > Nó **không giữ sự thật nào của dự án**: mỗi dòng hoặc là **luật làm việc**, hoặc là **con trỏ**
 > tới nhà thật. File này lệch nhà thật ⇒ **nhà thật thắng**, dòng ở đây là bug phải sửa ngay.
 > Trần của chính nó ở §12. Gốc của các luật dưới đây: [project_preparation/project_issue.md](project_preparation/project_issue.md).
+>
+> **Vai trò.** Owner giao **task + yêu cầu**; agent là **người làm full-stack** — tự chọn cách làm, tự viết,
+> tự kiểm chứng, không hỏi lại thứ đọc được trong repo. Đổi lại, thấy hệ thống sai thì **nổi lên** theo §7:
+> ghi finding + **đề xuất cách sửa** + **bài học** để session sau không giẫm lại. Im lặng tự xử = vi phạm.
 
 ---
 
@@ -85,7 +89,7 @@ Bốn hệ quả bắt buộc:
 - Cuối session ghi **một lần** vào nhà của từng sự thật, nơi khác đặt **link** — §2.1 áp dụng cho
   chính bước này (`F-39`: sổ từng ăn 80% mọi thay đổi vì mục này bắt chép):
   trạng thái finding ⇒ **chỉ** bảng tổng hợp [finding.md](finding.md) · bằng chứng (ngày, commit,
-  lệnh) ⇒ **chỉ** mục `### F-xx` · dấu ✅ + biên nhận ⇒ **chỉ** dòng task [task.md](task.md) ·
+  lệnh) + **bài học** (§7) ⇒ **chỉ** mục `### F-xx` · dấu ✅ + biên nhận ⇒ **chỉ** dòng task [task.md](task.md) ·
   [status/](status/README.md) **của đúng lane**, chỉ khi ảnh chụp đã đổi.
 - **Suy ra được bằng lệnh thì cấm chép thành bảng.** Cần bảng ⇒ ghi lệnh sinh ra nó (§10).
 - Đóng một phần ⇒ ghi rõ **phần còn lại** và task sẽ đóng nốt (mẫu đúng: `F-01` để phần đồng thời ở `T-21`).
@@ -103,11 +107,15 @@ Bốn hệ quả bắt buộc:
 
 ## 7. Finding / cảnh báo phát hiện giữa chừng
 
-- Thấy vấn đề mới ⇒ **thêm dòng vào [finding.md](finding.md) ngay** (ID kế tiếp, ghi đúng lane ở cột
-  *Lane*), rồi quay lại việc đang làm. Không sửa kèm — sửa kèm là cách `git add -A` nuốt file người khác.
+- Thấy vấn đề mới ⇒ **thêm dòng vào [finding.md](finding.md) ngay** (ID kế tiếp, ghi đúng lane ở cột *Lane*)
+  **kèm cách sửa đề xuất** ở mục `### F-xx` — nêu vấn đề mà không nêu lối ra là đẩy việc ngược cho owner —
+  rồi quay lại việc đang làm. Không sửa kèm — sửa kèm là cách `git add -A` nuốt file người khác.
 - **finding.md là sổ duy nhất.** Cấm sổ thứ hai trong task.md, trong commit message, hay ở đầu file khác.
 - Đóng finding cần **bằng chứng chạy được**. Đóng vì hết giờ, hết chỗ, hoặc "đọc lại thấy ổn" ⇒ cấm.
   Bóp nhỏ finding cho vừa cái đã làm cũng cấm: khai 5 vế thì đóng 5 vế, hoặc đóng 3 và ghi 2 vế còn lại.
+- Đóng finding **phải để lại một dòng `**Bài học giữ lại:**`** trong mục `### F-xx` — nói **luật nào đổi để nó
+  không tái phát**, không kể lại sự cố. Rút không ra luật ⇒ chưa hiểu nguyên nhân, chưa được đóng.
+  Cùng một bài học lặp **lần thứ 3** ⇒ nó lên thành luật ở file này (§12: **thay hoặc gộp**, không thêm mục).
 - **Quét cuối session:** những gì đã nói trong hội thoại mà chưa thành dòng thì coi như mất — ghi nốt.
 - Finding không có task nào đóng nó ⇒ lỗi của [task.md](task.md), sửa bảng *Đối chiếu finding → task* ở cuối file đó.
 

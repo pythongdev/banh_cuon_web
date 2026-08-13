@@ -87,6 +87,7 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-60](#f-60) | 🟡 | `T-76` dời `status/03-frontend.md` + `fe/AGENTS.md` đi ⇒ **5 dòng ⛔ ở 4 file NON-CODE** + 1 dòng sống trong `finding.md` còn trỏ nhà cũ | NON-CODE | ✅ **ĐÓNG 2026-08-13** (`T-78`) | Session đọc `CLAUDE.md §1` được dẫn tới `fe/AGENTS.md` — file không còn; lối vào lane FE mất | **Nạp:** [mục F-60](#f-60) — từng dòng kèm 2 lệnh đọc lại · **Đã chốt:** lane FE **cố ý không sửa hộ** (§2.4), đúng khuôn [F-50](#f-50)/[F-52](#f-52)/[F-57](#f-57) — lần thứ tư · **Đóng đúng:** 2 lệnh ở mục dưới cùng ra `0`, trong **một** commit của `T-78` · **Bẫy:** dòng `finding.md` trong mục [F-58](#f-58) là **sử liệu**, không thuộc finding này ⇒ `make status` vẫn còn ⛔ `finding.md` sau khi đóng; đếm cả nó là rơi đúng bẫy [F-53](#f-53) |
 | [F-61](#f-61) | 🟡 | Dòng task **không khai file sẽ chạm** ⇒ §9 (≤ 3 file) chỉ kiểm được **sau** khi làm, ở bước TỰ RÀ; 6 dòng đang mở khai 2 lane mà chưa chẻ | NON-CODE | 🔓 MỞ | Không chặn task nào — làm §9 mất răng ở tầng bảng | **Nạp:** [quality/prompt_guiline.md](quality/prompt_guiline.md) · số đo 2026-08-13 ở [mục F-61](#f-61) · **Đã chốt:** vế *"task này chạm file nào"* **chưa có nhà nào** ⇒ thêm nhãn `Chạm:` không phải chép (§2.1); nhãn `Khuôn:` chỉ chuẩn hoá cái 4 dòng đã tự dùng · **Đóng đúng:** `T-80` khai 2 nhãn, lệnh đếm `·` trong `Chạm:` > 3 ra **rỗng**, **và** `git diff --stat` của một session làm sau đó là **tập con** của mẩu `Chạm:` đã khai — khai xong mà không đối chiếu là chưa đóng · **Bẫy:** backfill 48 dòng đang mở làm nhiễu phép đo `T-52` ([F-39](#f-39)) |
 | [F-62](#f-62) | 🟡 | [design/backend/02-luat.md:4](design/backend/02-luat.md#L4) khai *"03 và 04 chưa tạo (lane BE), link đặt trước"* — **sai từ `T-68`**: cả hai file đã tồn tại, link không còn là đặt trước | BE | 🔓 MỞ | Lời khai sai **không đỏ** ở `make status` (link trỏ đúng file có thật) — session BE đọc header tin là chưa có hiện trạng/yêu cầu, bỏ qua đúng 2 file gói nạp của lane mình (§1) | **Nạp:** [mục F-61](#f-61) — 1 dòng, 1 lệnh · **Đã chốt:** `T-77` phát hiện khi sửa cùng file nhưng **cố ý không sửa kèm** (§7 — sửa kèm là cách diff nuốt việc ngoài kế hoạch); nhà mới đã có từ `T-68` (`857561b`) · **Đóng đúng:** bỏ mệnh đề *"— 03 và 04 chưa tạo (lane BE), link đặt trước"*, `grep -c 'chưa tạo (lane BE)' design/backend/02-luat.md` → **`0`**, kèm `make check` EXIT=0 và đổi ngày *Cập nhật* cùng commit (§10) · **Bẫy:** đây là **lời khai sai**, không phải con trỏ gãy — `make status` không bao giờ bắt được, đừng lấy nó làm biên nhận |
+| [F-63](#f-63) | 🟡 | Cột *Finding phải đóng* của [task.md](task.md) mang **hai nghĩa ngược nhau**: mục *Cách đọc* định nghĩa là **điều kiện trước khi mở task**, nhưng 8 dòng đang mở điền chính finding mà task đó **sẽ đóng** ⇒ đọc đúng luật thì 8 task ấy không bao giờ được mở | NON-CODE | 🔓 MỞ | Không chặn ai (vì không ai đọc đúng luật) — nhưng cột này vô dụng khi dò thứ tự ưu tiên | **Nạp:** [task.md](task.md) mục *Cách đọc cột Finding* · lệnh dò + danh sách 8 dòng ở [mục F-63](#f-63) · **Đã chốt:** nghĩa đúng là **điều kiện**; vế *"task này đóng finding nào"* đã có nhà ở cột *Đầu ra* (§2.1) · **Đóng đúng:** lệnh dò ra **rỗng** (trừ `T-21` đã ghi là dương tính giả) **và** mục *Cách đọc* nói rõ điền gì khi task vừa bị chặn vừa đóng finding khác · **Bẫy:** đừng sửa định nghĩa cho khớp 8 dòng — thế là bỏ mất cổng chặn duy nhất của bảng |
 | [F-09](#f-09) | 🟢 | Múi giờ đã đúng — giữ test case `23:30 UTC` | BE | 🔓 MỞ | — | **Nạp:** test giờ mở cửa hiện có trong [be/internal](be/internal) · **Đây là finding canh gác**, không phải việc phải làm · **Đóng đúng:** chỉ khi ràng buộc hết ý nghĩa (vd bỏ MySQL khỏi Docker) · **Bẫy:** ai xoá case `23:30 UTC` (= 06:30 VN hôm sau) → quán **MỞ** thì mở lại finding, đừng sửa test cho vừa code |
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | owner | 🔓 MỞ | Trang thanh toán VietQR | **Nạp:** — **không lane nào tự đóng được**, phải chờ owner cấp 5 mẩu · **Đóng đúng:** đã nhập qua Admin › Cài đặt và trang thanh toán sinh QR **quét được bằng app ngân hàng thật** · **Bẫy:** chỉ STK chặn thật; 4 mẩu còn lại không chặn code, đừng lấy chúng làm cớ dừng việc |
 | [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | NON-CODE | ✅ ĐÓNG | — | — |
@@ -1791,6 +1792,41 @@ grep -c 'chưa tạo (lane BE)' design/backend/02-luat.md   # nay 1, đóng đú
 **Đóng đúng:** bỏ mệnh đề `— 03 và 04 chưa tạo (lane BE), link đặt trước`, giữ nguyên 3 link;
 `make check` EXIT=0; đổi ngày *Cập nhật* cùng commit (§10). **Bẫy:** đừng lấy `make status` làm
 biên nhận cho finding này — nó xanh cả trước lẫn sau.
+
+---
+
+### F-63
+**🟡 Cột *Finding phải đóng* của `task.md` mang hai nghĩa ngược nhau** *(S12, 2026-08-13)*
+
+Phát hiện khi owner hỏi *"chỉ đọc `task.md` thì làm sao biết thứ tự ưu tiên?"* — dò tới cột này
+thì nó tự mâu thuẫn. Mục *Cách đọc cột Finding* trong [task.md](task.md) định nghĩa rõ:
+
+> **Finding phải đóng** = finding phải ở trạng thái ✅ **ĐÓNG** … **trước khi bắt đầu** task.
+
+Nhưng 8 dòng đang mở điền vào đó **chính finding mà task ấy sẽ đóng**. Đọc đúng luật thì cả 8 vĩnh
+viễn không được mở: điều kiện để bắt đầu chỉ có thể thoả **sau khi** đã làm xong.
+
+```bash
+awk -F'|' '/^\| \*\*T-/ { g=$7; o=$8; list=""
+  while (match(g, /F-[0-9]+/)) { f=substr(g,RSTART,RLENGTH); g=substr(g,RSTART+RLENGTH)
+    if (index(o, f) > 0) list = list " " f }
+  if (list != "") { gsub(/^ +| +$/,"",$2); print $2 ":" list } }' task.md
+# → T-06: F-55 F-56 · T-70: F-51 · T-71: F-52 · T-72: F-53 · T-73: F-54
+#   T-80: F-61 · T-82: F-62 · T-23: F-59      (8 dòng thật)
+#   T-21: F-01 — DƯƠNG TÍNH GIẢ, ô ghi `—`, F-01 đã ✅ ĐÓNG ở T-36. Không sửa dòng này.
+```
+
+**Không phải lỗi của người điền.** Cột *Đầu ra* đã giữ vế *"task này đóng finding nào"*, nên khi một
+dòng vừa mở finding vừa đóng nó, chỗ trống duy nhất trông có vẻ hợp lý là cột này. `T-80` do chính
+session `T-79` viết ra và cũng mắc y hệt — tức cái bẫy nằm ở **khuôn**, không ở người.
+
+**Hậu quả thật:** cột này là **cổng chặn duy nhất** của bảng task. Bị dùng lẫn hai nghĩa thì không
+lệnh nào lọc được *"task nào mở được ngay bây giờ"*, và câu hỏi thứ tự ưu tiên mất một tầng lọc —
+phải quay về đọc tay từng dòng, đúng thứ [F-39](#f-39) đang cố cắt.
+
+**Đóng bằng `T-84`:** xoá phần trùng ở 8 dòng, **giữ nguyên định nghĩa**. Sửa định nghĩa cho khớp 8
+dòng là cách rẻ và sai — bảng sẽ hết cổng chặn, và [§7](CLAUDE.md) (*"finding còn 🔓 MỞ thì task
+chưa được mở"*) không còn chỗ nào thi hành.
 
 ---
 

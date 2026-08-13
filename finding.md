@@ -1824,6 +1824,12 @@ session `T-79` viết ra và cũng mắc y hệt — tức cái bẫy nằm ở 
 lệnh nào lọc được *"task nào mở được ngay bây giờ"*, và câu hỏi thứ tự ưu tiên mất một tầng lọc —
 phải quay về đọc tay từng dòng, đúng thứ [F-39](#f-39) đang cố cắt.
 
+> **Đừng nhầm danh sách này với một thứ tự ưu tiên.** Cùng ngày, owner lấy đúng 8 dòng ở trên làm
+> thứ tự làm việc và chốt thành `⚑1`…`⚑8` (`T-85`). Chúng ở đây vì **cùng một lỗi cột**, không vì
+> cùng độ gấp — thứ tự in ra là thứ tự `awk` gặp trong file. Hai lệch đã báo owner trước khi ghi:
+> `T-23` (`⚑8`) đang bị `T-04` chặn, và `T-07`/`T-08` — đường găng — **không** có trong danh sách.
+> `T-84` (dọn cột) và `T-85` (thứ tự `⚑`) là **hai việc khác nhau** dùng chung một danh sách.
+
 **Đóng bằng `T-84`:** xoá phần trùng ở 8 dòng, **giữ nguyên định nghĩa**. Sửa định nghĩa cho khớp 8
 dòng là cách rẻ và sai — bảng sẽ hết cổng chặn, và [§7](CLAUDE.md) (*"finding còn 🔓 MỞ thì task
 chưa được mở"*) không còn chỗ nào thi hành.

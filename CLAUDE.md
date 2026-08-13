@@ -143,7 +143,7 @@ Bốn hệ quả bắt buộc:
 ## 11. Điểm lùi & thay đổi ngoài ý muốn
 
 - Điểm lùi = **commit ngay trước khi sửa** (§3). Không có nó thì không được sửa file nào.
-- **Một cây làm việc = một session** (gốc: [F-42](finding.md#f-42), 6 ca đã đo). Ở bước ĐIỂM LÙI, ghim `H=$(git rev-parse HEAD)` rồi chạy **lệnh gác**:
+- **Một cây làm việc = một session** (gốc: [F-42](finding.md#f-42)). Ở bước ĐIỂM LÙI, ghim `H=$(git rev-parse HEAD)` rồi chạy **lệnh gác**:
   `lsof -a -d cwd -c claude -Fn | grep -c "^n$(git rev-parse --show-toplevel)$"` — ra **> 1** ⇒ **dừng và báo owner**, chưa sửa dòng nào.
 - Trước mỗi commit: chạy lại lệnh gác **và** `[ "$H" = "$(git rev-parse HEAD)" ]`. HEAD đã đổi ⇒ session hoặc owner khác vừa commit vào cây này ⇒ dừng, ghi finding (§7), **không** tự amend/reset (việc owner).
 - **Cấm `git add -A`.** Trước mỗi commit: đọc `git status --short` và `git diff --stat` từng dòng;

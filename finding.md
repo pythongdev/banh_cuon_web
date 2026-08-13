@@ -49,7 +49,7 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-26](#f-26) | 🟠 | `.down.sql` viết rồi nhưng **chưa từng chạy thử** | DEVOPS | 🔓 MỞ | Rollback migration | **Nạp:** [Makefile](Makefile) · [be/migrations/](be/migrations/) — 4 cặp up/down · **Đóng đúng:** `up → down -all → up → seed` chạy trọn vòng trên DB sạch, assert **8 món** · **Bẫy:** đây là thao tác của 7h sáng đang cháy, phải xanh ngay lần bấm đầu; seed hiện chỉ có menu ([F-12](#f-12)) nên đừng assert bàn |
 | [F-30](#f-30) | 🟠 | Frontend 0% — chưa có thư mục `fe/` | FE | 🔓 MỞ | Toàn bộ trải nghiệm khách | **Nạp:** [design/frontend/04-yeu-cau.md](design/frontend/04-yeu-cau.md) · [design/frontend/02-luat.md](design/frontend/02-luat.md) · [design/frontend/01-thiet-ke.md](design/frontend/01-thiet-ke.md) · **Đã chốt:** thứ tự 4 bước ở [mục F-30](#f-30); nhóm route `(shop)/menu` làm được ngay, 3 nhóm còn lại bị BE chặn · **Đóng đúng:** `npm run build` + `tsc --noEmit` xanh và trang `menu` gọi **API thật** · **Bẫy:** mock BE cho xong là cấm (§8) — type phải sinh từ [F-20](#f-20) |
 | [F-36](#f-36) | 🟠 | Bước ĐIỂM LÙI (§3) không thi hành được: §3 đòi sạch toàn repo, §11 cấm dọn hộ lane khác | NON-CODE | ✅ ĐÓNG *(vế nguyên nhân; vế kết quả đo ở `T-60`)* | — | **Nạp:** [CLAUDE.md §3](CLAUDE.md) + [§11](CLAUDE.md) — đúng 2 mục, đừng đọc cả file · **Đã chốt:** mâu thuẫn và 2 cách lách đã dùng đều mô tả sẵn ở [mục F-36](#f-36) · **Đóng đúng:** phạm vi "sạch" bám theo lane đã khai ở §1, sửa **tại chỗ không thêm dòng**, `wc -l < CLAUDE.md` ≤ 175, và 6 commit sau không session nào phải tự chế cách lách |
-| [F-42](#f-42) | 🟠 | **Nhiều session cùng ghi một cây làm việc** — không luật nào cấm, không lệnh nào bắt | NON-CODE | 🔓 MỞ | Mọi session: điểm lùi (§3) và `git add` từng đường dẫn (§11) đều mất tác dụng | **Nạp:** [CLAUDE.md §6](CLAUDE.md) + [§11](CLAUDE.md) — đúng 2 mục · các ca đã đo ở [mục F-42](#f-42) (đếm: `grep -c '^> \*\*Ca thứ' finding.md`) · **Đã chốt:** đây là **nguyên nhân** của `F-35` và của tỉ lệ sổ/code, không phải hệ quả — chẩn đoán ở [project_issue.md](project_preparation/project_issue.md) `P-14` · **Đóng đúng:** một luật thi hành được (một session một cây, **hoặc** worktree riêng mỗi lane) **và** một lệnh phát hiện được vi phạm; rồi 10 commit liên tiếp không ca nào tái diễn · **Bẫy:** luật tự giác không đóng được finding này — chính §6/§11 đã cấm sẵn mà 3 ca vẫn xảy ra |
+| [F-42](#f-42) | 🟠 | **Nhiều session cùng ghi một cây làm việc** — ~~không luật nào cấm, không lệnh nào bắt~~ luật + lệnh gác đã có (`T-57`), còn cửa sổ quan sát | NON-CODE | 🔓 MỞ | Mọi session: điểm lùi (§3) và `git add` từng đường dẫn (§11) đều mất tác dụng | **Nạp:** [CLAUDE.md §6](CLAUDE.md) + [§11](CLAUDE.md) — đúng 2 mục · các ca đã đo ở [mục F-42](#f-42) (đếm: `grep -c '^> \*\*Ca thứ' finding.md`) · **Đã chốt:** đây là **nguyên nhân** của `F-35` và của tỉ lệ sổ/code, không phải hệ quả — chẩn đoán ở [project_issue.md](project_preparation/project_issue.md) `P-14` · **Đóng đúng:** ~~một luật thi hành được **và** một lệnh phát hiện vi phạm~~ **xong `T-57` 2026-08-13** (chọn *một cây một session*, bác worktree — lý do + biên nhận ở [mục F-42](#f-42)); còn **2 vế**: 10 commit liên tiếp gác xanh, và mệnh đề miễn trừ khi gác đỏ triền miên · **Bẫy:** luật tự giác không đóng được finding này — chính §6/§11 đã cấm sẵn mà các ca vẫn xảy ra |
 | [F-39](#f-39) | 🟠 | §4 bắt chép **một** sự thật vào 4–7 nơi, mâu thuẫn §2.1 — sổ ăn 80% mọi thay đổi | NON-CODE | ✅ ĐÓNG | — | — |
 | [F-10](#f-10) | 🟡 | Ba phiên bản `open_key` khác nhau ở ba tài liệu | NON-CODE | ✅ ĐÓNG | — | — |
 | [F-11](#f-11) | 🟡 | Index đề xuất trong `design/data_base/02-luat.md` lệch index thực tế | NON-CODE | 🔓 MỞ | — | **Nạp:** [02-luat](design/data_base/02-luat.md) · `SHOW INDEX FROM <bảng>` trên DB đang chạy · **Đóng đúng:** mỗi index trong tài liệu khớp migration thật, **hoặc** bị thay bằng lệnh đọc ra index · **Bẫy:** danh sách chép tay hỏng ngay ở migration sau (§10) |
@@ -812,6 +812,43 @@ thì thấy ngay: một cây một session, hoặc `git worktree` riêng mỗi l
 > Vế này khoá chặt chẩn đoán: `git worktree` riêng mỗi lane **cũng không đủ**, vì đây là owner thao
 > tác thẳng trên cây chính. Cái đóng được finding là **luật về ai được `git add`/`commit` trên cây
 > nào**, cộng một lệnh phát hiện — chứ không phải chia thêm cây.
+
+**Cơ chế đã chốt — `T-57`, 2026-08-13, commit `dce3b94`.** Chọn **một cây một session**, bác
+`git worktree` riêng mỗi lane vì worktree chỉ phủ ca 1–3: ca 4 và ca 5 hỏng ở *nội dung file* và
+cùng lane, ca 6 là owner thao tác thẳng trên cây chính — cả ba đi lọt qua việc chia cây. Worktree
+còn tự đẻ n bản `task.md`/`finding.md` song song, tức vi phạm [CLAUDE.md §2](CLAUDE.md) để đóng
+finding này. Luật + 2 phép đo tức thời nằm ở [CLAUDE.md §11](CLAUDE.md), con trỏ ở ô ĐIỂM LÙI của §3:
+
+```bash
+lsof -a -d cwd -c claude -Fn | grep -c "^n$(git rev-parse --show-toplevel)$"   # > 1 ⇒ session khác cùng cây
+H=$(git rev-parse HEAD); ... ; [ "$H" = "$(git rev-parse HEAD)" ]              # sai ⇒ ai đó đã commit chen vào
+```
+
+Ca dựng sẵn (cây riêng, 2 tiến trình tên `claude` cùng `cwd`) chạy đủ 4 mốc — **0 session → `0` xanh ·
+2 session → `2` đỏ · HEAD `31b5d23`→`264eb0a` đỏ · 2 session thoát → `0` xanh**; mốc A và D là vế
+chứng minh lệnh không đỏ-mọi-lúc. Kịch bản dựng ca: `scratchpad/ca-dung-san.sh` (bản sao `/bin/sleep`
+đặt tên `claude` phải `codesign -f -s -`, không thì macOS `SIGKILL`, `exit=137`).
+
+> **Ca thứ 8, đo được (2026-08-13, `T-57`) — lần đầu bắt bằng *lệnh*, không bằng mắt.** Chính session
+> viết cơ chế chạy nó lên cây thật: lệnh gác ra **6** (5 session VS Code cùng `ppid 1138`), rồi ra **3**
+> sau khi owner đóng bớt — đỏ cả hai lần. Chốt HEAD cũng đỏ: ghim `93c0f47` lúc ĐIỂM LÙI, trước commit
+> đã là `4fd04e7` — **3 commit của session NON-CODE khác** (`c04f547` `T-83`, `36ccb1d` mở F-63+T-84,
+> `4fd04e7` `T-85`) rơi vào giữa, chạm đúng `task.md` + `finding.md`, tức đúng 2 file session này sắp ghi.
+> Khác mọi ca trước: chúng đều phải suy ngược từ commit **sau khi** hỏng; ca này đỏ **trước** khi
+> session kịp ghi đè ai. `CLAUDE.md` không bị chạm nên deliverable commit sạch (`dce3b94`).
+>
+> **Nhãn ca trong mục này lệch 1** — hai khối cùng ghi *"Ca thứ 5"* (`T-79` và `T-63`), nên ca mới
+> là thứ **8** chứ không phải 7; giữ nguyên nhãn cũ (§7 — không sửa kèm). Đếm cho đúng:
+> `grep -c '^> \*\*Ca thứ' finding.md` **cộng 3** ca đầu nằm ở danh sách đánh số phía trên.
+
+**Còn nợ 2 vế, `F-42` giữ 🔓 MỞ** (§7 — không bóp finding cho vừa cái đã làm):
+
+1. **Cửa sổ quan sát 10 commit liên tiếp không ca nào tái diễn** — chưa bắt đầu được, vì lệnh gác
+   *đang đỏ* (3 session). Đếm từ commit đầu tiên có gác xanh, không phải từ `dce3b94`.
+2. **Luật đang không có lối thoát cho ca gác đỏ triền miên.** Owner chạy nhiều cửa sổ VS Code thì
+   §11 chặn mọi commit; `T-57` đã commit `dce3b94` và ghi sổ **dưới lệnh cho phép của owner** khi gác
+   đỏ — tức lần áp dụng đầu tiên đã phải miễn trừ bằng miệng, đúng dạng "luật tự giác" mà finding này
+   nói không đóng được gì. Chốt mệnh đề miễn trừ (hoặc bỏ hẳn) trước khi tính vế 1.
 
 ### F-43
 

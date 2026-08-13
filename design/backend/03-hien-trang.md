@@ -1,6 +1,6 @@
 # 03 — Hiện trạng Backend (Go + Gin)
 
-> Cập nhật **2026-08-12** · Lane sở hữu: **BE** · Dời từ `status/02-backend.md` (`git log --follow`).
+> Cập nhật **2026-08-13** · Lane sở hữu: **BE** · Dời từ `status/02-backend.md` (`git log --follow`).
 > Nguồn sự thật: [be/](../../be/) — **code thắng file này khi lệch** ([CLAUDE.md §2](../../CLAUDE.md)).
 > Sự thật BE khác: [thiết kế](01-thiet-ke.md) · [luật](02-luat.md) · [yêu cầu khi làm việc](04-yeu-cau.md).
 > **Không ghi số ở đây** — phiên bản stack, số file, số hàm test đều derive được: `be/go.mod` là nhà,
@@ -108,7 +108,7 @@ Lint đã bật từ 2026-08-11 ([T-03](../../task.md), đóng [F-24](../../find
 | **Rate limit + `request_id` trong log** | [02-luat.md](02-luat.md) yêu cầu; logger hiện là plaintext, chưa có `request_id` |
 | **Gửi Telegram khi có đơn ship** | `TELEGRAM_BOT_TOKEN` đã có trong config, chưa có code gửi |
 | **Test đồng thời (concurrency)** | Ràng buộc "1 phiên mở/bàn" đã có ở DB — cần test 2 goroutine cùng mở phiên để chứng minh nó chặn thật |
-| **OpenAPI spec** | [quality/03-frontend.md](../../quality/03-frontend.md) muốn sinh type FE từ đây |
+| **OpenAPI spec** | [design/frontend/02-luat.md](../frontend/02-luat.md) muốn sinh type FE từ đây |
 
 ## Việc tiếp theo
 

@@ -1,6 +1,6 @@
 # 02 — Luật Backend (Go + Gin + sqlc)
 
-> Cập nhật **2026-08-12** · Lane sở hữu: **BE** · Dời từ `quality/02-backend.md` (`git log --follow`).
+> Cập nhật **2026-08-13** · Lane sở hữu: **BE** · Dời từ `quality/02-backend.md` (`git log --follow`).
 > Sự thật BE khác: [thiết kế](01-thiet-ke.md) · [hiện trạng](03-hien-trang.md) · [yêu cầu khi làm việc](04-yeu-cau.md) — 03 và 04 chưa tạo (lane BE), link đặt trước.
 > Ngoài thư mục này: [design/data_base/02-luat.md](../data_base/02-luat.md) · [quality/04-devops.md](../../quality/04-devops.md)
 
@@ -259,7 +259,7 @@ FE và BE lệch nhau là lỗi tích hợp phổ biến nhất. Chống bằng 
 ```
 be/api/openapi.yaml   ← nguồn sự thật
    ├─→ BE: test kiểm tra response khớp schema
-   └─→ FE: sinh TypeScript types (xem 03-frontend.md)
+   └─→ FE: sinh TypeScript types (xem ../frontend/02-luat.md)
 ```
 
 Viết tay `openapi.yaml` (nhanh hơn `swaggo` cho ~25 endpoint) và đặt quy tắc:

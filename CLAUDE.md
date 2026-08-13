@@ -69,7 +69,7 @@ Bốn hệ quả bắt buộc:
 | ĐỊNH TUYẾN | §1 — khai lane + gói nạp + biên nhận ngay dòng đầu |
 | ĐỊNH VỊ | **Một task tại một thời điểm**, lấy ở khối đầu [task.md](task.md) (`sed -n '/^## Task tiếp theo/,/^---/p' task.md`) — không mở task thứ hai "cho tiện", không chép mã task / ngày / dấu ✅ sang file khác (§2.1) |
 | PLAN | Nói ra: chạm **file nào** (phải thuộc lane đã khai) + **đầu ra kiểm chứng được** là lệnh gì |
-| ĐIỂM LÙI | **Lệnh gác §11 xanh** rồi sạch **ở đường dẫn lane này sở hữu** (§1), không phải toàn repo: `git status --short -- <đường dẫn của lane>` rỗng, rồi **commit** trước khi sửa dòng đầu tiên. File bẩn của lane khác **để nguyên** — không commit hộ, không restore hộ (§11); chúng không chặn lane này |
+| ĐIỂM LÙI | **Ghim `H` + `S`, đếm session (§11)** — > 1 là cảnh báo, không chặn. Sạch **ở đường dẫn lane này sở hữu** (§1), không phải toàn repo: `git status --short -- <đường dẫn của lane>` rỗng, rồi **commit**. File bẩn của lane khác **để nguyên** — không commit hộ, không restore hộ (§11); chúng không chặn lane này |
 | LÀM | Chỉ chạm đúng các file đã khai ở PLAN |
 | TỰ RÀ | `git diff --stat` — file lạ hoặc file ngoài lane ⇒ bỏ ra, không "tiện tay sửa luôn" |
 | KIỂM CHỨNG | Biên nhận của lane (§1) xanh **và** lệnh ở cột *Đầu ra kiểm chứng được* của dòng task chạy thật. Sửa lỗi ⇒ test phải **đỏ trên code cũ**, xanh trên code mới, dán cả hai output |
@@ -143,9 +143,10 @@ Bốn hệ quả bắt buộc:
 ## 11. Điểm lùi & thay đổi ngoài ý muốn
 
 - Điểm lùi = **commit ngay trước khi sửa** (§3). Không có nó thì không được sửa file nào.
-- **Một cây làm việc = một session** (gốc: [F-42](finding.md#f-42)). Ở bước ĐIỂM LÙI, ghim `H=$(git rev-parse HEAD)` rồi chạy **lệnh gác**:
-  `lsof -a -d cwd -c claude -Fn | grep -c "^n$(git rev-parse --show-toplevel)$"` — ra **> 1** ⇒ **dừng và báo owner**, chưa sửa dòng nào.
-- Trước mỗi commit: chạy lại lệnh gác **và** `[ "$H" = "$(git rev-parse HEAD)" ]`. HEAD đã đổi ⇒ session hoặc owner khác vừa commit vào cây này ⇒ dừng, ghi finding (§7), **không** tự amend/reset (việc owner).
+- **Một cây làm việc = một session** (gốc: [F-42](finding.md#f-42)). Ở bước ĐIỂM LÙI ghim hai mốc: `H=$(git rev-parse HEAD)` và `S=$(git status --short)`.
+  **Đếm session** — `lsof -a -d cwd -c claude -Fn | grep -c "^n$(git rev-parse --show-toplevel)$"` ra **> 1** là **cảnh báo, không phải lệnh dừng** (nó đếm cả cửa sổ nhàn rỗi): báo owner con số, commit hẹp lại, và chạy phép đo va chạm dưới đây trước **mỗi** commit.
+- **Chỉ va chạm đo được mới dừng** — không có miễn trừ bằng miệng, vì lời nói không để lại dấu nào đếm được. Trước mỗi commit: `[ "$H" = "$(git rev-parse HEAD)" ]` sai, **hoặc** `git status --short` mọc dòng session này không tạo ra (so với `S`) ⇒ dừng, báo owner,
+  **ghi đúng 1 dòng `> **Ca thứ N`** vào [mục F-42](finding.md#f-42) (đếm: `grep -c '^> \*\*Ca thứ' finding.md`); **không** tự amend/reset (việc owner).
 - **Cấm `git add -A`.** Trước mỗi commit: đọc `git status --short` và `git diff --stat` từng dòng;
   file lạ hoặc file ngoài lane ⇒ **đừng stage nó**, và **đừng `git restore`** — đó là việc chưa commit của lane khác.
 - Thuộc **owner**, agent không tự chạy: `git reset --hard` · xoá branch · `push --force` ·

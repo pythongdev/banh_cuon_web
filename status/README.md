@@ -1,6 +1,6 @@
 # Trạng thái hiện tại — Bánh cuốn Bà Thanh Cao Bằng
 
-> Cập nhật: **2026-08-12**. File này **không giữ con số nào**.
+> Cập nhật: **2026-08-13**. File này **không giữ con số nào**.
 > Số đo sống ở một chỗ duy nhất — chạy nó:
 >
 > ```bash
@@ -31,14 +31,14 @@ còn tự bắt hai lỗi mà trước đây không lệnh nào bắt:
 
 `make status` trả lời *"đang có bao nhiêu"*. Bốn file dưới đây trả lời **cái mà không lệnh
 nào đếm được**: vì sao chỗ này làm thế, cái gì đang chặn cái gì, và cái đã có thì tốt/xấu ở đâu.
-Ba file ở đây, riêng **DB đã dời** sang `design/data_base/` (2026-08-12) để bốn sự thật DB —
-thiết kế, luật, hiện trạng, yêu cầu — ở chung một nhà.
+Các file ở đây, riêng **DB và FE đã dời** sang `design/data_base/` và `design/frontend/`
+(2026-08-12) để bốn sự thật của mỗi lane — thiết kế, luật, hiện trạng, yêu cầu — ở chung một nhà.
 
 | File | Lane sở hữu | Giữ phần không derive được |
 |------|-------------|----------------------------|
 | **↗ [design/data_base/03-hien-trang.md](../design/data_base/03-hien-trang.md)** | DB | Mỗi ràng buộc ở tầng DB **chặn được sai lầm nào** — `open_key`, `chk_order_dinein`, `chk_pay_target` |
 | [02-backend.md](02-backend.md) | BE | Ranh giới tầng `handler → store → menu`, các ca khó `CalcItemPrice` đã xử đúng, và **thứ tự mở khoá** của phần chưa có |
-| [03-frontend.md](03-frontend.md) | FE | 4 nhóm route và **nhóm nào đang bị backend chặn** — chỉ `(shop)/` bắt đầu được ngay |
+| **↗ [design/frontend/03-hien-trang.md](../design/frontend/03-hien-trang.md)** | FE | 4 nhóm route và **nhóm nào đang bị backend chặn** — chỉ `(shop)/` bắt đầu được ngay |
 | [04-devops.md](04-devops.md) | DEVOPS | Ràng buộc vận hành: 1 instance vì SSE in-memory, cấm deploy giờ bán 06:00–11:00 |
 
 Theo [CLAUDE.md §8](../CLAUDE.md), **lane nào sửa file của lane đó** — không ghi hộ nhau,

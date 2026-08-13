@@ -218,7 +218,7 @@ nổ combo · sinh QR bàn · SSE trạm · middleware. Luật BE cũng đã v�
 **Đã dời sang [design/frontend/01-thiet-ke.md](design/frontend/01-thiet-ke.md)** (2026-08-12).
 Mục 4.1–4.5 giữ nguyên đánh số ở đó: khởi tạo · cấu trúc route · nguyên tắc giao diện theo từng
 loại người dùng · giỏ hàng Zustand · SEO. Luật FE cũng đã về cùng thư mục —
-[design/frontend/02-luat.md](design/frontend/02-luat.md); hiện trạng vẫn ở [status/03-frontend.md](status/03-frontend.md).
+[design/frontend/02-luat.md](design/frontend/02-luat.md); hiện trạng ở [design/frontend/03-hien-trang.md](design/frontend/03-hien-trang.md).
 
 ---
 

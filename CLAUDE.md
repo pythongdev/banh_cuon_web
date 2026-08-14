@@ -1,6 +1,6 @@
 # CLAUDE.md — luật + con trỏ
 
-> Cập nhật **2026-08-13**. **File này là bản đồ, không phải lãnh thổ.**
+> Cập nhật **2026-08-14**. **File này là bản đồ, không phải lãnh thổ.**
 > Nó **không giữ sự thật nào của dự án**: mỗi dòng hoặc là **luật làm việc**, hoặc là **con trỏ**
 > tới nhà thật. File này lệch nhà thật ⇒ **nhà thật thắng**, dòng ở đây là bug phải sửa ngay.
 > Trần của chính nó ở §12. Gốc của các luật dưới đây: [project_preparation/project_issue.md](project_preparation/project_issue.md).
@@ -107,17 +107,17 @@ Bốn hệ quả bắt buộc:
 
 ## 7. Finding / cảnh báo phát hiện giữa chừng
 
-- Thấy vấn đề mới ⇒ **thêm dòng vào [finding.md](finding.md) ngay** (ID kế tiếp, ghi đúng lane ở cột *Lane*)
-  **kèm cách sửa đề xuất** ở mục `### F-xx` — nêu vấn đề mà không nêu lối ra là đẩy việc ngược cho owner —
-  rồi quay lại việc đang làm. Không sửa kèm — sửa kèm là cách `git add -A` nuốt file người khác.
-- **finding.md là sổ duy nhất.** Cấm sổ thứ hai trong task.md, trong commit message, hay ở đầu file khác.
-- Đóng finding cần **bằng chứng chạy được**. Đóng vì hết giờ, hết chỗ, hoặc "đọc lại thấy ổn" ⇒ cấm.
-  Bóp nhỏ finding cho vừa cái đã làm cũng cấm: khai 5 vế thì đóng 5 vế, hoặc đóng 3 và ghi 2 vế còn lại.
-- Đóng finding **phải để lại một dòng `**Bài học giữ lại:**`** trong mục `### F-xx` — nói **luật nào đổi để nó
-  không tái phát**, không kể lại sự cố. Rút không ra luật ⇒ chưa hiểu nguyên nhân, chưa được đóng.
-  Cùng một bài học lặp **lần thứ 3** ⇒ nó lên thành luật ở file này (§12: **thay hoặc gộp**, không thêm mục).
-- **Quét cuối session:** những gì đã nói trong hội thoại mà chưa thành dòng thì coi như mất — ghi nốt.
-- Finding không có task nào đóng nó ⇒ lỗi của [task.md](task.md), sửa bảng *Đối chiếu finding → task* ở cuối file đó.
+- **Finding hay task? Một phép thử, hỏi trước khi viết dòng nào:** chạy hết kế hoạch đang viết ([step.md](step.md) + [task.md](task.md)) **y như nó viết** — dòng này còn không?
+  **Còn** ⇒ **finding**: đang có cái **sai ngay bây giờ** (hai nguồn lệch nhau, code khác thiết kế, luật tự mâu thuẫn) mà kế hoạch không nói tới nên không tự mất đi.
+  **Mất** ⇒ **task**: **việc chưa tới lượt xây**, không phải lỗi. Câu mở đầu bằng *"chưa có X"* gần như luôn là task — nhà của nó là [task.md](task.md) + [step.md](step.md) (`F-65`).
+- **Hai sổ đo hai đại lượng khác nhau:** finding đo **đúng/sai**, đóng khi mệnh đề sai hết đúng và có lệnh chứng minh; task đo **xong/chưa**, đóng bằng biên nhận lane (§4).
+  Một finding đẻ ra nhiều task được; task **không bao giờ** nằm trong sổ finding, và **finding.md là sổ duy nhất** — cấm sổ thứ hai trong task.md, commit message, hay đầu file khác.
+- Thấy vấn đề mới ⇒ **thêm dòng vào [finding.md](finding.md) ngay** (ID kế tiếp, ghi đúng lane ở cột *Lane*) **kèm cách sửa đề xuất** ở mục `### F-xx` —
+  nêu vấn đề mà không nêu lối ra là đẩy việc ngược cho owner — rồi quay lại việc đang làm. Không sửa kèm — sửa kèm là cách `git add -A` nuốt file người khác.
+- Đóng finding cần **bằng chứng chạy được**; đóng vì hết giờ, hết chỗ, hoặc "đọc lại thấy ổn" ⇒ cấm. Bóp nhỏ finding cho vừa cái đã làm cũng cấm: khai 5 vế thì đóng 5 vế, hoặc đóng 3 và ghi 2 vế còn lại.
+- Đóng finding **phải để lại một dòng `**Bài học giữ lại:**`** trong mục `### F-xx` — nói **luật nào đổi để nó không tái phát**, không kể lại sự cố.
+  Rút không ra luật ⇒ chưa hiểu nguyên nhân, chưa được đóng. Cùng một bài học lặp **lần thứ 3** ⇒ nó lên thành luật ở file này (§12: **thay hoặc gộp**, không thêm mục).
+- **Quét cuối session:** đã nói trong hội thoại mà chưa thành dòng thì coi như mất — ghi nốt. Finding không task nào đóng ⇒ lỗi của [task.md](task.md), sửa mục *Đối chiếu finding → task* ở cuối file đó.
 
 ## 8. Kỷ luật giữa các lane
 
@@ -134,7 +134,7 @@ Bốn hệ quả bắt buộc:
 
 ## 9. Kích cỡ một task
 
-- Một task = **1 lane · ≤ 3 file · 1 đầu ra kiểm chứng được · vừa một session**.
+- Một task = **1 lane · ≤ 3 file · 1 đầu ra kiểm chứng được · vừa một session**. Đây có phải task không, hay là finding? Phép thử ở **§7**, hỏi trước khi thêm dòng.
 - Vượt bất kỳ vế nào ⇒ **chẻ trước khi làm**, đánh số mới trong [task.md](task.md) (mẫu: `T-36` tách khỏi `T-21`).
 - Task giấy tờ (chốt thiết kế) vẫn phải có đầu ra kiểm chứng được: **viết vào file nào, mục nào** —
   không có thì nó là ý kiến, không phải task.

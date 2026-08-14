@@ -1,11 +1,16 @@
 # Finding — tổng hợp toàn bộ phát hiện qua các session
 
-> Cập nhật **2026-08-13**. Gom mọi phát hiện từ 5 session làm việc trên repo này về **một chỗ có ID cố định**,
+> Cập nhật **2026-08-14**. Gom mọi phát hiện từ 5 session làm việc trên repo này về **một chỗ có ID cố định**,
 > để [task.md](task.md) và các tài liệu khác trỏ tới bằng mã (`F-01`, `F-12`…) thay vì mô tả lại.
 >
 > Nguồn: [project_preparation/](project_preparation/00-scope.md) · [quality/](quality/README.md) · [status/](status/README.md) · và một lượt đối chiếu **tài liệu ↔ code thật** chạy hôm nay.
 
 ## Quy ước
+
+**Cái gì được vào sổ này.** Phép thử *finding hay task* ở [CLAUDE.md §7](CLAUDE.md) — sổ này chỉ nhận thứ
+**đang sai ngay bây giờ**; *"chưa có X"* là việc chưa tới lượt, nhà của nó là [task.md](task.md) + [step.md](step.md).
+Số dòng hiện đang sai nhà đếm bằng lệnh ghim ở [mục F-65](#f-65); phân loại chúng là `T-90`, dời đi là `T-91`.
+**Một dòng chỉ được gỡ khỏi bảng khi đã có mã task nhận nó** — gỡ trước là mất việc, không phải dọn sổ.
 
 | Mức | Nghĩa |
 |---|---|
@@ -92,7 +97,8 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-09](#f-09) | 🟢 | Múi giờ đã đúng — giữ test case `23:30 UTC` | BE | 🔓 MỞ | — | **Nạp:** test giờ mở cửa hiện có trong [be/internal](be/internal) · **Đây là finding canh gác**, không phải việc phải làm · **Đóng đúng:** chỉ khi ràng buộc hết ý nghĩa (vd bỏ MySQL khỏi Docker) · **Bẫy:** ai xoá case `23:30 UTC` (= 06:30 VN hôm sau) → quán **MỞ** thì mở lại finding, đừng sửa test cho vừa code |
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | owner | 🔓 MỞ | Trang thanh toán VietQR | **Nạp:** — **không lane nào tự đóng được**, phải chờ owner cấp 5 mẩu · **Đóng đúng:** đã nhập qua Admin › Cài đặt và trang thanh toán sinh QR **quét được bằng app ngân hàng thật** · **Bẫy:** chỉ STK chặn thật; 4 mẩu còn lại không chặn code, đừng lấy chúng làm cớ dừng việc |
 | [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | NON-CODE | ✅ ĐÓNG | — | — |
-| [F-65](#f-65) | 🟡 | Sổ này gánh **hai việc**: ~23/64 dòng là *"chưa có X"* — nợ xây dựng, không phải lỗi ⇒ không bao giờ đóng được, kéo cột MỞ lên 43 và làm sổ mất khả năng báo động | NON-CODE | 🔓 MỞ | Đọc đúng mức khẩn của sổ | **Nạp:** [quality/06-lich-su-du-an.md §3.1](quality/06-lich-su-du-an.md) (phân loại + lệnh đếm) · [task.md](task.md) · **Đóng đúng:** mỗi dòng `nợ` đã có dòng task tương ứng và bị gỡ khỏi bảng này, lệnh đếm ở [mục F-65](#f-65) giảm về ≤ 5 · **Bẫy:** đừng xoá dòng khi chưa có task nhận — làm thế là mất việc, không phải dọn sổ |
+| [F-65](#f-65) | 🟡 | Sổ này gánh **hai việc**: ~23/64 dòng là *"chưa có X"* — nợ xây dựng, không phải lỗi ⇒ không bao giờ đóng được, kéo cột MỞ lên 43 và làm sổ mất khả năng báo động | NON-CODE | 🔓 MỞ *(vế định nghĩa ✅ 2026-08-14, `T-89`)* | Đọc đúng mức khẩn của sổ | **Nạp:** [quality/06-lich-su-du-an.md §3.1](quality/06-lich-su-du-an.md) (phân loại + lệnh đếm) · [CLAUDE.md §7](CLAUDE.md) (phép thử) · **Đóng đúng:** mỗi dòng `nợ` đã có dòng task tương ứng và bị gỡ khỏi bảng này, lệnh đếm ở [mục F-65](#f-65) giảm về ≤ 5 · **Bẫy:** đừng xoá dòng khi chưa có task nhận — làm thế là mất việc, không phải dọn sổ |
+| [F-66](#f-66) | 🟡 | Trần *mỗi mục ≤ 14 dòng* của [§12](CLAUDE.md) **chưa từng đúng với chính CLAUDE.md** — §1/§2/§3/§4 vượt từ trước `T-89`, và không target nào của [Makefile](Makefile) đo nó | NON-CODE | 🔓 MỞ | Không chặn code; chặn việc tin §12 khi sửa CLAUDE.md | **Nạp:** [CLAUDE.md §12](CLAUDE.md) · [mục F-66](#f-66) (lệnh `awk` + 2 vế) · **Đã chốt:** không nâng trần cho hết đỏ — chọn giữa *(a) trần áp cho văn xuôi, bảng đếm riêng* và *(b) chẻ §1/§2*, ưu tiên (a) · **Đóng đúng:** lệnh gác nằm trong [Makefile](Makefile) chạy EXIT=0, **không** phải một lượt `awk` chạy tay ([F-41](#f-41)) · **Bẫy:** đo bằng tay rồi đóng = tái phát đúng vế thứ hai |
 
 **Hai cột dành cho session mới, đọc một dòng là đủ bắt tay vào việc** — cùng bộ nhãn với
 [task.md](task.md) để hai sổ đọc giống nhau:
@@ -2037,12 +2043,50 @@ Nhóm thứ hai cùng bệnh nhưng khác nguyên nhân, ghi ở [quality/06 §3
 7 dòng (`F-13` `F-40` `F-34` `F-11` `F-55` `F-62` `F-54`) đều sinh ra vì tài liệu **ghi con số/phiên bản
 thay vì ghi lệnh sinh ra chúng** — đúng thứ §10 đã cấm, nhưng §10 không có lệnh nào cưỡng chế.
 
-**Cách sửa đề xuất:** thêm cột *Loại* vào bảng tổng hợp với hai giá trị `lỗi` / `nợ`. Mỗi dòng `nợ` phải
-có một dòng task nhận nó **trước khi** bị gỡ khỏi bảng, và để lại con trỏ tới mã task. Việc này thuộc
-lane NON-CODE, chẻ theo §9 vì đụng cả `finding.md` lẫn `task.md`.
+**Cách sửa — vế 1 đã làm 2026-08-14 (`T-89`):** nguyên nhân gốc là **không có định nghĩa nào phân biệt hai sổ**,
+nên chỉ đánh nhãn thì lần sau lại lẫn. Phép thử đã vào [CLAUDE.md §7](CLAUDE.md): *chạy hết kế hoạch y như nó
+viết thì dòng này còn không? Còn ⇒ finding · Mất ⇒ task*. Bỏ hướng "thêm cột *Loại*" — cột đó chỉ dán nhãn cho
+thứ **sai nhà**, giữ nó lại trong sổ thêm một vòng nữa; nhãn đúng của nhóm `nợ` là **một dòng trong task.md**.
+
+**Còn nợ:** `T-90` chạy phép thử trên từng dòng đang mở, ghi danh sách `nợ` vào chính mục này · `T-91` dời
+chúng sang [task.md](task.md), mỗi dòng gỡ đi phải có mã task nhận, để lại con trỏ. Lane NON-CODE, chẻ theo §9.
 
 **Đóng đúng:** lệnh đếm ở trên ra ≤ 5, **và** bảng *Đối chiếu finding → task* ở cuối [task.md](task.md)
 không còn dòng nào trỏ tới finding đã gỡ.
 
 **Bẫy:** gỡ dòng khi chưa có task nhận = mất việc, không phải dọn sổ. Và đừng hạ mức 🔴/🟠 của nhóm `nợ`
 cho "sổ đỡ đỏ" — mức đo hậu quả khi chạy thật, không đo việc đã tới lượt hay chưa.
+
+---
+
+### F-66
+
+**🟡 Trần "mỗi mục ≤ 14 dòng" ([§12](CLAUDE.md)) chưa từng đúng với chính CLAUDE.md — 4 mục đầu vượt, không
+lệnh nào đo** *(lộ ra khi `T-89` chạy biên nhận trần cho §7, 2026-08-14)*
+
+```sh
+awk '/^## /{if(n)print h" = "n; h=$0; n=0}{if(h)n++}END{print h" = "n}' CLAUDE.md | awk -F' = ' '$2>14'
+```
+
+Ra **4** dòng: §1 = 26 · §2 = 25 · §3 = 17 · §4 = 15 (số đếm gồm cả dòng trắng ngăn mục). Chạy lệnh trên
+`git show HEAD:CLAUDE.md` ra **đúng 4 dòng đó** ⇒ không phải `T-89` làm hỏng, nó vượt từ trước.
+
+Hai vế sai, và vế thứ hai mới là vế đắt:
+
+- **Luật sai với chính file nó cai quản.** §12 là trần duy nhất chặn CLAUDE.md phình ra, mà 4/12 mục đã vượt.
+  Session nào tin trần này khi sửa §1/§2 sẽ thấy mình "đã vượt sẵn" và bỏ luôn ý định giữ ngắn.
+- **Trần chỉ được đo khi có người nhớ ra.** `T-86`, `T-88`, `T-89` đều tự chạy `awk` bằng tay và chỉ đo **mục
+  mình chạm**; không target nào của [Makefile](Makefile) đo. Đây đúng khuôn [quality/06 §3.5](quality/06-lich-su-du-an.md):
+  luật viết ra nhưng không có lệnh cưỡng chế thì hỏng âm thầm.
+
+**Cách sửa đề xuất:** chọn **một** rồi làm cho lệnh và chữ khớp nhau — (a) sửa §12 nói rõ trần **14 dòng văn
+xuôi**, bảng đếm riêng (§1/§2 gần như toàn bảng), hoặc (b) giữ trần và chẻ §1/§2 sang file lane. Ưu tiên (a):
+bảng ở §1/§2 là *một sự thật một dòng*, chẻ ra là đẻ nhà thứ hai (§2.1). Sau đó thêm target `check-docs` đo
+`wc -l` + trần mục + `length>400` để §12 có lệnh gác thay vì trông vào trí nhớ.
+
+**Đóng đúng:** `make check-docs` (hoặc lệnh tương đương ghim trong [Makefile](Makefile)) chạy ra EXIT=0 trên
+CLAUDE.md hiện tại, **và** lệnh `awk` ở trên ra rỗng theo đúng nghĩa mà §12 vừa chốt lại.
+
+**Bẫy:** đừng nâng trần lên 26 cho "hết đỏ" — trần 14 là thứ giữ file này đọc được trong một màn hình; nâng
+trần là bỏ luật chứ không phải sửa luật. Và đừng đóng bằng một lượt `awk` chạy tay: chính việc *chỉ đo khi
+nhớ ra* là vế thứ hai của finding này ([F-41](#f-41): biên nhận kiểu allowlist).

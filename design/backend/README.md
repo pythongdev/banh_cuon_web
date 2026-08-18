@@ -1,6 +1,6 @@
 # Backend — luật phân định trong lane BE
 
-> Cập nhật **2026-08-14** · Lane sở hữu: **BE** ([CLAUDE.md §1](../../CLAUDE.md)).
+> Cập nhật **2026-08-18** · Lane sở hữu: **BE** ([CLAUDE.md §1](../../CLAUDE.md)).
 > **File này không giữ sự thật nào về backend** — sự thật nằm ở bốn file `01`–`04` cạnh đây, và
 > **lệch ⇒ code trong [be/](../../be/) thắng** ([CLAUDE.md §2](../../CLAUDE.md)).
 > Nó giữ đúng một thứ chưa có nhà ở đâu khác: **một câu mới thì viết vào file nào trong bốn file
@@ -21,8 +21,8 @@ Bốn câu hỏi, hỏi **theo thứ tự**, dừng ở câu đầu tiên trả 
 Hai câu cùng "có" ⇒ câu văn đang trộn hai sự thật: **chẻ ra**, đừng chép vào cả hai
 ([§2.1](../../CLAUDE.md)). Không câu nào "có" ⇒ nó không phải sự thật của lane này — xem mục 2.
 
-Ranh giới hay bị nhầm nhất là **1 ↔ 3**: *"sẽ có tầng `internal/service/`"* thuộc 01, *"hiện chưa
-có tầng đó"* thuộc 03. Viết cả hai vế vào một file là cách thiết kế và hiện trạng dính vào nhau,
+Ranh giới hay bị nhầm nhất là **1 ↔ 3**: *"sẽ có module `internal/vision/`"* thuộc 01, *"hiện chưa
+có module đó"* thuộc 03. Viết cả hai vế vào một file là cách thiết kế và hiện trạng dính vào nhau,
 rồi không ai biết dòng đó đang mô tả code hay mô tả dự định.
 
 ## 2. Nghe như BE nhưng không phải nhà của nó

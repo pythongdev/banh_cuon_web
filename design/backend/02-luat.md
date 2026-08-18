@@ -1,7 +1,7 @@
 # 02 — Luật Backend (Go + Gin + sqlc)
 
-> Cập nhật **2026-08-13** · Lane sở hữu: **BE** · Dời từ `quality/02-backend.md` (`git log --follow`).
-> Sự thật BE khác: [thiết kế](01-thiet-ke.md) · [hiện trạng](03-hien-trang.md) · [yêu cầu khi làm việc](04-yeu-cau.md) — 03 và 04 chưa tạo (lane BE), link đặt trước.
+> Cập nhật **2026-08-18** · Lane sở hữu: **BE** · Dời từ `quality/02-backend.md` (`git log --follow`).
+> Sự thật BE khác: [thiết kế](01-thiet-ke.md) · [hiện trạng](03-hien-trang.md) · [yêu cầu khi làm việc](04-yeu-cau.md).
 > Ngoài thư mục này: [design/data_base/02-luat.md](../data_base/02-luat.md) · [quality/04-devops.md](../../quality/04-devops.md)
 
 BE là nơi giữ tiền. Frontend có thể bị sửa, DB có thể bị query sai, nhưng **giá luôn phải tính lại ở BE từ dữ liệu trong DB**.

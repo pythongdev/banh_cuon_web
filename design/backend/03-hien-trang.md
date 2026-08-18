@@ -1,6 +1,6 @@
 # 03 — Hiện trạng Backend (Go + Gin)
 
-> Cập nhật **2026-08-13** · Lane sở hữu: **BE** · Dời từ `status/02-backend.md` (`git log --follow`).
+> Cập nhật **2026-08-18** · Lane sở hữu: **BE** · Dời từ `status/02-backend.md` (`git log --follow`).
 > Nguồn sự thật: [be/](../../be/) — **code thắng file này khi lệch** ([CLAUDE.md §2](../../CLAUDE.md)).
 > Sự thật BE khác: [thiết kế](01-thiet-ke.md) · [luật](02-luat.md) · [yêu cầu khi làm việc](04-yeu-cau.md).
 > **Không ghi số ở đây** — phiên bản stack, số file, số hàm test đều derive được: `be/go.mod` là nhà,
@@ -18,19 +18,30 @@ Số file / số dòng đếm bằng lệnh, không chép vào đây ([F-13](../
 
 ```
 be/
-├── cmd/server/main.go          bootstrap, CORS, /healthz, graceful shutdown
-└── internal/
-    ├── config/config.go        đọc env, validate, ép múi giờ VN
-    ├── menu/menu.go            kiểu dữ liệu Product/Option/Category
-    ├── menu/pricing.go         ★ CalcItemPrice + PriceRange
-    ├── handler/menu.go         endpoint HTTP
-    └── store/store.go          truy vấn MySQL, không chứa logic nghiệp vụ
+├── cmd/server/main.go              composition root: CORS, /healthz, wiring, graceful shutdown
+├── internal/
+│   ├── platform/config/config.go   đọc env, validate, ép múi giờ VN
+│   ├── platform/db/db.go           mở MySQL + retry 15×2s
+│   ├── platform/httpx/httpx.go     cách trả lỗi HTTP dùng chung
+│   ├── platform/testdb/testdb.go   mở DB cho test tích hợp (tự skip khi thiếu TEST_DB_DSN)
+│   ├── menu/{menu,pricing,store,service,http}.go   ★ CalcItemPrice + PriceRange
+│   ├── shop/{shop,store,service,http}.go           thông tin quán, giờ mở, phí ship
+│   └── order/{order,port,service,http}.go          mới có Quote; chưa có đặt đơn thật
+└── test/integration/               test ràng buộc schema, không thuộc module nào
 ```
 
-Tách tầng sạch: `handler → store → menu`. `store` có comment ghi rõ *"không chứa logic
-nghiệp vụ — mọi phép tính tiền nằm ở package menu"*, và code giữ đúng lời hứa đó.
+**Chia theo module từ 2026-08-18** ([01-thiet-ke.md §3.0](01-thiet-ke.md)) — trước đó là
+`handler/` + `store/` toàn cục. `store` của cả ba module đều là kiểu **không xuất khẩu**, nên
+biên giới có compiler đứng sau chứ không chỉ có lời hứa. Đồ thị module hiện tại (lệnh in ra nó ở §3.0):
 
-### Endpoint đang chạy — [handler/menu.go:26-30](../../be/internal/handler/menu.go#L26-L30)
+```
+menu -> platform      order -> menu      order -> platform      shop -> platform
+```
+
+`order -> menu` là cạnh nghiệp vụ **duy nhất**, một chiều. `order` không import `shop`: thứ nó cần
+ở đó đã thu lại thành interface `order.Shop` trong [port.go](../../be/internal/order/port.go).
+
+### Endpoint đang chạy — mỗi module tự đăng ký route của nó (`Register`)
 
 Danh sách đăng ký thật: `make status` mục *BACKEND* (`endpoint đang đăng ký`). Bảng dưới giữ
 **lý do** của từng cái, thứ lệnh không in ra được.
@@ -72,15 +83,15 @@ Lint đã bật từ 2026-08-11 ([T-03](../../task.md), đóng [F-24](../../find
 
 - [pricing_test.go](../../be/internal/menu/pricing_test.go) — phần lớn số case nằm ở đây,
   gồm `TestBangGiaChinhThuc` đối chiếu **bảng giá thật của quán**.
-- Test tích hợp trong [store_integration_test.go](../../be/internal/store/store_integration_test.go):
+- Test tích hợp trong [menu/store_integration_test.go](../../be/internal/menu/store_integration_test.go):
   `TestBangGiaTuDatabase` đọc giá thẳng từ MySQL → bắt được cả lỗi ở tầng seed/nạp dữ liệu.
   Tự skip khi không có `TEST_DB_DSN`, nên `go test ./...` vẫn chạy offline.
 
 ### Chi tiết làm tốt, đáng giữ
 
-- `openDB` retry 15 lần × 2s — chịu được việc backend khởi động trước MySQL trong compose.
+- [platform/db](../../be/internal/platform/db/db.go) retry 15 lần × 2s — chịu được việc backend khởi động trước MySQL trong compose.
 - Graceful shutdown 15s: đơn đang xử lý chạy xong mới thoát.
-- [config.go:50-58](../../be/internal/config/config.go#L50-L58): ở `production` **bắt buộc**
+- [platform/config/config.go:50-58](../../be/internal/platform/config/config.go#L50-L58): ở `production` **bắt buộc**
   `JWT_SECRET ≥ 32 ký tự` và **cấm `CORS_ORIGINS = "*"`** — fail fast lúc khởi động.
 - `time.Local = cfg.Location` set ngay đầu `run()`, mọi so sánh giờ chạy ở giờ VN.
 
@@ -99,7 +110,9 @@ Lint đã bật từ 2026-08-11 ([T-03](../../task.md), đóng [F-24](../../find
 
 | Thiếu | Vì sao quan trọng |
 |---|---|
-| **`internal/service/`** — chưa tồn tại | Hiện mới có `handler → store`. Đặt đơn cần transaction nhiều bảng, không thể nhét vào handler |
+| **`order.Service` mới có `Quote`** | Đặt đơn thật cần transaction nhiều bảng; khung module đã có, phần transaction chưa |
+| **`internal/table/`, `internal/staff/`, `internal/report/`** — chưa tồn tại | Ba module còn thiếu của khuôn ở [§3.0](01-thiet-ke.md); QR bàn, đăng nhập, báo cáo đều đang nằm ở đó |
+| **`internal/vision/` + `cmd/worker/`** — chưa tồn tại | Computer vision đã chốt thiết kế ở [§3.9](01-thiet-ke.md), chưa có dòng code nào |
 | **Nổ combo thành `order_tasks`** ([01-thiet-ke.md §3.5](01-thiet-ke.md)) | Không có nó thì bếp không nhận được việc — combo "đầy đủ" phải tách thành việc cho 3 trạm |
 | **Ghi snapshot vào `order_items`** | Cột DB đã có, code ghi chưa có. Đây là quy tắc #2 trong [README](../../README.md#quy-tắc-không-được-phá) |
 | **Auth JWT + middleware phân quyền theo `role`** | `JWTSecret` đã đọc vào config nhưng **chưa có code nào dùng** |
@@ -114,7 +127,7 @@ Lint đã bật từ 2026-08-11 ([T-03](../../task.md), đóng [F-24](../../find
 
 Thứ tự này chọn theo *mảnh nào mở khoá nhiều thứ nhất*:
 
-1. **`internal/service/order.go` + `POST /api/v1/orders`**
+1. **`internal/order/service.go` + `POST /api/v1/orders`**
    Trong một transaction: đọc product từ DB → `CalcItemPrice` → ghi `orders` +
    `order_items` + `order_item_options` (snapshot) → nổ `order_tasks` theo
    `product_stations` + `product_components` → ghi `order_status_history`.

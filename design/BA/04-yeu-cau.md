@@ -12,7 +12,7 @@
 ở [CLAUDE.md §1](../../CLAUDE.md). Mở lời bằng dòng khai lane, ví dụ:
 
 ```
-Lane: BA · task T-xx · nạp: design/BA/04-yeu-cau.md + 01-thiet-ke.md · biên nhận: 3 lệnh đọc lại ở §4
+Lane: BA · task T-xx · nạp: design/BA/04-yeu-cau.md + 01-thiet-ke.md · biên nhận: các lệnh đọc lại ở §4
 ```
 
 ## 1. Lane này là gì
@@ -29,7 +29,7 @@ tiền đi đường nào** — bằng ngôn ngữ quán, trước khi ai chạm
 Lane này **không có compiler**, nên biên nhận của nó là **lệnh đọc lại** ([§8](../../CLAUDE.md)).
 Đây cũng là điểm yếu chết người của nó: [quality/07 §1](../../quality/07-cau-truc-du-an.md) đã đo và
 kết luận *"lane không có lệnh đỏ thì lane đó trôi"*. Vì thế mục 4 dưới đây không phải trang trí —
-không chạy bốn lệnh đó thì session coi như chưa xong.
+không chạy hết các lệnh ở đó thì session coi như chưa xong.
 
 ## 2. Một câu mới thì viết vào file nào
 
@@ -72,9 +72,9 @@ Chạm file của lane khác — kể cả một dòng — là việc của lane
 [00-scope.md](../../project_preparation/00-scope.md) — vì đó là hai bước *trả lời câu hỏi owner*, và
 nhà của câu trả lời ấy là scope. Hai bước đó khai lane **NON-CODE**, không phải BA.
 
-## 4. Biên nhận của lane này — bốn lệnh đọc lại
+## 4. Biên nhận của lane này — các lệnh đọc lại
 
-Chạy từ gốc repo. Lệnh (b), (c), (d) phải ra **rỗng**:
+Chạy từ gốc repo. Lệnh (b), (c), (c2), (d) phải ra **rỗng**:
 
 ```bash
 # a. ngày trong header vs commit cuối của chính file — lệch ⇒ kiểm thực tế trước khi tin (§10)
@@ -86,15 +86,27 @@ for f in design/BA/*.md; do printf '%-34s doc=%s  git=%s\n' "$f" \
 grep -nE 'table_sessions|order_items|order_tasks|order_status_history|product_components|product_stations|open_key' \
   design/BA/01-thiet-ke.md design/BA/02-luat.md design/BA/03-hien-trang.md 2>/dev/null
 
-# c. ID trùng trong hai sổ của lane — phải rỗng (mầm của F-64)
-grep -oE '^\| ~*\*\*T-BA-[0-9]+' design/BA/task_BA.md   | grep -oE 'T-BA-[0-9]+' | sort | uniq -d
+# c. ID trùng trong hai sổ của lane — phải rỗng (mầm của F-64). Chỉ quét ĐÚNG bảng task,
+#    vì mục "Giải thích từng task" nhắc lại từng ID một lần nữa (xem ghi chú dưới).
+sed -n '/^## Bảng task/,/^## Giải thích từng task/p' design/BA/task_BA.md \
+  | grep -oE '^\| ~*\*\*T-BA-[0-9]+' | grep -oE 'T-BA-[0-9]+' | sort | uniq -d
 grep -oE '^\| \[F-BA-[0-9]+'      design/BA/finding_BA.md | grep -oE 'F-BA-[0-9]+' | sort | uniq -d
+
+# c2. hai bảng trong task_BA.md phải phủ đúng cùng một tập ID — lệch ⇒ có task không ai giải thích
+diff <(sed -n '/^## Bảng task/,/^## Giải thích từng task/p' design/BA/task_BA.md | grep -oE 'T-BA-[0-9]+' | sort -u) \
+     <(sed -n '/^## Giải thích từng task/,/^## Đối chiếu/p'  design/BA/task_BA.md | grep -oE 'T-BA-[0-9]+' | sort -u)
 
 # d. lời khai "chưa tạo" ở mục 6 phải khớp thực tế (bài học F-62)
 for f in 01-thiet-ke 02-luat 03-hien-trang; do
   [ -e "design/BA/$f.md" ] && grep -qF "$f.md — **chưa tạo**" design/BA/04-yeu-cau.md \
     && echo "LỆCH: $f.md đã có mà 04 vẫn khai chưa tạo"; done
 ```
+
+Lệnh (c) **cố ý cắt lát bằng `sed` trước khi `grep`**, không quét cả file: [task_BA.md](task_BA.md) giữ **hai
+bảng** — bảng task (đo *xong/chưa*) và mục *Giải thích từng task* (giải thích cho owner + cách owner kiểm bằng
+mắt) — nên mỗi ID xuất hiện đúng hai lần theo thiết kế. Quét cả file là lệnh **luôn báo trùng**, cùng loại bẫy
+[F-60](../../finding.md#f-60). Lệnh (c2) mới là cái gác thật ở đây: task nào có trong bảng mà thiếu ở mục giải
+thích thì owner không có cách nào nghiệm thu nó.
 
 Lệnh (b) **cố ý liệt kê ba đường dẫn cụ thể**, không quét `design/BA/*.md`. Lý do: file này và
 [ke-hoach.md](ke-hoach.md) chứa chính những chuỗi đang tìm (ngay trong lệnh trên), nên quét cả thư mục

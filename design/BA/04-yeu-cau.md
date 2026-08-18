@@ -91,8 +91,10 @@ grep -nE 'table_sessions|order_items|order_tasks|order_status_history|product_co
 grep -oE '^\| ~*\*\*T-BA-[0-9]+'  design/BA/task_BA.md    | grep -oE 'T-BA-[0-9]+' | sort | uniq -d
 grep -oE '^\| \[F-BA-[0-9]+'      design/BA/finding_BA.md | grep -oE 'F-BA-[0-9]+' | sort | uniq -d
 
-# c2. mọi dòng task phải đủ 8 cột — thiếu cột = task không có phần owner nghiệm thu. In ra dòng lệch:
-awk -F'|' '/^\| ~*\*\*T-BA-/ && NF-2 != 8 {print FILENAME": "NR": "NF-2" cột"}' design/BA/task_BA.md
+# c2. mọi dòng task phải đủ 9 cột — thiếu cột = task hụt phần owner nghiệm thu hoặc phần prompt.
+#     Số 9 lấy từ chính dòng header, không viết cứng ⇒ thêm cột sau này không phải sửa lệnh này (§10):
+awk -F'|' '/^\| ID \| Việc \|/{n=NF-2} /^\| ~*\*\*T-BA-/ && NF-2 != n {print FILENAME": "NR": "NF-2"/"n" cột"}' \
+  design/BA/task_BA.md
 
 # d. lời khai "chưa tạo" ở mục 6 phải khớp thực tế (bài học F-62)
 for f in 01-thiet-ke 02-luat 03-hien-trang; do
@@ -105,7 +107,9 @@ thứ tự · biên nhận) và lớp owner (giải thích + cách kiểm bằng
 đúng **một** lần. Trước đây chúng là hai bảng, mỗi ID lặp hai lần, nên (c) phải cắt lát bằng `sed` và cần thêm
 một lệnh `diff` giữ cho hai bảng không lệch tập ID. Gộp bảng xoá luôn cả lớp lệch đó lẫn cái bẫy *lệnh luôn báo
 trùng* ([F-60](../../finding.md#f-60)). Lệnh (c2) là cái gác thay thế: dòng task thiếu cột nghĩa là task ấy
-không có phần owner nghiệm thu.
+hụt mất một lớp — phần owner nghiệm thu, hoặc phần nói cho owner biết **lúc nào mở session**. Lệnh **đọc số cột
+từ dòng header** thay vì viết cứng con số, vì con số viết cứng trong tài liệu là thứ hỏng sớm nhất ([§10](../../CLAUDE.md),
+`F-13`) — bảng vừa đi từ 6 sang 8 rồi sang 9 cột trong một ngày.
 
 Lệnh (b) **cố ý liệt kê ba đường dẫn cụ thể**, không quét `design/BA/*.md`. Lý do: file này và
 [ke-hoach.md](ke-hoach.md) chứa chính những chuỗi đang tìm (ngay trong lệnh trên), nên quét cả thư mục

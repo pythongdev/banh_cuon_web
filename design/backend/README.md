@@ -1,9 +1,10 @@
 # Backend — luật phân định trong lane BE
 
 > Cập nhật **2026-08-18** · Lane sở hữu: **BE** ([CLAUDE.md §1](../../CLAUDE.md)).
-> **File này không giữ sự thật nào về backend** — sự thật nằm ở bốn file `01`–`04` cạnh đây, và
+> **File này không giữ sự thật nào về backend** — sự thật nằm ở bốn file `01`–`04` cạnh đây (cộng
+> [nghien-cuu-cau-truc.md](nghien-cuu-cau-truc.md), file *giải thích*, không phải file luật), và
 > **lệch ⇒ code trong [be/](../../be/) thắng** ([CLAUDE.md §2](../../CLAUDE.md)).
-> Nó giữ đúng một thứ chưa có nhà ở đâu khác: **một câu mới thì viết vào file nào trong bốn file
+> Nó giữ đúng một thứ chưa có nhà ở đâu khác: **một câu mới thì viết vào file nào ở thư mục
 > này, và cái gì nghe như BE nhưng là nhà của lane khác.**
 > Gói nạp + biên nhận của lane BE ở [04-yeu-cau.md](04-yeu-cau.md) — không chép về đây.
 
@@ -17,6 +18,7 @@ Bốn câu hỏi, hỏi **theo thứ tự**, dừng ở câu đầu tiên trả 
 | 2 | Thế nào là **đúng / xong**, quy được về một lệnh | [02-luat.md](02-luat.md) | 02 |
 | 3 | **Đang** có gì, đang thiếu gì, ngay lúc này | [03-hien-trang.md](03-hien-trang.md) | code trong [be/](../../be/) |
 | 4 | Session BE phải biết gì **trước khi** chạm `be/` | [04-yeu-cau.md](04-yeu-cau.md) | 04 |
+| 5 | **Vì sao** đã chốt như thế: bằng chứng ngoài repo + phương án đã loại | [nghien-cuu-cau-truc.md](nghien-cuu-cau-truc.md) | 01 và 04 — file 5 chỉ giải thích, không ra luật |
 
 Hai câu cùng "có" ⇒ câu văn đang trộn hai sự thật: **chẻ ra**, đừng chép vào cả hai
 ([§2.1](../../CLAUDE.md)). Không câu nào "có" ⇒ nó không phải sự thật của lane này — xem mục 2.
@@ -24,6 +26,11 @@ Hai câu cùng "có" ⇒ câu văn đang trộn hai sự thật: **chẻ ra**, �
 Ranh giới hay bị nhầm nhất là **1 ↔ 3**: *"sẽ có module `internal/vision/`"* thuộc 01, *"hiện chưa
 có module đó"* thuộc 03. Viết cả hai vế vào một file là cách thiết kế và hiện trạng dính vào nhau,
 rồi không ai biết dòng đó đang mô tả code hay mô tả dự định.
+
+Ranh giới **1 ↔ 5** ngắn hơn nhưng dễ trượt: 01 nói ***làm gì***, file 5 nói ***vì sao không làm cách
+kia***. *"`store` của module là kiểu không xuất khẩu"* thuộc 01; *"đã cân nhắc `gocv` rồi loại vì
+crash tầng C giết cả luồng đặt đơn"* thuộc file 5. Nhét vế thứ hai vào 01 là cách 01 phình lên gấp
+đôi trong một năm, và mọi session BE sau đều phải nạp nó.
 
 ## 2. Nghe như BE nhưng không phải nhà của nó
 

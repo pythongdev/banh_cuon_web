@@ -19,7 +19,8 @@ grep -rn 'r\.\(GET\|POST\|PATCH\|PUT\)' be/  # route đã đăng ký thật
 
 ### 3.0 Cấu trúc thư mục — chia theo **module**, không theo **tầng**
 
-Chốt 2026-08-18 (owner). Trước đó `be/internal/` chia theo tầng kỹ thuật
+Chốt 2026-08-18 (owner). **Bằng chứng ngoài repo + 4 phương án đã cân nhắc rồi loại:
+[nghien-cuu-cau-truc.md](nghien-cuu-cau-truc.md)** — mục này chỉ giữ luật, không giữ lý lẽ. Trước đó `be/internal/` chia theo tầng kỹ thuật
 (`handler/`, `store/`, và sắp có `service/`); nay chia theo **module nghiệp vụ**.
 Lý do là chi phí của mỗi cách khi thêm domain thứ n:
 
@@ -299,7 +300,8 @@ Frontend dùng `@microsoft/fetch-event-source` (đã có sẵn trong project tr�
 
 ### 3.9 Computer vision — **server riêng, viết bằng Python**
 
-Chốt 2026-08-18 (owner): CV **không** chạy trong binary Go. Nó là một tiến trình riêng, ngôn ngữ
+Chốt 2026-08-18 (owner): CV **không** chạy trong binary Go. Bốn phương án đã cân nhắc và lý do loại
+ba cái còn lại: [nghien-cuu-cau-truc.md §6](nghien-cuu-cau-truc.md). Nó là một tiến trình riêng, ngôn ngữ
 Python, và monolith nói chuyện với nó qua **một interface duy nhất**.
 
 **Vì sao không nhúng thẳng vào Go.** `gocv` là binding cgo của OpenCV, và cái giá là thật:

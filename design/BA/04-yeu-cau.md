@@ -1,6 +1,6 @@
 # 04 — Yêu cầu khi làm việc với BA (AGENTS.md của lane BA)
 
-> Cập nhật **2026-08-18** · Lane sở hữu: **BA**.
+> Cập nhật **2026-08-19** · Lane sở hữu: **BA**.
 > Luật chung ở [/CLAUDE.md](../../CLAUDE.md) — không chép về đây.
 > Sự thật BA khác: [thiết kế](01-thiet-ke.md) · [luật/thước đo](02-luat.md) · [hiện trạng](03-hien-trang.md)
 > — **cả ba chưa tạo**, xem mục 6. Nền lý thuyết: [nghien-cuu-vai-tro.md](nghien-cuu-vai-tro.md) ·
@@ -86,15 +86,13 @@ for f in design/BA/*.md; do printf '%-34s doc=%s  git=%s\n' "$f" \
 grep -nE 'table_sessions|order_items|order_tasks|order_status_history|product_components|product_stations|open_key' \
   design/BA/01-thiet-ke.md design/BA/02-luat.md design/BA/03-hien-trang.md 2>/dev/null
 
-# c. ID trùng trong hai sổ của lane — phải rỗng (mầm của F-64). Chỉ quét ĐÚNG bảng task,
-#    vì mục "Giải thích từng task" nhắc lại từng ID một lần nữa (xem ghi chú dưới).
-sed -n '/^## Bảng task/,/^## Giải thích từng task/p' design/BA/task_BA.md \
-  | grep -oE '^\| ~*\*\*T-BA-[0-9]+' | grep -oE 'T-BA-[0-9]+' | sort | uniq -d
+# c. ID trùng trong hai sổ của lane — phải rỗng (mầm của F-64). Mỗi ID xuất hiện đúng 1 dòng
+#    kể từ khi bảng task và mục giải thích gộp làm một bảng (xem ghi chú dưới).
+grep -oE '^\| ~*\*\*T-BA-[0-9]+'  design/BA/task_BA.md    | grep -oE 'T-BA-[0-9]+' | sort | uniq -d
 grep -oE '^\| \[F-BA-[0-9]+'      design/BA/finding_BA.md | grep -oE 'F-BA-[0-9]+' | sort | uniq -d
 
-# c2. hai bảng trong task_BA.md phải phủ đúng cùng một tập ID — lệch ⇒ có task không ai giải thích
-diff <(sed -n '/^## Bảng task/,/^## Giải thích từng task/p' design/BA/task_BA.md | grep -oE 'T-BA-[0-9]+' | sort -u) \
-     <(sed -n '/^## Giải thích từng task/,/^## Đối chiếu/p'  design/BA/task_BA.md | grep -oE 'T-BA-[0-9]+' | sort -u)
+# c2. mọi dòng task phải đủ 8 cột — thiếu cột = task không có phần owner nghiệm thu. In ra dòng lệch:
+awk -F'|' '/^\| ~*\*\*T-BA-/ && NF-2 != 8 {print FILENAME": "NR": "NF-2" cột"}' design/BA/task_BA.md
 
 # d. lời khai "chưa tạo" ở mục 6 phải khớp thực tế (bài học F-62)
 for f in 01-thiet-ke 02-luat 03-hien-trang; do
@@ -102,11 +100,12 @@ for f in 01-thiet-ke 02-luat 03-hien-trang; do
     && echo "LỆCH: $f.md đã có mà 04 vẫn khai chưa tạo"; done
 ```
 
-Lệnh (c) **cố ý cắt lát bằng `sed` trước khi `grep`**, không quét cả file: [task_BA.md](task_BA.md) giữ **hai
-bảng** — bảng task (đo *xong/chưa*) và mục *Giải thích từng task* (giải thích cho owner + cách owner kiểm bằng
-mắt) — nên mỗi ID xuất hiện đúng hai lần theo thiết kế. Quét cả file là lệnh **luôn báo trùng**, cùng loại bẫy
-[F-60](../../finding.md#f-60). Lệnh (c2) mới là cái gác thật ở đây: task nào có trong bảng mà thiếu ở mục giải
-thích thì owner không có cách nào nghiệm thu nó.
+Lệnh (c) quét thẳng cả file được vì [task_BA.md](task_BA.md) chỉ còn **một bảng**: hai lớp — lớp agent (việc ·
+thứ tự · biên nhận) và lớp owner (giải thích + cách kiểm bằng mắt) — nằm cùng một dòng, nên mỗi ID xuất hiện
+đúng **một** lần. Trước đây chúng là hai bảng, mỗi ID lặp hai lần, nên (c) phải cắt lát bằng `sed` và cần thêm
+một lệnh `diff` giữ cho hai bảng không lệch tập ID. Gộp bảng xoá luôn cả lớp lệch đó lẫn cái bẫy *lệnh luôn báo
+trùng* ([F-60](../../finding.md#f-60)). Lệnh (c2) là cái gác thay thế: dòng task thiếu cột nghĩa là task ấy
+không có phần owner nghiệm thu.
 
 Lệnh (b) **cố ý liệt kê ba đường dẫn cụ thể**, không quét `design/BA/*.md`. Lý do: file này và
 [ke-hoach.md](ke-hoach.md) chứa chính những chuỗi đang tìm (ngay trong lệnh trên), nên quét cả thư mục

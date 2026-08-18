@@ -24,6 +24,7 @@ Hai câu hỏi, phải trả lời **có** cả hai:
 | ID | Mức | Finding | Trạng thái | Chặn việc gì | Context |
 |---|---|---|---|---|---|
 | [F-BA-01](#f-ba-01) | 🟠 | *Bàn trống* và *không còn phiên chưa đóng* là **hai nguồn sự thật cho cùng một mệnh đề**, và chưa ai chọn nguồn nào thắng | 🔓 MỞ | `T-BA-07` · bảng bất biến của pha 1 | **Nạp:** [prompt-fullstack §6.2](../../project_preparation/prompt-fullstack.md) dòng `I8` · **Đã chốt:** đây là **quyết định nghiệp vụ**, không phải chuyện kỹ thuật — quán quyết bàn trống nghĩa là gì · **Đóng đúng:** một câu chọn nguồn + query đối chiếu ra 0 dòng · **Bẫy:** chọn "đồng bộ cả hai" là không chọn |
+| [F-BA-02](#f-ba-02) | 🟡 | Dòng trống giữa bảng *Đối chiếu finding → task* ở [task_BA.md](task_BA.md) **cắt bảng làm hai** — 2 trong 4 dòng đối chiếu không render thành bảng | 🔓 MỞ | không chặn task nào; chặn **owner đọc đúng** sổ đối chiếu | phát hiện khi gộp bảng task 2026-08-19 |
 
 ## F-BA-01
 
@@ -48,6 +49,31 @@ là chọn** — đó là giữ nguyên hai nguồn và thêm một chỗ hỏng
 **Cần ai.** Owner. *"Bàn trống"* là khái niệm của quán, không phải của hệ thống: bàn đã trả tiền nhưng chưa dọn
 thì có tính là trống không — chỉ người bán hàng trả lời được, và câu trả lời đó quyết định trạm `don_ban`
 đứng ở đâu trong luồng.
+
+## F-BA-02
+
+**Mệnh đề đang sai.** Trong [task_BA.md](task_BA.md) mục *Đối chiếu finding → task*, giữa dòng `F-68` và dòng
+`F-05` có **một dòng trống**. Markdown coi dòng trống là **kết thúc bảng**, nên 2 dòng cuối (`F-05`, `F-06`+`F-07`)
+render thành **văn bản thô ngoài bảng**, không phải hàng của bảng đối chiếu. Kiểm bằng:
+`awk 'NR>=46 && NR<=54 && $0==""{print NR": TRỐNG"}' design/BA/task_BA.md` → ra 1 dòng.
+
+**Vì sao là finding chứ không phải task.** Phép thử [§7](../../CLAUDE.md): chạy hết [ke-hoach.md](ke-hoach.md) +
+[task_BA.md](task_BA.md) y như chúng viết — dòng này vẫn còn, vì không bước nào nói tới cách render sổ đối chiếu.
+Nó **đang** sai ngay bây giờ, không tự mất đi.
+
+**Hỏng thành cái gì.** Mục đối chiếu tồn tại để trả lời *"finding nào chưa task nào nhận"* — chính nó tự khai
+`Finding của lane BA mà không task nào nhận ⇒ lỗi của file này`. Nửa bảng rơi ra ngoài thì owner đọc lướt sẽ
+thấy **2 dòng** thay vì 4, và đúng 2 dòng bị mất là 2 dòng chặn lane khác (`F-05`, `F-06`/`F-07` → `T-BA-14`,
+`T-BA-15`). Cùng loại lỗi này vừa được sửa ngay trong bảng task khi gộp bảng, nên nó **không phải cá biệt**:
+mọi bảng dài trong repo đều dính được.
+
+**Cách sửa đề xuất.** Xoá dòng trống ở giữa bảng, và thêm vào [04 §4](04-yeu-cau.md) một lệnh gác chung cho
+mọi bảng markdown trong `design/BA/`: in ra mọi dòng trống nằm **giữa** hai dòng bắt đầu bằng `|` —
+`awk 'FNR==1{prev=blank=0} /^\|/{if(blank && prev)print FILENAME": "FNR-1; blank=0; prev=1; next} {if(prev && $0=="")blank=1; else{prev=0;blank=0}}' design/BA/*.md`
+→ phải rỗng. Việc thuộc lane BA, mở task ở [task_BA.md](task_BA.md).
+
+**Đóng đúng.** Lệnh gác trên ra rỗng trên toàn `design/BA/*.md`, **và** lệnh đó có mặt trong [04 §4](04-yeu-cau.md)
+để session sau chạy lại được.
 
 ## Luật đóng của lane này
 

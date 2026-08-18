@@ -1,6 +1,6 @@
 # 03 — Hiện trạng Backend (Go + Gin)
 
-> Cập nhật **2026-08-18** · Lane sở hữu: **BE** · Dời từ `status/02-backend.md` (`git log --follow`).
+> Cập nhật **2026-08-19** · Lane sở hữu: **BE** · Dời từ `status/02-backend.md` (`git log --follow`).
 > Nguồn sự thật: [code/be/](../../code/be/) — **code thắng file này khi lệch** ([CLAUDE.md §2](../../CLAUDE.md)).
 > Sự thật BE khác: [thiết kế](01-thiet-ke.md) · [luật](02-luat.md) · [yêu cầu khi làm việc](04-yeu-cau.md).
 > **Không ghi số ở đây** — phiên bản stack, số file, số hàm test đều derive được: `code/be/go.mod` là nhà,

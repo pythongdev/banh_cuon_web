@@ -1,6 +1,6 @@
 # 04 — Yêu cầu khi làm việc với Backend (AGENTS.md của lane BE)
 
-> Cập nhật **2026-08-18** · Lane sở hữu: **BE** · Dời từ `code/be/AGENTS.md` (`git log --follow`).
+> Cập nhật **2026-08-19** · Lane sở hữu: **BE** · Dời từ `code/be/AGENTS.md` (`git log --follow`).
 > Luật chung ở [/CLAUDE.md](../../CLAUDE.md) — không chép về đây.
 > Sự thật BE khác: [thiết kế](01-thiet-ke.md) · [luật/thước](02-luat.md) · [hiện trạng](03-hien-trang.md).
 > Lane DB có file riêng: [design/data_base/04-yeu-cau.md](../data_base/04-yeu-cau.md).

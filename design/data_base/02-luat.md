@@ -1,6 +1,6 @@
 # 02 — Luật Database (MySQL 8.4 LTS)
 
-> Cập nhật **2026-08-12** · Lane sở hữu: **DB** · Dời từ `quality/01-database.md` (`git log --follow`).
+> Cập nhật **2026-08-19** · Lane sở hữu: **DB** · Dời từ `quality/01-database.md` (`git log --follow`).
 > Sự thật DB khác: [thiết kế](01-thiet-ke.md) · [hiện trạng](03-hien-trang.md) · [yêu cầu khi làm việc](04-yeu-cau.md).
 > Ngoài thư mục này: [quality/04-devops.md](../../quality/04-devops.md) (backup, CI).
 

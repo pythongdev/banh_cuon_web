@@ -1,6 +1,6 @@
 # design/frontend — nhà của bốn sự thật FE
 
-> Cập nhật **2026-08-14** · Lane sở hữu: **FE**
+> Cập nhật **2026-08-19** · Lane sở hữu: **FE**
 >
 > **File này không giữ sự thật FE nào.** Route, thước, hiện trạng, luật lane đều có nhà riêng ở
 > bốn file cạnh đây, và mỗi file đã tự link sang ba file kia — chép lại ở đây là đẻ nhà thứ hai

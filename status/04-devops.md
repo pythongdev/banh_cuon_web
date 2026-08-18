@@ -1,6 +1,6 @@
 # Trạng thái — DevOps
 
-> Cập nhật 2026-08-12 · Nguồn: [deploy/](../deploy/), [code/be/Dockerfile](../code/be/Dockerfile), [Makefile](../Makefile), [code/be/.golangci.yml](../code/be/.golangci.yml)
+> Cập nhật 2026-08-19 · Nguồn: [deploy/](../deploy/), [code/be/Dockerfile](../code/be/Dockerfile), [Makefile](../Makefile), [code/be/.golangci.yml](../code/be/.golangci.yml)
 
 **Tóm tắt: ~45%.** Môi trường dev bằng Docker chạy được ngay, và **cổng chất lượng đã tồn tại
 thật** — `make check` chạy build → vet → lint → test. Phần *production* (CI, Caddy, backup,

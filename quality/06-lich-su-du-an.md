@@ -1,6 +1,6 @@
 # Lịch sử dự án & giải phẫu sổ finding
 
-> Cập nhật **2026-08-14**. File này giữ **một sự thật chưa có nhà nào khác**: *vì sao* sổ finding phình tới cỡ này,
+> Cập nhật **2026-08-19**. File này giữ **một sự thật chưa có nhà nào khác**: *vì sao* sổ finding phình tới cỡ này,
 > phân loại theo nguyên nhân chứ không theo lane. Trạng thái từng finding vẫn ở [finding.md](../finding.md) —
 > ở đây chỉ đếm và giải thích, **không chép lại dòng nào** (§2.1).
 >

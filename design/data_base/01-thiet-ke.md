@@ -1,6 +1,6 @@
 # 01 — Thiết kế Database
 
-> Cập nhật **2026-08-12** · Lane sở hữu: **DB** · Dời từ `step.md` Bước 2 (`git log --follow`).
+> Cập nhật **2026-08-19** · Lane sở hữu: **DB** · Dời từ `step.md` Bước 2 (`git log --follow`).
 > Sự thật DB khác: [luật](02-luat.md) · [hiện trạng](03-hien-trang.md) · [yêu cầu khi làm việc](04-yeu-cau.md).
 
 **File này giữ *ý định thiết kế*, không giữ schema đang chạy.** Schema thật ở

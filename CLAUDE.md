@@ -1,6 +1,6 @@
 # CLAUDE.md — luật + con trỏ
 
-> Cập nhật **2026-08-14**. **File này là bản đồ, không phải lãnh thổ.**
+> Cập nhật **2026-08-19**. **File này là bản đồ, không phải lãnh thổ.**
 > Nó **không giữ sự thật nào của dự án**: mỗi dòng hoặc là **luật làm việc**, hoặc là **con trỏ**
 > tới nhà thật. File này lệch nhà thật ⇒ **nhà thật thắng**, dòng ở đây là bug phải sửa ngay.
 > Trần của chính nó ở §12. Gốc của các luật dưới đây: [project_preparation/project_issue.md](project_preparation/project_issue.md).
@@ -23,9 +23,9 @@ Lane: BE · task T-08 · nạp: design/backend/04-yeu-cau.md + 02-luat.md · bi�
 | Lane | Prompt nói tới | Lane sở hữu file nào | Nạp đúng gói này | Biên nhận |
 |------|----------------|----------------------|------------------|-----------|
 | **BA** | quy trình quán, luồng nghiệp vụ, vai & quyền, quy tắc nghiệp vụ, thước đo, câu hỏi cho owner | `design/BA/**` | [design/BA/04-yeu-cau.md](design/BA/04-yeu-cau.md) + đúng file sẽ sửa | **lệnh đọc lại** — 4 lệnh ở [04 §4](design/BA/04-yeu-cau.md) |
-| **DB** | bảng, cột, index, migration, seed, ràng buộc, `.sql` | `be/migrations/**`, `design/data_base/**` | [design/data_base/04-yeu-cau.md](design/data_base/04-yeu-cau.md) + file `.sql` đang chạm + [02-luat](design/data_base/02-luat.md) | `make test-int` |
-| **BE** | API, endpoint, handler, service, store, Go, transaction, auth, SSE, tính giá | `be/**` trừ `migrations/`, `design/backend/**` | [design/backend/04-yeu-cau.md](design/backend/04-yeu-cau.md) + [02-luat](design/backend/02-luat.md) + [03-hien-trang](design/backend/03-hien-trang.md) | `make check` |
-| **FE** | trang, giao diện, Next, component, giỏ hàng, màn hình trạm, QR bàn | `fe/**`, `design/frontend/**` | [design/frontend/04-yeu-cau.md](design/frontend/04-yeu-cau.md) + [02-luat](design/frontend/02-luat.md) + [01-thiet-ke](design/frontend/01-thiet-ke.md) + `be/api/openapi.yaml` | `npm run build` + `tsc --noEmit` (`make test-fe` gắn ở `T-23`) |
+| **DB** | bảng, cột, index, migration, seed, ràng buộc, `.sql` | `code/be/migrations/**`, `design/data_base/**` | [design/data_base/04-yeu-cau.md](design/data_base/04-yeu-cau.md) + file `.sql` đang chạm + [02-luat](design/data_base/02-luat.md) | `make test-int` |
+| **BE** | API, endpoint, handler, service, store, Go, transaction, auth, SSE, tính giá | `code/be/**` trừ `migrations/`, `design/backend/**` | [design/backend/04-yeu-cau.md](design/backend/04-yeu-cau.md) + [02-luat](design/backend/02-luat.md) + [03-hien-trang](design/backend/03-hien-trang.md) | `make check` |
+| **FE** | trang, giao diện, Next, component, giỏ hàng, màn hình trạm, QR bàn | `fe/**`, `design/frontend/**` | [design/frontend/04-yeu-cau.md](design/frontend/04-yeu-cau.md) + [02-luat](design/frontend/02-luat.md) + [01-thiet-ke](design/frontend/01-thiet-ke.md) + `code/be/api/openapi.yaml` | `npm run build` + `tsc --noEmit` (`make test-fe` gắn ở `T-23`) |
 | **DEVOPS** | docker, compose, Makefile, CI, deploy, Caddy, backup, cổng, biến môi trường | `deploy/**`, `Makefile`, `.env*`, `.github/**` | [deploy/AGENTS.md](deploy/AGENTS.md) + [quality/04](quality/04-devops.md) + [status/04](status/04-devops.md) | `make up && curl -s localhost:8080/healthz && make down` |
 | **NON-CODE** | chốt thiết kế, sửa tài liệu, lập kế hoạch, rà soát, hỏi hiện trạng | `task.md`, `finding.md`, `step.md`, `status/`, `quality/`, `project_preparation/`, `README.md`, `CLAUDE.md` | [project_preparation/AGENTS.md](project_preparation/AGENTS.md) + đúng file sẽ sửa | **lệnh đọc lại** chứng minh chữ khớp code (§8) |
 
@@ -47,7 +47,7 @@ Bốn luật định tuyến:
 | Hệ thống **hiện** có gì | [status/](status/README.md) + code · DB: [design/data_base/03](design/data_base/03-hien-trang.md) | **code** |
 | Xây thế nào, thiết kế chi tiết | [step.md](step.md) · DB: [design/data_base/01](design/data_base/01-thiet-ke.md) · BE: [design/backend/01](design/backend/01-thiet-ke.md) · FE: [design/frontend/01](design/frontend/01-thiet-ke.md) | step.md, trừ khi code đã chạy khác ⇒ mở finding |
 | "Đúng" nghĩa là gì, định nghĩa XONG | [quality/](quality/README.md) · DB: [design/data_base/02](design/data_base/02-luat.md) · BE: [design/backend/02](design/backend/02-luat.md) · FE: [design/frontend/02](design/frontend/02-luat.md) | quality/ |
-| **Mọi sự thật về DB** (4 file: thiết kế · luật · hiện trạng · yêu cầu) | [design/data_base/](design/data_base/01-thiet-ke.md) | code trong `be/migrations/` |
+| **Mọi sự thật về DB** (4 file: thiết kế · luật · hiện trạng · yêu cầu) | [design/data_base/](design/data_base/01-thiet-ke.md) | code trong `code/be/migrations/` |
 | Phạm vi, bảng giá, menu đã chốt | [00-scope.md](project_preparation/00-scope.md) | scope |
 | Cách chạy + luật nghiệp vụ không được phá | [README.md](README.md) | code ⇒ lệch thì mở finding |
 | Lệnh kiểm tra | [Makefile](Makefile) | Makefile — CI gọi lại `make`, cấm chép lệnh sang chỗ khác |
@@ -123,7 +123,7 @@ Bốn hệ quả bắt buộc:
 ## 8. Kỷ luật giữa các lane
 
 - **Mối nối là chỗ hỏng nhất**, nên hợp đồng giữa hai lane phải là **file kiểm chứng được**, không phải
-  lời hứa: DB↔BE = migration + test tích hợp · BE↔FE = `be/api/openapi.yaml` + type sinh tự động ·
+  lời hứa: DB↔BE = migration + test tích hợp · BE↔FE = `code/be/api/openapi.yaml` + type sinh tự động ·
   mọi lane↔DEVOPS = một target trong [Makefile](Makefile).
 - Việc bắc cầu 2 lane ⇒ **hai task**, nối bằng cột *Cần xong trước* trong [task.md](task.md)
   (mẫu: `T-13` BE sinh OpenAPI → `T-24` FE sinh type).

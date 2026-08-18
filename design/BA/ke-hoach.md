@@ -1,6 +1,6 @@
 # Kế hoạch hoàn thành phần BA cho dự án này
 
-> Cập nhật **2026-08-18** · Lane sở hữu: **BA** (`T-BA-01` đã dựng lane, 2026-08-18).
+> Cập nhật **2026-08-19** · Lane sở hữu: **BA** (`T-BA-01` đã dựng lane, 2026-08-18).
 > Nền lý thuyết ở [nghien-cuu-vai-tro.md](nghien-cuu-vai-tro.md) — không chép về đây.
 > **File này là kế hoạch, không phải nhà của sự thật nào.** Nó giữ đúng hai thứ chưa có ở đâu khác:
 > **lý do của từng bước + thứ tự**. Mỗi bước đã thành **một dòng trong

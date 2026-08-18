@@ -1,6 +1,6 @@
 # design/data_base — nhà của bốn sự thật DB
 
-> Cập nhật **2026-08-14** · Lane sở hữu: **DB** ([CLAUDE.md §1](../../CLAUDE.md)).
+> Cập nhật **2026-08-19** · Lane sở hữu: **DB** ([CLAUDE.md §1](../../CLAUDE.md)).
 >
 > **File này không giữ sự thật DB nào.** Thiết kế, thước, hiện trạng, luật lane đều có nhà riêng ở
 > bốn file cạnh đây, và mỗi file đã tự link sang ba file kia — chép lại ở đây là đẻ nhà thứ hai

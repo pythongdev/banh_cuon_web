@@ -1,6 +1,6 @@
 # 03 — Hiện trạng Database
 
-> Cập nhật **2026-08-12** · Lane sở hữu: **DB** · Dời từ `status/01-database.md` (`git log --follow`).
+> Cập nhật **2026-08-19** · Lane sở hữu: **DB** · Dời từ `status/01-database.md` (`git log --follow`).
 > Nguồn sự thật: [code/be/migrations/](../../code/be/migrations/) — **code thắng file này khi lệch** ([CLAUDE.md §2](../../CLAUDE.md)).
 > Sự thật DB khác: [thiết kế](01-thiet-ke.md) · [luật](02-luat.md) · [yêu cầu khi làm việc](04-yeu-cau.md).
 

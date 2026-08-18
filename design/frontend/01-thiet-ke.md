@@ -1,6 +1,6 @@
 # 01 — Thiết kế Frontend (Next.js + App Router)
 
-> Cập nhật **2026-08-14** · Lane sở hữu: **FE** · Dời từ `step.md` Bước 4 (mục 4.1–4.5, xem `git log`).
+> Cập nhật **2026-08-19** · Lane sở hữu: **FE** · Dời từ `step.md` Bước 4 (mục 4.1–4.5, xem `git log`).
 > Sự thật FE khác: [luật](02-luat.md) · [hiện trạng](03-hien-trang.md) · [yêu cầu khi làm việc](04-yeu-cau.md)
 > — cả bốn file **đã có đủ**; sự thật mới thì ghi vào file nào, xem [README.md §1](README.md).
 

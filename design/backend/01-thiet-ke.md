@@ -1,6 +1,6 @@
 # 01 — Thiết kế Backend (Go + Gin)
 
-> Cập nhật **2026-08-18** · Lane sở hữu: **BE** · Dời từ `step.md` Bước 3 (mục 3.1–3.8, xem `git log`).
+> Cập nhật **2026-08-19** · Lane sở hữu: **BE** · Dời từ `step.md` Bước 3 (mục 3.1–3.8, xem `git log`).
 > Sự thật BE khác: [luật](02-luat.md) · [hiện trạng](03-hien-trang.md) · [yêu cầu khi làm việc](04-yeu-cau.md).
 
 **File này giữ *ý định thiết kế*, không giữ code đang chạy.** Code thật ở [code/be/](../../code/be/) —

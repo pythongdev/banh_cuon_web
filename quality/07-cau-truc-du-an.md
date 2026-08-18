@@ -1,6 +1,6 @@
 # Bộ khung dự án — file nào tồn tại, lane nào giữ, cắt cái gì
 
-> Cập nhật **2026-08-14** · Lane sở hữu: **NON-CODE**. Nhà của **bộ khung thư mục cho một dự án mới**:
+> Cập nhật **2026-08-19** · Lane sở hữu: **NON-CODE**. Nhà của **bộ khung thư mục cho một dự án mới**:
 > *file nào được phép tồn tại, mỗi file giữ sự thật gì, lệnh nào bắt được khi nó trôi.*
 > Bộ khung thật của dự án này ở [CLAUDE.md](../CLAUDE.md) §1–§2; lệch ⇒ **CLAUDE.md thắng**, dòng ở đây là bug.
 >

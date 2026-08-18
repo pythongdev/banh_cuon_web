@@ -1,6 +1,6 @@
 # AGENTS.md — lane NON-CODE (tài liệu, kế hoạch, quyết định)
 
-> Cập nhật **2026-08-10**. Luật chung ở [/CLAUDE.md](../CLAUDE.md) — không chép về đây.
+> Cập nhật **2026-08-19**. Luật chung ở [/CLAUDE.md](../CLAUDE.md) — không chép về đây.
 > Lane này sở hữu: [task.md](../task.md) · [finding.md](../finding.md) · [step.md](../step.md) ·
 > [status/](../status/README.md) · [quality/](../quality/README.md) · thư mục này · [README.md](../README.md) · `CLAUDE.md`.
 >

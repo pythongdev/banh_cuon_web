@@ -1,6 +1,6 @@
 # 02 — Luật Frontend (Next.js 16 + TypeScript)
 
-> Cập nhật **2026-08-14** · Lane sở hữu: **FE** · Dời từ `quality/03-frontend.md` (`git log --follow`).
+> Cập nhật **2026-08-19** · Lane sở hữu: **FE** · Dời từ `quality/03-frontend.md` (`git log --follow`).
 > Sự thật FE khác: [thiết kế](01-thiet-ke.md) · [hiện trạng](03-hien-trang.md) · [yêu cầu khi làm việc](04-yeu-cau.md) — cả bốn đã có đủ; ghi vào file nào xem [README.md §1](README.md).
 > Ngoài thư mục này: [design/backend/02-luat.md](../backend/02-luat.md) (hợp đồng API) · [quality/04-devops.md](../../quality/04-devops.md)
 

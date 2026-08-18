@@ -1,6 +1,6 @@
 # Cấu trúc monolith Go — bản tra cứu ngoài repo + phương án đã loại
 
-> Cập nhật **2026-08-18** · Lane sở hữu: **BE** ([CLAUDE.md §1](../../CLAUDE.md)).
+> Cập nhật **2026-08-19** · Lane sở hữu: **BE** ([CLAUDE.md §1](../../CLAUDE.md)).
 > **File này không giữ luật nào của dự án.** Luật đã chốt nằm ở
 > [01-thiet-ke.md §3.0](01-thiet-ke.md) (cấu trúc) và [§3.9](01-thiet-ke.md) (computer vision);
 > ràng buộc khi làm việc ở [04-yeu-cau.md](04-yeu-cau.md). **Lệch ⇒ hai file kia thắng.**

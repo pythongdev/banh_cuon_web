@@ -1,6 +1,6 @@
 # BA làm gì trong một dự án full-stack — bản tra cứu ngoài repo
 
-> Cập nhật **2026-08-18** · Lane sở hữu: **NON-CODE** (thư mục `design/BA/` chưa được khai vào
+> Cập nhật **2026-08-19** · Lane sở hữu: **NON-CODE** (thư mục `design/BA/` chưa được khai vào
 > bảng lane ở [CLAUDE.md §1](../../CLAUDE.md) — đó là việc owner chốt, xem mục 6).
 > **File này không giữ sự thật nào về dự án.** Nó giữ đúng một thứ chưa có nhà ở đâu khác:
 > **vai trò BA theo chuẩn ngoài** (BABOK/IIBA + mô tả công việc thực tế), và **chỗ nào của vai trò

@@ -1,6 +1,6 @@
 # Sổ finding — lane FE
 
-> Cập nhật **2026-08-18** · Lane sở hữu: **FE** · Sổ **finding** của riêng lane này.
+> Cập nhật **2026-08-19** · Lane sở hữu: **FE** · Sổ **finding** của riêng lane này.
 > Sổ **task** của lane: [task_FE.md](task_FE.md). Lane chưa tách vẫn dùng [/finding.md](../../finding.md).
 > **File này đo *đúng / sai*, không đo *xong / chưa*** — việc chưa tới lượt xây đi sổ task ([§7](../../CLAUDE.md)).
 > Mức, trạng thái, luật đóng: dùng nguyên khuôn ở [/finding.md §Quy ước](../../finding.md) — **không chép về đây** ([§2.1](../../CLAUDE.md)).
@@ -13,7 +13,7 @@ Hai câu hỏi, phải trả lời **có** cả hai:
 1. **Đang sai ngay bây giờ?** Chạy hết [task_FE.md](task_FE.md) + [/task.md](../../task.md) y như nó viết —
    dòng này còn không? **Còn** ⇒ finding. **Mất** ⇒ task. Câu mở đầu bằng *"chưa có X"* gần như luôn là task ([F-65](../../finding.md#f-65)).
 2. **Lane FE là lane phải sửa?** Nhà của finding là sổ của lane **sở hữu vùng phải sửa**, không phải lane phát hiện.
-   Sai ở `deploy/Caddyfile` ⇒ sổ chung (DEVOPS chưa tách); ở `be/api/openapi.yaml` ⇒ lane BE.
+   Sai ở `deploy/Caddyfile` ⇒ sổ chung (DEVOPS chưa tách); ở `code/be/api/openapi.yaml` ⇒ lane BE.
 
 **ID:** `F-FE-xx`, đánh số tăng dần trong file này, độc lập với `F-xx` của sổ chung. Số kế tiếp:
 
@@ -21,15 +21,18 @@ Hai câu hỏi, phải trả lời **có** cả hai:
 grep -o 'F-FE-[0-9]*' design/frontend/finding_FE.md | sort -u | tail -1
 ```
 
-## Nguồn chung của cả bảng dưới đây
+## Nguồn chung của bảy dòng đầu
 
-Bảy dòng dưới **cùng một nguyên nhân gốc**: [01-thiet-ke.md](01-thiet-ke.md) và [02-luat.md](02-luat.md)
+`F-FE-01` … `F-FE-07` **cùng một nguyên nhân gốc**: [01-thiet-ke.md](01-thiet-ke.md) và [02-luat.md](02-luat.md)
 được viết ngày **2026-08-14** dựa trên mô hình Next.js **trước 16**, trong khi `@latest` hôm nay là
 **Next 16.3** (tài liệu `lastUpdated 2026-08-07`). `fe/` còn **0 file** ([F-30](../../finding.md#f-30))
 nên chưa dòng nào nổ — chúng sẽ nổ **đúng lúc `T-23` chạy `create-next-app`**, tức lúc đắt nhất để phát hiện.
 
+`F-FE-08` **không** chung gốc đó: nó sinh ra từ đợt dời `be/` → `code/be/` ngày `2026-08-18`, và nó
+**chặn cả bảy dòng kia**, vì bảy dòng kia đều nói về một thư mục chưa ai chốt tên.
+
 Đây là finding chứ không phải task vì áp phép thử [§7](../../CLAUDE.md): chạy hết kế hoạch y như nó viết,
-bảy dòng này **vẫn còn** — không bước nào trong [/task.md](../../task.md) nói tới chúng, nên chúng không tự mất đi.
+tám dòng này **vẫn còn** — không bước nào trong [/task.md](../../task.md) nói tới chúng, nên chúng không tự mất đi.
 
 ## Bảng tổng hợp
 
@@ -42,6 +45,7 @@ bảy dòng này **vẫn còn** — không bước nào trong [/task.md](../../t
 | [F-FE-05](#f-fe-05) | 🟡 | Lệnh `create-next-app` ở `01 §4.1` **treo ở prompt tương tác** trên CLI 16 (thiếu `--yes`), và 3 trong 5 flag của nó nay đã là mặc định | 🔓 MỞ | `T-23` | **Nạp:** [01-thiet-ke §4.1](01-thiet-ke.md) · **Đóng đúng:** lệnh chạy hết trong một session không tương tác · **Bẫy:** agent treo trông giống mạng chậm |
 | [F-FE-06](#f-fe-06) | 🟡 | `01 §4.2` mô tả 4 route động (`menu/[slug]`, `t/[token]`, `orders/[code]`, `station/[code]`) mà không nói `params`/`searchParams`/`cookies()`/`headers()` ở Next 16 **đều là Promise** | 🔓 MỞ | `T-25`, `T-27`, `T-28` | **Nạp:** [01-thiet-ke §4.2](01-thiet-ke.md) · **Đóng đúng:** một dòng luật trong `02-luat` + mẫu `await params` trong `01` · **Bẫy:** mọi mẫu Next 14 trên mạng đều sai chỗ này |
 | [F-FE-07](#f-fe-07) | 🟡 | Hai quyết định trong cùng thư mục chống nhau: `01 §4.1` cài **axios**, `02 §2` chốt **type sinh từ `openapi.yaml`** — axios không nhận type theo path nên phải bọc tay, tức đẻ nhà thứ hai cho cùng một sự thật | 🔓 MỞ | `T-24` | **Nạp:** [01-thiet-ke §4.1](01-thiet-ke.md) + [02-luat §2](02-luat.md) · **Đóng đúng:** một client duy nhất, type đến thẳng từ `openapi.yaml`, không có lớp bọc tay ở giữa |
+| [F-FE-08](#f-fe-08) | 🟠 | `be/` đã dời sang **`code/be/`**, nhưng cả 5 file `design/frontend/` và `.gitignore` vẫn nói **`fe/`** — chưa ai chốt FE sẽ nằm ở `fe/` hay `code/fe/` | 🔓 MỞ | `T-23`, và cả `F-FE-01`…`F-FE-07` | **Nạp:** [03-hien-trang.md](03-hien-trang.md) + [/.gitignore](../../.gitignore) · **Đo:** `git ls-files | grep -c '^code/be/'` > 0 và `grep -c 'fe/.next' .gitignore` = 1 · **Đóng đúng:** một câu chốt đường dẫn + `.gitignore` khớp · **Bẫy:** `fe/` không tồn tại trên đĩa nên `ls` không báo gì |
 
 ---
 
@@ -167,7 +171,7 @@ Task: `T-FE-03`.
 **Mệnh đề đang sai.** Trong cùng thư mục, hai file chốt hai thứ chống nhau:
 
 - [01 §4.1](01-thiet-ke.md) cài `axios`.
-- [02 §2](02-luat.md) chốt **type sinh từ `be/api/openapi.yaml`**, gọi đó là *"biện pháp hiệu quả nhất của cả tầng FE"*,
+- [02 §2](02-luat.md) chốt **type sinh từ `code/be/api/openapi.yaml`**, gọi đó là *"biện pháp hiệu quả nhất của cả tầng FE"*,
   và vẽ sơ đồ `api-types.ts` → `api.ts` (*"client bọc fetch"* — chú ý: **fetch**, không phải axios).
 
 Axios không biết gì về `openapi.yaml`: nó trả `any`, nên phải viết tay một lớp bọc gán type cho từng endpoint.
@@ -182,6 +186,43 @@ người viết nhớ sửa cả hai.
 `openapi-typescript` đã chọn (`client.GET('/products/{slug}')` được kiểm cả path, query, body, response).
 Bỏ `axios` khỏi `01 §4.1`. Bằng chứng đóng: đổi tên một trường trong `openapi.yaml`, chạy `npm run gen:api`,
 `tsc --noEmit` phải **đỏ** — dán output. Task: `T-FE-08`.
+
+## F-FE-08
+
+**Mệnh đề đang sai.** Đo được bằng ba lệnh:
+
+```bash
+git ls-files | grep -c '^code/be/'                     # > 0 — BE đã ở code/be/
+git ls-files | grep -c '^fe/\|^code/fe/'               # 0  — FE chưa có ở đâu cả
+grep -n 'fe/' .gitignore                               # còn 'fe/.next/', 'fe/out/'
+grep -rn '`fe/' design/frontend/*.md | wc -l           # 5 file vẫn viết fe/
+```
+
+BE đã dời sang `code/be/` (thấy trong [02-luat §2](02-luat.md): `code/be/api/openapi.yaml`), nhưng
+FE thì **chưa ai chốt** — [03-hien-trang.md](03-hien-trang.md), [04-yeu-cau.md](04-yeu-cau.md) và
+[01-thiet-ke.md](01-thiet-ke.md) đều còn viết `fe/`, kể cả trong lệnh đo `git ls-files fe/ | wc -l`.
+Lệnh đó hôm nay ra `0`, và sẽ **vẫn ra `0`** kể cả sau khi `T-23` dựng xong app ở `code/fe/` — tức
+biên nhận của cả thư mục ([README §3 phép D](README.md)) đang **hỏng mà vẫn xanh**.
+
+**Vì sao là finding chứ không phải task.** Đây không phải *"chưa có thư mục FE"* (cái đó là `T-23`).
+Đây là **hai nguồn đang nói hai đường về cùng một đường dẫn**, và chạy hết kế hoạch y như nó viết thì
+mâu thuẫn đó vẫn còn nguyên.
+
+**Hỏng thành cái gì.** Hai đường, cả hai đều im lặng:
+
+1. `T-23` chạy `create-next-app` ở `code/fe/` ⇒ `.gitignore` vẫn ignore `fe/.next/`, **không** ignore
+   `code/fe/.next/` ⇒ commit đầu tiên của FE nuốt trọn thư mục build. Repo **chưa có remote**
+   ([F-25](../../finding.md#f-25)) nên không ai chặn hộ.
+2. Phép D của [README §3](README.md) — *"con số duy nhất cả thư mục này dựa vào"* — đo sai thư mục,
+   nên nó sẽ mãi báo `0` và **mọi khẳng định trong `design/frontend/` giữ nguyên quyền được tin sẵn**
+   kể cả khi code đã chạy khác. Đúng thứ [§2.2](../../CLAUDE.md) gọi là tài liệu thắng code.
+
+**Đóng đúng.** Một câu chốt đường dẫn (ở [03-hien-trang.md](03-hien-trang.md), vì đây là sự thật
+*hiện có gì*), `.gitignore` sửa theo, **và** 4 lệnh `git ls-files fe/` rải trong thư mục này trỏ đúng
+chỗ. Bằng chứng: `git check-ignore -v <đường-dẫn>/.next/x` ra đúng một dòng. Task: `T-FE-02`.
+
+**Cần ai.** Owner hoặc lane NON-CODE — `.gitignore` và cấu trúc thư mục gốc **không thuộc lane FE**
+([§2.4](../../CLAUDE.md)). Lane FE chỉ được đề xuất và chờ.
 
 ---
 

@@ -1,11 +1,11 @@
 # Nghiên cứu — schema `design/data_base` có phải best practice không?
 
-> Cập nhật **2026-08-18** · Lane sở hữu: **DB** · Loại: **nghiên cứu đối chiếu ngoài repo**.
+> Cập nhật **2026-08-19** · Lane sở hữu: **DB** · Loại: **nghiên cứu đối chiếu ngoài repo**.
 > Sự thật DB khác: [thiết kế](01-thiet-ke.md) · [luật](02-luat.md) · [hiện trạng](03-hien-trang.md) · [yêu cầu](04-yeu-cau.md).
 >
 > **File này KHÔNG phải nhà của sự thật nào về schema.** Nó giữ đúng một thứ chưa có ở đâu khác trong repo:
 > **kết quả đối chiếu schema của dự án với tài liệu/chuẩn ngoài** (MySQL manual, Square Catalog API, các pattern
-> có tên). Mọi mô tả schema ở đây là **trích để so sánh** — lệch với `be/migrations/` thì **code thắng**
+> có tên). Mọi mô tả schema ở đây là **trích để so sánh** — lệch với `code/be/migrations/` thì **code thắng**
 > ([CLAUDE.md §2](../../CLAUDE.md)).
 >
 > **Đề xuất trong file này chưa phải quyết định.** Cái nào owner đồng ý thì mở finding/task theo §5; chưa mở thì
@@ -13,13 +13,13 @@
 
 **Phạm vi đối chiếu.** Yêu cầu dự án: [project_preparation/prompt-fullstack.md](../../project_preparation/prompt-fullstack.md)
 (quán bánh cuốn 11 bàn, 6h–11h, 4 kênh bán, tiền mặt + VietQR tĩnh, MySQL 8.4 LTS).
-Schema thật đọc từ `be/migrations/000001…000005 + seed.sql` **tại commit `5bd2046`**, không đọc từ `01-thiet-ke.md`.
+Schema thật đọc từ `code/be/migrations/000001…000005 + seed.sql` **tại commit `5bd2046`**, không đọc từ `01-thiet-ke.md`.
 
 ```bash
 # lệnh dựng lại nền của file này
-grep -h 'CREATE TABLE' be/migrations/*.up.sql | wc -l     # số bảng
-grep -n 'ENUM' be/migrations/*.up.sql                      # các enum đang chạy
-grep -n 'COLLATE' be/migrations/*.up.sql | wc -l           # số bảng khai collation
+grep -h 'CREATE TABLE' code/be/migrations/*.up.sql | wc -l     # số bảng
+grep -n 'ENUM' code/be/migrations/*.up.sql                      # các enum đang chạy
+grep -n 'COLLATE' code/be/migrations/*.up.sql | wc -l           # số bảng khai collation
 ```
 
 ---
@@ -86,7 +86,7 @@ làm **mất đường về ID gốc** ở bảng option.
 MySQL/MariaDB **không có partial index** (`CREATE UNIQUE INDEX … WHERE …` như PostgreSQL). Cách chính thống
 để mô phỏng là **cột sinh trả `NULL` cho các hàng muốn loại trừ**, rồi `UNIQUE` lên cột đó — vì MySQL cho
 nhiều `NULL` trùng nhau trong unique index. Đây đúng là mẹo mà cộng đồng dùng cho soft delete, và
-[000004](../../be/migrations/000004_fix_open_key.up.sql) dùng đúng nó.
+[000004](../../code/be/migrations/000004_fix_open_key.up.sql) dùng đúng nó.
 
 Chi tiết làm đúng hơn số đông: điều kiện là `status IN ('open','billing')` chứ không phải `= 'open'`
 (vá [F-01](../../finding.md#f-01)). Việc **đặt tên đúng ngữ nghĩa** — "bàn còn nợ tiền" — thay vì bám theo
@@ -98,7 +98,7 @@ hơn ghi rất nhiều; `VIRTUAL` không làm phình clustered index, thêm cộ
 và **thêm/bỏ secondary index trên cột `VIRTUAL` là thao tác in-place**. Biểu thức ở đây là một `IF()` trên
 2 cột — rẻ nhất có thể.
 
-Chính [000004](../../be/migrations/000004_fix_open_key.up.sql) đã tự ghi cái giá phải trả của `STORED`:
+Chính [000004](../../code/be/migrations/000004_fix_open_key.up.sql) đã tự ghi cái giá phải trả của `STORED`:
 *"biểu thức của cột sinh STORED không sửa tại chỗ được → bỏ index + cột rồi tạo lại"*, và cảnh báo
 `ALGORITHM=COPY` khoá bảng. Với `VIRTUAL`, lần vá F-01 thứ hai (nếu enum `status` mọc thêm giá trị) sẽ rẻ hơn.
 
@@ -156,7 +156,7 @@ tương đương *và* không phụ thuộc vào bảng timezone của MySQL (th
 
 ### 2.1 🔴 `qr_token` sinh bằng `UUID()` — token đoán được
 
-[seed.sql:123-133](../../be/migrations/seed.sql) sinh token bàn bằng:
+[seed.sql:123-133](../../code/be/migrations/seed.sql) sinh token bàn bằng:
 
 ```sql
 ('Bàn 1',  REPLACE(UUID(), '-', ''), 4, 1),
@@ -295,7 +295,7 @@ Square làm ngược lại: modifier list là **đối tượng độc lập**, 
 `CatalogItem.modifier_list_info` — quan hệ **N:N**, và Square còn có hẳn endpoint
 `UpdateItemModifierLists` cho tình huống *"nhiều item cần gán lại cùng một modifier list"*.
 
-Cái giá phải trả trong repo này đọc được ngay ở [seed.sql](../../be/migrations/seed.sql): nhóm **"Nhân"**
+Cái giá phải trả trong repo này đọc được ngay ở [seed.sql](../../code/be/migrations/seed.sql): nhóm **"Nhân"**
 được khai **7 lần** (id 1–7), nhóm **"Lượng nhân"** khai **7 lần** (id 8–14), và **28 dòng option** lặp
 cùng một `price_delta`.
 
@@ -336,7 +336,7 @@ depends_on_option_id BIGINT UNSIGNED NULL   -- nhóm này chỉ hiện khi optio
 Một cột ⇒ phụ thuộc vào **đúng một** option. Nhưng luật thật của quán là:
 *"Lượng nhân hiện khi nhân **≠ Chay**"* — tức phụ thuộc vào **tập** {`thit`, `thit_mocnhi`}.
 
-Chính [seed.sql:78-80](../../be/migrations/seed.sql) đã phải viết ra chỗ hụt này bằng comment:
+Chính [seed.sql:78-80](../../code/be/migrations/seed.sql) đã phải viết ra chỗ hụt này bằng comment:
 
 > ```
 > -- depends_on_option_id trỏ tới option 'Thịt' của cùng món (gợi ý cho FE).
@@ -346,7 +346,7 @@ Chính [seed.sql:78-80](../../be/migrations/seed.sql) đã phải viết ra ch�
 >
 > Hai chữ **"gợi ý cho FE"** là chỗ đáng lo nhất: một cột trong DB tự nhận mình chỉ là gợi ý. Và đường dẫn
 > `service/pricing.go` trong comment **không còn tồn tại** sau lần chuyển sang module-first
-> (commit `9b4b883`) — file thật là [be/internal/menu/pricing.go](../../be/internal/menu/pricing.go).
+> (commit `9b4b883`) — file thật là [code/be/internal/menu/pricing.go](../../code/be/internal/menu/pricing.go).
 > Con trỏ duy nhất từ dữ liệu tới nửa luật còn lại đang trỏ vào chỗ trống.
 
 Đây không phải lỗi nhỏ về tiện dụng, nó **vỡ đúng nguyên tắc mở đầu của [02-luat](02-luat.md)**:
@@ -379,7 +379,7 @@ một dòng comment trong file `.sql`.
 
 ### 2.6 🟠 `order_item_options` thiếu khoá ngoại về option gốc
 
-`order_items` giữ cả hai: `product_id` (FK, thêm ở [000005](../../be/migrations/000005_order_constraints.up.sql))
+`order_items` giữ cả hai: `product_id` (FK, thêm ở [000005](../../code/be/migrations/000005_order_constraints.up.sql))
 **và** snapshot `product_name`. Đúng bài — snapshot cho hoá đơn, FK cho phân tích.
 
 `order_item_options` thì **chỉ có snapshot**: `group_name`, `option_name`, `price_delta`. Không `option_id`,
@@ -486,7 +486,7 @@ hình trạm thì **cân nhắc bảng `stations` trước khi gõ tên trạm v
 Gộp vào một cột ⇒ sáng mai nhân viên bật lại "hết món" là **món đã bỏ menu sống lại** trên web khách.
 
 Ngoài ra đây là chỗ **tài liệu đang mô tả một cột không tồn tại**: [02-luat §7](02-luat.md) ghi *"Cột
-`is_active`, không `DELETE`"*, và [000005](../../be/migrations/000005_order_constraints.up.sql) có comment
+`is_active`, không `DELETE`"*, và [000005](../../code/be/migrations/000005_order_constraints.up.sql) có comment
 *"món ngừng bán dùng `is_active`"* — nhưng `products` chỉ có `is_available`. Xem [§4.1](#41-tài-liệu-nhắc-tên-cột-không-tồn-tại).
 
 **Cách sửa đề xuất:** thêm `is_active BOOLEAN NOT NULL DEFAULT TRUE` (soft delete thật), giữ `is_available`
@@ -590,7 +590,7 @@ Bốn chỗ dưới đây phát hiện được **chỉ vì** nghiên cứu này
 `products` **không có** `is_active`. Nhưng:
 
 - [02-luat §7](02-luat.md): *"Xoá cứng món … → Cột `is_active`, không `DELETE`"*
-- [000005_order_constraints.up.sql](../../be/migrations/000005_order_constraints.up.sql): *"món ngừng bán dùng `is_active`, không `DELETE`"*
+- [000005_order_constraints.up.sql](../../code/be/migrations/000005_order_constraints.up.sql): *"món ngừng bán dùng `is_active`, không `DELETE`"*
 - [03-hien-trang](03-hien-trang.md) chép lại y nguyên câu đó
 
 Ba nơi cùng nhắc một cột không có. Đây đúng là thứ [CLAUDE.md §2.1](../../CLAUDE.md) cảnh báo: **chép rồi trôi**.
@@ -599,31 +599,31 @@ Sửa cách nào phụ thuộc [§2.9](#29--is_available-gánh-hai-nghĩa-khác-
 
 ```bash
 # lệnh chứng minh
-grep -n 'is_active' be/migrations/000001_menu.up.sql   # không ra dòng nào trong CREATE TABLE products
-grep -rn 'is_active' design/data_base/ be/migrations/000005_order_constraints.up.sql
+grep -n 'is_active' code/be/migrations/000001_menu.up.sql   # không ra dòng nào trong CREATE TABLE products
+grep -rn 'is_active' design/data_base/ code/be/migrations/000005_order_constraints.up.sql
 ```
 
 ### 4.2 `01-thiet-ke.md` gọi cột là `pin_code`, migration đặt tên `pin_hash`
 
-[01-thiet-ke §2.3](01-thiet-ke.md) ghi `pin_code CHAR(60)`; [000002:18](../../be/migrations/000002_tables_staff.up.sql)
+[01-thiet-ke §2.3](01-thiet-ke.md) ghi `pin_code CHAR(60)`; [000002:18](../../code/be/migrations/000002_tables_staff.up.sql)
 là `pin_hash CHAR(60)`. **Code đúng hơn** — tên `pin_hash` nói thật rằng đây là bcrypt chứ không phải PIN trần.
 
 ```bash
-grep -n 'pin_' be/migrations/000002_tables_staff.up.sql design/data_base/01-thiet-ke.md
+grep -n 'pin_' code/be/migrations/000002_tables_staff.up.sql design/data_base/01-thiet-ke.md
 ```
 
 ### 4.3 `03-hien-trang.md` nói "chưa có seed `tables`" — nhưng seed.sql có 11 bàn
 
 [03-hien-trang mục "Chưa có"](03-hien-trang.md) ghi: *"**Seed `tables`** — chưa có bàn nào, chưa sinh `qr_token`"*.
-Thực tế [seed.sql:122-133](../../be/migrations/seed.sql) insert đủ 11 bàn kèm `qr_token`.
+Thực tế [seed.sql:122-133](../../code/be/migrations/seed.sql) insert đủ 11 bàn kèm `qr_token`.
 
 Chỗ này **nguy hơn một lỗi chính tả**, vì nó che mất [§2.1](#21--qr_token-sinh-bằng-uuid--token-đoán-được):
 ai đọc tài liệu sẽ tưởng token chưa sinh nên chưa cần lo, trong khi seed **đang sinh token yếu**. Ngược lại,
 *"Seed `staff` — chưa có tài khoản chủ quán"* thì **đúng**: `grep -c 'INSERT INTO staff' seed.sql` = 0.
 
 ```bash
-sed -n '120,133p' be/migrations/seed.sql        # 11 bàn có thật
-grep -c 'INSERT INTO staff' be/migrations/seed.sql   # 0 — vế này của tài liệu đúng
+sed -n '120,133p' code/be/migrations/seed.sql        # 11 bàn có thật
+grep -c 'INSERT INTO staff' code/be/migrations/seed.sql   # 0 — vế này của tài liệu đúng
 ```
 
 ### 4.4 `TEST_DB_DSN` thiếu `loc=` — lệch 7 tiếng chỉ trong test
@@ -631,7 +631,7 @@ grep -c 'INSERT INTO staff' be/migrations/seed.sql   # 0 — vế này của tà
 | Nơi | DSN |
 |---|---|
 | [.env.example:9](../../.env.example) | `…?parseTime=true&charset=utf8mb4&loc=Asia%2FHo_Chi_Minh` ✅ |
-| [be/internal/platform/testdb/testdb.go:7](../../be/internal/platform/testdb/testdb.go) | `…?parseTime=true&charset=utf8mb4` ❌ **thiếu `loc`** |
+| [code/be/internal/platform/testdb/testdb.go:7](../../code/be/internal/platform/testdb/testdb.go) | `…?parseTime=true&charset=utf8mb4` ❌ **thiếu `loc`** |
 
 `go-sql-driver/mysql` mặc định `loc=UTC`. Server chạy `--default-time-zone=+07:00` ⇒ cùng một hàng
 `TIMESTAMP`, production đọc ra `06:30 +07`, test đọc ra `06:30 UTC`. **Lệch đúng 7 tiếng** — đúng con số mà
@@ -655,13 +655,13 @@ hiện tại là **F-70**, nên các mã dưới đây là **dự kiến**, owne
 
 | Dự kiến | Lane | Mức | Mệnh đề sai | Lệnh chứng minh |
 |---|---|---|---|---|
-| F-71 | DB | 🔴 | `seed.sql` sinh `qr_token` bằng `UUID()` (UUIDv1, đoán được) trong khi thiết kế yêu cầu random | `grep -n 'UUID()' be/migrations/seed.sql` |
-| F-72 | DB | 🔴 | `utf8mb4_unicode_ci` (UCA 4.0.0) chỉ hỗ trợ **một phần** UCA, MySQL manual nêu đích danh tiếng Việt; cột hash + cột định danh đang chạy dưới collation `_ci` | `grep -c 'utf8mb4_unicode_ci' be/migrations/*.up.sql` |
-| F-73 | DB | 🟠 | 3 tài liệu + 1 migration nhắc cột `products.is_active` không tồn tại | `grep -n 'is_active' be/migrations/000001_menu.up.sql` |
-| F-74 | DB | 🟠 | `03-hien-trang` ghi "chưa seed `tables`" nhưng `seed.sql` insert 11 bàn | `sed -n '120,133p' be/migrations/seed.sql` |
-| F-75 | DB | 🟠 | `01-thiet-ke` ghi `pin_code`, migration là `pin_hash` | `grep -n 'pin_' be/migrations/000002_tables_staff.up.sql` |
-| F-76 | BE | 🟠 | `TEST_DB_DSN` mẫu thiếu `loc=` ⇒ test đọc TIMESTAMP lệch 7 tiếng so với production | `grep -n 'TEST_DB_DSN' be/internal/platform/testdb/testdb.go Makefile` |
-| F-77 | DB | 🟠 | Luật "Lượng nhân hiện khi nhân ≠ Chay" chỉ được mô tả **một nửa** trong dữ liệu; nửa còn lại là comment, và comment trỏ tới `service/pricing.go` **không tồn tại** | `sed -n '78,80p' be/migrations/seed.sql` rồi `ls be/internal/menu/pricing.go` |
+| F-71 | DB | 🔴 | `seed.sql` sinh `qr_token` bằng `UUID()` (UUIDv1, đoán được) trong khi thiết kế yêu cầu random | `grep -n 'UUID()' code/be/migrations/seed.sql` |
+| F-72 | DB | 🔴 | `utf8mb4_unicode_ci` (UCA 4.0.0) chỉ hỗ trợ **một phần** UCA, MySQL manual nêu đích danh tiếng Việt; cột hash + cột định danh đang chạy dưới collation `_ci` | `grep -c 'utf8mb4_unicode_ci' code/be/migrations/*.up.sql` |
+| F-73 | DB | 🟠 | 3 tài liệu + 1 migration nhắc cột `products.is_active` không tồn tại | `grep -n 'is_active' code/be/migrations/000001_menu.up.sql` |
+| F-74 | DB | 🟠 | `03-hien-trang` ghi "chưa seed `tables`" nhưng `seed.sql` insert 11 bàn | `sed -n '120,133p' code/be/migrations/seed.sql` |
+| F-75 | DB | 🟠 | `01-thiet-ke` ghi `pin_code`, migration là `pin_hash` | `grep -n 'pin_' code/be/migrations/000002_tables_staff.up.sql` |
+| F-76 | BE | 🟠 | `TEST_DB_DSN` mẫu thiếu `loc=` ⇒ test đọc TIMESTAMP lệch 7 tiếng so với production | `grep -n 'TEST_DB_DSN' code/be/internal/platform/testdb/testdb.go Makefile` |
+| F-77 | DB | 🟠 | Luật "Lượng nhân hiện khi nhân ≠ Chay" chỉ được mô tả **một nửa** trong dữ liệu; nửa còn lại là comment, và comment trỏ tới `service/pricing.go` **không tồn tại** | `sed -n '78,80p' code/be/migrations/seed.sql` rồi `ls code/be/internal/menu/pricing.go` |
 | F-78 | DB | 🟡 | [02-luat §3](02-luat.md) khai query CI chặn cột tiền kiểu float, nhưng không target `make` nào gọi | `grep -n 'information_schema' Makefile` → 0 hit |
 
 ### Nên thành TASK (chưa tới lượt xây, không phải lỗi)

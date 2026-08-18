@@ -1,6 +1,6 @@
 # Sổ finding — lane BA
 
-> Cập nhật **2026-08-18** · Lane sở hữu: **BA** · Sổ **finding** của riêng lane này.
+> Cập nhật **2026-08-19** · Lane sở hữu: **BA** · Sổ **finding** của riêng lane này.
 > Sổ **task** của lane: [task_BA.md](task_BA.md). Lane chưa tách vẫn dùng [/finding.md](../../finding.md).
 > **File này đo *đúng / sai*, không đo *xong / chưa*** — việc chưa tới lượt xây đi sổ task ([§7](../../CLAUDE.md)).
 > Mức, trạng thái, luật đóng: dùng nguyên khuôn ở [/finding.md §Quy ước](../../finding.md) — **không chép về đây** ([§2.1](../../CLAUDE.md)).

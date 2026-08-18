@@ -1,6 +1,6 @@
 # Backend — luật phân định trong lane BE
 
-> Cập nhật **2026-08-18** · Lane sở hữu: **BE** ([CLAUDE.md §1](../../CLAUDE.md)).
+> Cập nhật **2026-08-19** · Lane sở hữu: **BE** ([CLAUDE.md §1](../../CLAUDE.md)).
 > **File này không giữ sự thật nào về backend** — sự thật nằm ở bốn file `01`–`04` cạnh đây (cộng
 > [nghien-cuu-cau-truc.md](nghien-cuu-cau-truc.md), file *giải thích*, không phải file luật), và
 > **lệch ⇒ code trong [code/be/](../../code/be/) thắng** ([CLAUDE.md §2](../../CLAUDE.md)).

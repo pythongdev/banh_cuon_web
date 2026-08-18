@@ -1,48 +1,19 @@
-package store_test
+package menu_test
 
 import (
 	"context"
-	"database/sql"
-	"os"
 	"testing"
 
-	_ "github.com/go-sql-driver/mysql"
-
 	"banhcuon/internal/menu"
-	"banhcuon/internal/store"
+	"banhcuon/internal/platform/testdb"
 )
-
-// Test tích hợp: cần MySQL đã chạy migration và nạp seed.
-//
-//	cd deploy && docker compose --env-file ../.env up -d
-//	docker compose --env-file ../.env --profile tools run --rm seed
-//	TEST_DB_DSN='banhcuon:changeme_app@tcp(127.0.0.1:3306)/banhcuon?parseTime=true&charset=utf8mb4' \
-//	  go test ./internal/store/
-//
-// Không có TEST_DB_DSN thì bỏ qua, để `go test ./...` vẫn chạy được offline.
-func openTestDB(t *testing.T) *sql.DB {
-	t.Helper()
-	dsn := os.Getenv("TEST_DB_DSN")
-	if dsn == "" {
-		t.Skip("bỏ qua: chưa đặt TEST_DB_DSN")
-	}
-	db, err := sql.Open("mysql", dsn)
-	if err != nil {
-		t.Fatalf("mở database: %v", err)
-	}
-	if err := db.Ping(); err != nil {
-		t.Fatalf("ping database: %v", err)
-	}
-	t.Cleanup(func() { db.Close() })
-	return db
-}
 
 func loadMenu(t *testing.T) map[string]menu.Product {
 	t.Helper()
-	s := store.New(openTestDB(t))
-	cats, err := s.Menu(context.Background())
+	s := menu.NewService(testdb.Open(t))
+	cats, err := s.All(context.Background())
 	if err != nil {
-		t.Fatalf("Menu(): %v", err)
+		t.Fatalf("All(): %v", err)
 	}
 	out := map[string]menu.Product{}
 	for _, c := range cats {

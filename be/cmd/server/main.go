@@ -1,8 +1,10 @@
+// Command server là *composition root* của backend: nơi DUY NHẤT được phép
+// biết tất cả các module và nối chúng lại với nhau. Không module nghiệp vụ nào
+// tự dựng dependency của mình — muốn thêm module thì thêm 3 dòng ở run().
 package main
 
 import (
 	"context"
-	"database/sql"
 	"errors"
 	"log"
 	"net/http"
@@ -13,11 +15,12 @@ import (
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
-	_ "github.com/go-sql-driver/mysql"
 
-	"banhcuon/internal/config"
-	"banhcuon/internal/handler"
-	"banhcuon/internal/store"
+	"banhcuon/internal/menu"
+	"banhcuon/internal/order"
+	"banhcuon/internal/platform/config"
+	"banhcuon/internal/platform/db"
+	"banhcuon/internal/shop"
 )
 
 func main() {
@@ -33,14 +36,14 @@ func run() error {
 	}
 	time.Local = cfg.Location
 
-	db, err := openDB(cfg.DSN)
+	conn, err := db.Open(cfg.DSN)
 	if err != nil {
 		return err
 	}
 	defer func() {
 		// Đóng lỗi lúc tắt máy vẫn phải thấy trong log: nó thường là dấu hiệu
 		// còn transaction chưa kết thúc, không phải chuyện vô hại.
-		if err := db.Close(); err != nil {
+		if err := conn.Close(); err != nil {
 			log.Printf("đóng kết nối MySQL: %v", err)
 		}
 	}()
@@ -62,15 +65,22 @@ func run() error {
 	r.GET("/healthz", func(c *gin.Context) {
 		ctx, cancel := context.WithTimeout(c.Request.Context(), 2*time.Second)
 		defer cancel()
-		if err := db.PingContext(ctx); err != nil {
+		if err := conn.PingContext(ctx); err != nil {
 			c.JSON(http.StatusServiceUnavailable, gin.H{"status": "db_down"})
 			return
 		}
 		c.JSON(http.StatusOK, gin.H{"status": "ok", "time": time.Now().Format(time.RFC3339)})
 	})
 
+	// --- wiring: dựng service của từng module, rồi nối cổng giữa chúng ---
+	menuSvc := menu.NewService(conn)
+	shopSvc := shop.NewService(conn, cfg.Location)
+	orderSvc := order.NewService(menuSvc, shopSvc) // menu.Service ⟶ order.Catalog, shop.Service ⟶ order.Shop
+
 	v1 := r.Group("/api/v1")
-	handler.New(store.New(db), cfg).Register(v1)
+	shop.NewAPI(shopSvc).Register(v1)
+	menu.NewAPI(menuSvc).Register(v1)
+	order.NewAPI(orderSvc).Register(v1)
 
 	srv := &http.Server{
 		Addr:              ":" + cfg.Port,
@@ -94,33 +104,6 @@ func run() error {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
 	return srv.Shutdown(ctx)
-}
-
-// openDB thử lại vài lần vì trong docker-compose, backend hay khởi động
-// trước khi MySQL sẵn sàng nhận kết nối.
-func openDB(dsn string) (*sql.DB, error) {
-	db, err := sql.Open("mysql", dsn)
-	if err != nil {
-		return nil, err
-	}
-	db.SetMaxOpenConns(25)
-	db.SetMaxIdleConns(10)
-	db.SetConnMaxLifetime(time.Hour)
-
-	var lastErr error
-	for i := 1; i <= 15; i++ {
-		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
-		lastErr = db.PingContext(ctx)
-		cancel()
-		if lastErr == nil {
-			log.Println("đã kết nối MySQL")
-			return db, nil
-		}
-		log.Printf("chờ MySQL (lần %d/15): %v", i, lastErr)
-		time.Sleep(2 * time.Second)
-	}
-	db.Close() //nolint:errcheck,gosec // đang trả lastErr của ping; lỗi đóng không thêm thông tin
-	return nil, lastErr
 }
 
 func requestLogger() gin.HandlerFunc {

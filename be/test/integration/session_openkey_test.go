@@ -1,4 +1,7 @@
-package store_test
+// Package integration giữ các test hồi quy về *ràng buộc của schema* — thứ
+// không thuộc riêng module nào vì nó là hợp đồng DB↔BE (CLAUDE.md §8).
+// Test của một module thì nằm trong chính thư mục module đó.
+package integration
 
 import (
 	"context"
@@ -9,6 +12,8 @@ import (
 	"testing"
 
 	mysqldriver "github.com/go-sql-driver/mysql"
+
+	"banhcuon/internal/platform/testdb"
 )
 
 // Hồi quy F-01 — ràng buộc "mỗi bàn tối đa 1 phiên chưa thanh toán xong".
@@ -23,7 +28,7 @@ import (
 //
 // Cần TEST_DB_DSN trỏ vào database đã migrate; không có thì bỏ qua.
 func TestOpenKeyChanPhienThuHaiKhiBanDangBilling(t *testing.T) {
-	db := openTestDB(t)
+	db := testdb.Open(t)
 	ctx := context.Background()
 	tableID := taoBanTam(t, db)
 

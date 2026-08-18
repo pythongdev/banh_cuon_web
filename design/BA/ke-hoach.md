@@ -1,11 +1,12 @@
-# 01 — Kế hoạch hoàn thành phần BA cho dự án này
+# Kế hoạch hoàn thành phần BA cho dự án này
 
-> Cập nhật **2026-08-18** · Lane sở hữu: **NON-CODE** (đến khi Bước 0 chốt).
-> Nền lý thuyết ở [00-nghien-cuu-vai-tro.md](00-nghien-cuu-vai-tro.md) — không chép về đây.
+> Cập nhật **2026-08-18** · Lane sở hữu: **BA** (`T-BA-01` đã dựng lane, 2026-08-18).
+> Nền lý thuyết ở [nghien-cuu-vai-tro.md](nghien-cuu-vai-tro.md) — không chép về đây.
 > **File này là kế hoạch, không phải nhà của sự thật nào.** Nó giữ đúng hai thứ chưa có ở đâu khác:
-> **thứ tự các bước BA + lý do của thứ tự đó**. Khi owner duyệt, mỗi bước thành **một dòng trong
-> [task.md](../../task.md)** (nhà thật của *"làm gì tiếp, theo thứ tự nào"*, [§2](../../CLAUDE.md)),
-> và nội dung từng bước rơi vào nhà ghi ở ô *Đầu ra*. Lúc đó file này **co lại còn phần "vì sao"**.
+> **lý do của từng bước + thứ tự**. Mỗi bước đã thành **một dòng trong
+> [task_BA.md](task_BA.md)** — sổ task của lane BA (mỗi lane một sổ riêng, [§2](../../CLAUDE.md)) —
+> và nội dung từng bước rơi vào nhà ghi ở ô *Đầu ra*. Trạng thái ✅ và biên nhận **chỉ** nằm ở sổ task;
+> đọc file này để biết *vì sao*, đọc [task_BA.md](task_BA.md) để biết *xong chưa* ([§2.1](../../CLAUDE.md)).
 
 ## 0. Kế hoạch này đứng ở đâu trong bức tranh lớn
 
@@ -176,7 +177,7 @@ Thứ tự sáu giai đoạn không phải sở thích — bốn ràng buộc é
 - **Vì sao.** `design/BA/` chưa có tên trong bảng lane [§1](../../CLAUDE.md). Ghi bừa vào đó thì không
   lane nào sở hữu, không lệnh nào gác ⇒ đúng loại nhà mà
   [quality/07 §1](../../quality/07-cau-truc-du-an.md) gọi là *lane không có lệnh đỏ thì lane đó trôi*.
-- **Ba đường** (nêu ở [00 §6](00-nghien-cuu-vai-tro.md)) — **đề xuất (b)**, nay có thêm hai chứng cứ:
+- **Ba đường** (nêu ở [bản tra cứu §6](nghien-cuu-vai-tro.md)) — **đề xuất (b)**, nay có thêm hai chứng cứ:
   prompt-fullstack §5.2 xếp `BA` ngang hàng các tầng khác, và §7 giao cho pha 0 bốn đầu ra bắt buộc
   mà **không đầu ra nào có nhà** trong repo hiện tại.
 - **Việc làm.** Thêm 1 dòng lane BA vào [§1](../../CLAUDE.md) (sở hữu `design/BA/**`, gói nạp
@@ -346,7 +347,7 @@ Thứ tự sáu giai đoạn không phải sở thích — bốn ràng buộc é
   ghi query đối chiếu là `—`; `I8` (bàn trống ⟺ không còn phiên mở) ghi thẳng *"phải chọn một nguồn sự
   thật"* — tức **một quyết định nghiệp vụ chưa ai ra**. Ba ô này là sản phẩm chính của bước, không phải
   phần dư.
-- **Đầu ra → nhà.** `design/BA/02-luat.md` + dòng mới ở [task.md](../../task.md)/[finding.md](../../finding.md).
+- **Đầu ra → nhà.** `design/BA/02-luat.md` + dòng mới ở [task_BA.md](task_BA.md)/[finding_BA.md](finding_BA.md), hoặc sổ của lane phải sửa nếu quy tắc đó không thuộc BA.
 - **Biên nhận.** 6 luật README + 11 ràng buộc §4 + 8 bất biến đều có 1 dòng; mỗi ô cột 3 rỗng kèm đúng
   1 mã `T-` hoặc `F-`.
 - **Ai làm được.** Agent (đối chiếu file, không cần hỏi ai) — trừ quyết định `I8`, cần owner.
@@ -370,7 +371,7 @@ Thứ tự sáu giai đoạn không phải sở thích — bốn ràng buộc é
 ### B5.2 — Chốt lịch soi lại · lane BA
 
 - **Vì sao.** Chỉ số không có lịch đọc thì không ai đọc. Đây là chỗ BABOK 8.5 (*Recommend Actions*)
-  nối ngược về [task.md](../../task.md). prompt-fullstack §6.6 đã có nhịp cho **kỹ thuật** (mỗi task /
+  nối ngược về [task_BA.md](task_BA.md). prompt-fullstack §6.6 đã có nhịp cho **kỹ thuật** (mỗi task /
   mỗi tối / trước deploy / mỗi tháng) nhưng **không có nhịp nào cho chỉ số nghiệp vụ**.
 - **Việc làm.** Chốt: đo lần đầu sau go-live bao lâu · ai đọc · kết quả ghi vào đâu · ai được mở task từ đó.
 - **Đầu ra → nhà.** `design/BA/02-luat.md`.
@@ -395,7 +396,7 @@ CÒN LẠI:              <1 dòng, việc của pha 1>
 Hai lưu ý khi mang khuôn này vào repo:
 
 - Bảng 7 cột của §5.3 là khuôn cho agent **ngoài** repo. Trong repo, nhà của task là
-  [task.md](../../task.md) với bộ cột của nó — lệch ⇒ **task.md thắng** ([§2](../../CLAUDE.md)).
+  [task_BA.md](task_BA.md) với bộ cột của nó — lệch ⇒ **sổ của lane thắng** ([§2](../../CLAUDE.md)).
   Cột đáng mang sang là *Hỏng thì mất gì*, viết bằng hậu quả ở quán (*"thu thiếu tiền bàn 5"*),
   vì §5.4 dùng đúng cột đó để phá thế hoà khi xếp thứ tự.
 - Dòng `BẤT BIẾN MỚI:` của §8 **thuộc pha 1**, không phải pha 0 — pha 0 chỉ giao quy tắc nghiệp vụ

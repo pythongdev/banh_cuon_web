@@ -1,4 +1,4 @@
-# 00 — BA làm gì trong một dự án full-stack (bản tra cứu ngoài repo)
+# BA làm gì trong một dự án full-stack — bản tra cứu ngoài repo
 
 > Cập nhật **2026-08-18** · Lane sở hữu: **NON-CODE** (thư mục `design/BA/` chưa được khai vào
 > bảng lane ở [CLAUDE.md §1](../../CLAUDE.md) — đó là việc owner chốt, xem mục 6).
@@ -111,7 +111,7 @@ RTM là thứ dễ bỏ nhất và đắt nhất khi thiếu: không có truy v�
 - **(b)** BA thành lane NON-CODE con, đủ bộ `01`–`04` như ba lane kia, biên nhận = lệnh đọc lại ([§8](../../CLAUDE.md)).
 - **(c)** Giữ đúng file này làm bản tra cứu, chưa mở lane, đến khi có việc BA thật sự.
 
-Kế hoạch 12 bước để đi hết phần việc BA (kèm biên nhận từng bước): [01-ke-hoach.md](01-ke-hoach.md).
+Kế hoạch 12 bước để đi hết phần việc BA (kèm biên nhận từng bước): [ke-hoach.md](ke-hoach.md).
 
 ## Nguồn
 

@@ -1,6 +1,6 @@
 # task.md — Việc tiếp theo là gì
 
-> Cập nhật **2026-08-14**. File này nối [status/](status/) (đang có gì) với [step.md](step.md)
+> Cập nhật **2026-08-18**. File này nối [status/](status/) (đang có gì) với [step.md](step.md)
 > (định làm gì) thành **một hàng đợi có thứ tự**.
 >
 > - [step.md](step.md) = kế hoạch đầy đủ, không có thứ tự thi công.
@@ -17,7 +17,7 @@ Hai bước, **đúng thứ tự**; đừng chép kết quả ra đây (`T-50`, 
 
 ```bash
 grep -n '^| \*\*T-' task.md | grep '🔺' | head -1   # 1. 🔺 chặn mọi session sau ⇒ làm trước
-sed -n '/^\*\*Đường găng/p' task.md | grep -o 'T-[0-9]*' | while read t; do grep -q "^| ~~\*\*$t\*\*~~" task.md || { echo "$t"; break; }; done   # 2. task đầu tiên chưa xong trên đường găng
+sed -n '/^\*\*Đường găng/p' task.md | grep -oE 'T-(BA-)?[0-9]+' | while read t; do grep -q "^| ~~\*\*$t\*\*~~" task.md design/BA/task_BA.md || { echo "$t"; break; }; done   # 2. task đầu tiên chưa xong trên đường găng (dò cả sổ lane đã tách)
 ```
 
 Hai lệnh trên rỗng ⇒ **bước 3**: `grep -o '^| \*\*T-[0-9]*\*\* ⚑[0-9]' task.md | sort -k3` —
@@ -159,8 +159,8 @@ mức độ và trạng thái của chúng nằm ở [finding.md](finding.md) �
 
 | # | Lane | Task | Context | Cần xong trước | Finding phải đóng | Đầu ra kiểm chứng được | Prompt mở session |
 |---|---|------|---------|----------------|-------------------|------------------------|-------------------|
-| **T-07** | NON-CODE ⚠️+DB | **Chốt ngữ nghĩa trạng thái** — `waiting` vs `todo` (bảng đề xuất đã có sẵn ở [F-06](finding.md#f-06)); bảng chuyển `orders.status` hợp lệ. Ghi thẳng vào comment `ENUM` trong migration | **Nạp:** [01-thiet-ke §3.4](design/backend/01-thiet-ke.md) · [03](design/data_base/03-hien-trang.md#rủi-ro-cần-theo-dõi) · [000003_orders.up.sql:67](be/migrations/000003_orders.up.sql#L67) · **Đã chốt:** bảng `waiting`/`todo` theo `channel` **đã có sẵn** trong [F-06](finding.md#f-06), kèm 2 hệ quả bắt buộc (trạm chỉ query `todo,doing` · đồng hồ đếm từ lúc lên `todo`) — task này **duyệt và ghi**, không thiết kế lại · **Bẫy:** ghi comment vào migration = file lane DB ⇒ chẻ task (§9) | — | — | **Ghi vào:** bảng chuyển `orders.status` → [design/backend/01-thiet-ke.md](design/backend/01-thiet-ke.md) §3.4 (**file lane BE** ⇒ vế này là task riêng, §2.4) · bảng `channel → waiting/todo` → comment `ENUM` ở [000003_orders.up.sql:67](be/migrations/000003_orders.up.sql#L67) (**lane DB**). Cả hai vế xong → đóng **[F-06](finding.md#f-06)**, **[F-07](finding.md#f-07)**. **Task giấy tờ, không code — nhưng bỏ qua là mỗi trạm hiểu một kiểu** | Lane: NON-CODE · task T-07 · `grep -n 'T-07' task.md` rồi làm theo §3. Dòng này chạm **3 lane** (NON-CODE duyệt · BE ghi `design/backend/01-thiet-ke.md §3.4` · DB ghi comment `ENUM` vào `000003_orders.up.sql`) ⇒ **CHẺ TRƯỚC KHI LÀM** (§9), đánh mã mới ngay trong `task.md`. Session này **chỉ duyệt** bảng đã có sẵn ở [F-06](finding.md#f-06), cấm thiết kế lại. Dừng khi 2 dòng task mới có mặt kèm cột *Chạm:* và *Đầu ra* của chúng — không dừng ở "đã đồng ý với F-06". |
-| **T-38** | NON-CODE | Chốt 3 việc trong scope chưa có thiết kế: trạm đóng gói cho luồng ship · quầy sửa/huỷ món · gộp/tách phiếu (**đẩy v2**) | **Nạp:** [finding.md F-05](finding.md#f-05) · [00-scope.md](project_preparation/00-scope.md) · **Đã chốt:** [F-05](finding.md#f-05) có sẵn đề xuất cả 3 (đóng gói cho `gap_banh`, phân biệt bằng `order.channel` · task `done` thì **không** huỷ món, chỉ giảm giá phiên · gộp/tách phiếu **đẩy v2**) · **Bẫy:** nhà của thiết kế BE **đã dời khỏi** `step.md` ở `T-67` — 2 việc đầu ghi vào [design/backend/01-thiet-ke.md](design/backend/01-thiet-ke.md) (**file lane BE** ⇒ chẻ, §2.4), không mở file thiết kế mới (§2.3) | — | — | **Ghi vào:** đóng gói + sửa/huỷ món → [design/backend/01-thiet-ke.md](design/backend/01-thiet-ke.md), mục mới đủ chi tiết để code thẳng ([F-05](finding.md#f-05) vế *Đóng đúng*) · gộp/tách phiếu → [step.md](step.md) §*Roadmap v2*, một dòng ghi rõ **hoãn v2** → đóng **[F-05](finding.md#f-05)** | Lane: NON-CODE · task T-38 · `grep -n 'T-38' task.md` rồi làm theo §3. Vế *gộp/tách phiếu → v2* **làm luôn**: 1 dòng vào `step.md` §*Roadmap v2*. Hai vế còn lại ghi vào `design/backend/01-thiet-ke.md` = **file lane BE** ⇒ mở task BE riêng, **không sửa hộ** (§2.4). Dừng khi `step.md` có dòng v2 **và** dòng task BE mới tồn tại — [F-05](finding.md#f-05) chỉ đóng khi đủ 3 vế, đừng đóng sớm. |
+| ~~**T-07**~~ ↗ | BA | **Đã dời sang [T-BA-14](design/BA/task_BA.md)** (2026-08-18) — chốt ngữ nghĩa trạng thái là *luồng nghiệp vụ*, lane **BA** sở hữu ([§1](CLAUDE.md)). Nội dung đầy đủ (Nạp · Đã chốt · Bẫy · cách chẻ 3 lane) đã **dời** sang sổ BA; ở đây chỉ còn con trỏ ([§2.1](CLAUDE.md)) | — | — | — | Theo [T-BA-14](design/BA/task_BA.md) — vẫn là dòng đóng **[F-06](finding.md#f-06)** + **[F-07](finding.md#f-07)** | — |
+| ~~**T-38**~~ ↗ | BA | **Đã dời sang [T-BA-15](design/BA/task_BA.md)** (2026-08-18) — 3 việc *chưa có thiết kế* đều là luồng nghiệp vụ của quán, lane **BA** sở hữu ([§1](CLAUDE.md)). Nội dung đầy đủ đã **dời** sang sổ BA; ở đây chỉ còn con trỏ ([§2.1](CLAUDE.md)) | — | — | — | Theo [T-BA-15](design/BA/task_BA.md) — vẫn là dòng đóng **[F-05](finding.md#f-05)** | — |
 | **T-08** | BE | `internal/order/service.go` — transaction: `CalcItemPrice` → `orders` + `order_items` + `order_item_options` (**snapshot tên + giá**) → `order_status_history` | **Nạp:** [01-thiet-ke §3.4](design/backend/01-thiet-ke.md) · [02](status/02-backend.md#việc-tiếp-theo) · [pricing.go](be/internal/menu/pricing.go), [menu/store.go](be/internal/menu/store.go), [order/service.go](be/internal/order/service.go) · **Đã chốt:** I3 + I7 ([quality/00 §1](quality/00-system-design.md)) — BE tính lại giá từ DB, snapshot tên+giá vào `order_items`; ngữ nghĩa `waiting`/`todo` do T-07 chốt · **Bẫy:** `CalcItemPrice` **đã có** ở `internal/menu/pricing.go` — gọi lại, đừng viết lại; module `order` **đã có khung** (`service.go` + `port.go`, mới có `Quote`) từ 2026-08-18 — viết tiếp vào đó, **đừng** tạo `internal/service/` ([01-thiet-ke §3.0](design/backend/01-thiet-ke.md), luật 3 ở [04-yeu-cau](design/backend/04-yeu-cau.md)) | T-07, T-38 | [F-06](finding.md#f-06), [F-07](finding.md#f-07), [F-23](finding.md#f-23) ✅ | Đặt đơn bằng `curl`, `SELECT` ra `order_items` có snapshot tên+giá → đóng **[F-16](finding.md#f-16)**, **[F-17](finding.md#f-17)** | Lane: BE · task T-08 · `grep -n 'T-08' task.md` rồi làm theo §3. Gọi lại `CalcItemPrice` ở `internal/menu/pricing.go`, **cấm viết lại** công thức giá. Toàn bộ ghi trong **một** transaction, snapshot tên + giá vào `order_items` (I3 + I7). Biên nhận: `make check` xanh **và** đặt đơn bằng `curl` rồi `SELECT` ra snapshot — dán cả hai output. Dừng khi `curl` chạy thật, không dừng ở "đã viết code". |
 | **T-37** | BE | `RecalcSession(ctx, tx, sessionID)` — **một hàm duy nhất** ghi `subtotal/discount/total`; checkout tính lại từ đầu; query đối chiếu bất biến I2 + I8 chạy mỗi tối | **Nạp:** [quality/00 §1](quality/00-system-design.md) — bất biến **I2** + **I8** và query đối chiếu viết sẵn trong mục đó · **Đã chốt:** `session.total` là **cache**, chỉ **một** hàm được ghi ([F-02](finding.md#f-02)); bàn `free` ⟺ phiên chưa đóng đang là 2 nguồn sự thật ([F-03](finding.md#f-03)) · **Bẫy:** checkout **tính lại từ đầu**, không tin cache | T-08 | [F-07](finding.md#f-07) | Huỷ món → tổng phiên đúng ngay; query đối chiếu ra 0 dòng lệch → đóng **[F-02](finding.md#f-02)**, **[F-03](finding.md#f-03)** |
 | **T-09** | BE | **Nổ combo → `order_tasks`** theo `product_components` × `product_stations` | **Nạp:** [01-thiet-ke §3.5](design/backend/01-thiet-ke.md) — bảng 6 task của "Đầy đủ tái" nằm ngay trong mục đó · **Đã chốt:** task sinh ở `waiting` hay `todo` **phụ thuộc `orders.channel`** (bảng ở [F-06](finding.md#f-06)) · **Bẫy:** nổ combo đọc từ `product_components` × `product_stations` (migration 000001), không hardcode danh sách trạm | T-08 | [F-06](finding.md#f-06) | Gọi 1 "Đầy đủ tái" → sinh đúng 6 task như bảng [§3.5](design/backend/01-thiet-ke.md); có test |
@@ -210,7 +210,7 @@ mức độ và trạng thái của chúng nằm ở [finding.md](finding.md) �
 | **T-32** | DEVOPS | `docker-compose.prod.yml` — không expose 3306/8080, **comment cảnh báo BE chỉ chạy 1 instance** | **Nạp:** [step.md §6.5](step.md) · [F-08](finding.md#f-08) · **Đã chốt:** BE **chỉ 1 instance** vì SSE in-memory — ghi thành **comment cạnh `replicas`** để người sau không tự scale · **Bẫy:** không expose 3306/8080 ra ngoài | T-31 | — | `nmap` từ ngoài chỉ thấy 80/443; comment `replicas` có mặt trong file → đóng **[F-08](finding.md#f-08)** |
 | **T-33** | DEVOPS | `deploy/backup.sh` (`gzip -t` + kiểm size, đẩy **rời khỏi VPS**) + **diễn tập restore thật** | **Nạp:** [step.md §6.7](step.md) · [F-27](finding.md#f-27) 🔴 · **Đã chốt:** *backup phải restore được* là 1 trong **3 thứ không thoả hiệp** ([quality/05 §G](quality/05-checklist.md)); bản dump phải nằm **rời khỏi VPS** · **Bẫy:** T-47 đang chờ **dump thật** của task này; backup chưa restore thử thì coi như chưa có | T-32 | — | Restore vào DB tạm, số đơn và doanh thu khớp → đóng **[F-27](finding.md#f-27)** |
 | **T-34** | DEVOPS | Tag image theo git SHA + thử rollback 30 giây | **Nạp:** [quality/04 §6](quality/04-devops.md) · [F-29](finding.md#f-29) · **Đã chốt:** phải có remote + CI (T-06) mới có chỗ đẩy image tag theo SHA · **Bẫy:** `push --force` và xoá branch là việc **owner** (§11) | T-06, T-32 | [F-22](finding.md#f-22) | Rollback về SHA trước, đo đúng ≤ 30s → đóng **[F-29](finding.md#f-29)** |
-| **T-35** | NON-CODE | Đào tạo nhân viên + chạy song song sổ giấy 1 tuần | **Nạp:** [step.md §7](step.md) · **Đã chốt:** chạy **song song sổ giấy 1 tuần**, 3 ngày liên tiếp khớp mới tính; **không deploy giờ bán 6h–11h** ([quality/05 §G](quality/05-checklist.md)) · **Bẫy:** task của **owner + nhân viên**, agent chỉ chuẩn bị tài liệu và số liệu đối chiếu | T-34 | — | **Ghi vào:** tài liệu đào tạo + bảng đối chiếu từng buổi → [step.md](step.md) §*Bước 7 — Ngay sau khi live* (mục 1 và 2 đã có khung sẵn). Biên nhận: 3 ngày liên tiếp số hệ thống khớp sổ giấy |
+| ~~**T-35**~~ ↗ | BA | **Đã dời sang [T-BA-16](design/BA/task_BA.md)** (2026-08-18) — đào tạo người + chạy song song sổ giấy là *quy trình quán*, lane **BA** sở hữu ([§1](CLAUDE.md)). Nội dung đầy đủ đã **dời** sang sổ BA; ở đây chỉ còn con trỏ ([§2.1](CLAUDE.md)) | — | T-34 | — | Theo [T-BA-16](design/BA/task_BA.md) | — |
 
 ---
 
@@ -224,8 +224,8 @@ T-01 commit ✅
                        └───────────────────────┴─ T-06 remote + CI ───────── T-34 rollback
 T-04 dọn tài liệu (cổng, README, index) ─ T-23 ↓
                      │
-T-07 chốt trạng thái ┤
-T-38 chốt 3 thiết kế ┴─→ T-08 service/order ─┬─ T-37 RecalcSession ─┐
+T-BA-14 chốt trạng thái  ┤  (sổ BA, ex T-07)
+T-BA-15 chốt 3 thiết kế  ┴─→ T-08 service/order ─┬─ T-37 RecalcSession ─┐
                                              ├─ T-09 nổ combo       │
                                              ├─ T-10 POST /orders ─ T-13 OpenAPI ─┐
                                              └─ T-11 giờ mở cửa                   │
@@ -240,7 +240,7 @@ T-23 create-next-app ─ T-24 API client ←────────────
                                                         └─ T-31 Caddy ─ T-32 prod ─ T-33 backup
 ```
 
-**Đường găng (critical path):** `T-01 ✅ → T-02 ✅ → T-36 ✅ → T-07 → T-08 → T-16 → T-20 → T-28 → T-31`.
+**Đường găng (critical path):** `T-01 ✅ → T-02 ✅ → T-36 ✅ → T-BA-14 → T-08 → T-16 → T-20 → T-28 → T-31`.
 Mọi task ngoài đường này đều có thể trượt vài ngày mà không ảnh hưởng ngày lên sóng.
 
 ---
@@ -253,7 +253,7 @@ finding không task nào đóng — nay là một lệnh, chạy từ gốc repo
 
 ```bash
 for f in $(grep '^| \[F-' finding.md | grep -v '✅ ĐÓNG' | grep -o 'F-[0-9]*' | sort -u); do
-  grep -q "finding.md#$(echo $f | tr 'A-Z' 'a-z'))" task.md || echo "BỎ RƠI: $f"
+  grep -q "finding.md#$(echo $f | tr 'A-Z' 'a-z'))" task.md design/*/task_*.md || echo "BỎ RƠI: $f"
 done
 ```
 

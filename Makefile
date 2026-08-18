@@ -14,7 +14,7 @@
 # Compose nằm ở deploy/, còn .env nằm ở gốc repo.
 COMPOSE := docker compose --env-file .env -f deploy/docker-compose.yml
 
-# DSN cho test tích hợp (be/internal/store). Không đặt thì các test đó tự bỏ qua.
+# DSN cho test tích hợp (code/be/internal/store). Không đặt thì các test đó tự bỏ qua.
 TEST_DB_DSN ?=
 
 # `go install` bỏ binary vào $(go env GOPATH)/bin, chỗ đó thường KHÔNG có trong
@@ -34,41 +34,41 @@ status:
 
 ## build: biên dịch toàn bộ backend
 build:
-	cd be && go build ./...
+	cd code/be && go build ./...
 
 ## vet: kiểm tra tĩnh có sẵn của Go
 vet:
-	cd be && go vet ./...
+	cd code/be && go vet ./...
 
 ## test: unit test backend, có -race (nhiều trạm bấm song song)
 test:
-	cd be && go test ./... -race
+	cd code/be && go test ./... -race
 
 ## test-int: chạy cả test tích hợp — cần MySQL đang chạy (make up)
 test-int:
-	cd be && TEST_DB_DSN='$(TEST_DB_DSN)' go test ./... -race -count=1
+	cd code/be && TEST_DB_DSN='$(TEST_DB_DSN)' go test ./... -race -count=1
 
 ## cover: test kèm báo cáo độ phủ
 cover:
-	cd be && go test ./... -race -coverprofile=cover.out && go tool cover -func=cover.out | tail -1
+	cd code/be && go test ./... -race -coverprofile=cover.out && go tool cover -func=cover.out | tail -1
 
 ## fmt: định dạng lại code Go
 fmt:
-	cd be && go fmt ./...
+	cd code/be && go fmt ./...
 
 ## tidy: dọn go.mod/go.sum
 tidy:
-	cd be && go mod tidy
+	cd code/be && go mod tidy
 
-## lint: golangci-lint theo be/.golangci.yml — đã nằm trong `check`
+## lint: golangci-lint theo code/be/.golangci.yml — đã nằm trong `check`
 lint:
 	@[ -x "$(GOLANGCI)" ] || { \
 		echo "Chưa cài golangci-lint. Cài đúng một lệnh:"; \
 		echo "  GOTOOLCHAIN=go1.26.5 go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.12.2"; \
 		echo "  (GOTOOLCHAIN là bắt buộc: linter build bằng Go cũ hơn 'go' directive"; \
-		echo "   trong be/go.mod thì từ chối chạy, và bước lint này đỏ.)"; \
+		echo "   trong code/be/go.mod thì từ chối chạy, và bước lint này đỏ.)"; \
 		exit 1; }
-	cd be && "$(GOLANGCI)" run
+	cd code/be && "$(GOLANGCI)" run
 
 ## up: bật MySQL + migrate + backend
 up:

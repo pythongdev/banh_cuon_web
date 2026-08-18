@@ -124,7 +124,7 @@ Khi quầy bấm thu tiền, phiên chuyển `open → billing` → `open_key` t
 
 Kịch bản thật: 7h30, quầy đang tính tiền bàn 5. Khách bàn 5 quét QR gọi thêm một suất. Hệ thống mở phiên mới. Suất đó rơi vào hoá đơn thứ hai mà không ai để ý → **thu thiếu tiền**, đúng lỗi mà `open_key` sinh ra để chống.
 
-**Đã vá trong code (2026-08-10)** — [000004_fix_open_key.up.sql](../be/migrations/000004_fix_open_key.up.sql)
+**Đã vá trong code (2026-08-10)** — [000004_fix_open_key.up.sql](../code/be/migrations/000004_fix_open_key.up.sql)
 bỏ index + cột sinh cũ và tạo lại:
 
 ```sql
@@ -133,7 +133,7 @@ GENERATED ALWAYS AS (IF(status IN ('open','billing'), table_id, NULL)) STORED
 
 Trước đó bản vá này mới chỉ nằm ở [step.md](../step.md) mục 2.3 — tài liệu ghi đã sửa
 trong khi migration thật vẫn là bản cũ, nên finding bị mở lại. Nghiệm thu bằng test
-`TestOpenKeyChanPhienThuHaiKhiBanDangBilling` ([be/internal/store](../be/internal/store/session_openkey_integration_test.go)),
+`TestOpenKeyChanPhienThuHaiKhiBanDangBilling` ([code/be/internal/store](../code/be/internal/store/session_openkey_integration_test.go)),
 không phải bằng dòng chữ này.
 
 Kèm quyết định nghiệp vụ đã ghi vào `step.md`: **bàn đang `billing` thì khoá gọi thêm món.** FE bàn hiện *"Quầy đang tính tiền — muốn gọi thêm xin báo nhân viên"*. Muốn gọi tiếp thì quầy đưa phiên `billing → open` trở lại.

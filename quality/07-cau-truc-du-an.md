@@ -25,7 +25,7 @@ git log --oneline | wc -l                                              # tổng 
 git log --format='%s' | sed 's/[\/:].*//' | sort | uniq -c | sort -rn  # commit theo lane
 find . -name '*.md' -not -path './.git/*' | wc -l                      # số nhà tài liệu
 find . -name '*.md' -not -path './.git/*' -print0 | xargs -0 cat | wc -l   # tổng dòng tài liệu
-find be fe -type f 2>/dev/null | wc -l                                 # số file code
+find code/be fe -type f 2>/dev/null | wc -l                                 # số file code
 grep -c '^### F-' ../finding.md                                        # tổng finding
 ```
 

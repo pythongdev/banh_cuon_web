@@ -3,8 +3,8 @@
 *.local
 
 # Go
-be/server
-be/uploads/
+code/be/server
+code/be/uploads/
 
 # Node
 node_modules/

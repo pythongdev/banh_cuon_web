@@ -33,7 +33,7 @@ services:
   # nếu MySQL chưa kịp sẵn sàng.
   migrate:
     image: migrate/migrate:v4.19.1
-    volumes: ["../be/migrations:/migrations:ro"]
+    volumes: ["../code/be/migrations:/migrations:ro"]
     command: ["-path", "/migrations", "-database", "${MIGRATE_URL}", "up"]
     depends_on:
       mysql: { condition: service_healthy }
@@ -48,14 +48,14 @@ services:
       MYSQL_DATABASE: ${MYSQL_DATABASE}
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
-    volumes: ["../be/migrations/seed.sql:/seed.sql:ro"]
+    volumes: ["../code/be/migrations/seed.sql:/seed.sql:ro"]
     entrypoint: ["sh", "-c"]
     command: ['mysql --default-character-set=utf8mb4 -h mysql -u"$$MYSQL_USER" -p"$$MYSQL_PASSWORD" "$$MYSQL_DATABASE" < /seed.sql && echo "Đã nạp thực đơn."']
     depends_on:
       mysql: { condition: service_healthy }
 
   be:
-    build: ../be
+    build: ../code/be
     environment:
       APP_ENV: ${APP_ENV}
       HTTP_PORT: ${HTTP_PORT}

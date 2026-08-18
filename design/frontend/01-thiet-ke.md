@@ -5,7 +5,7 @@
 > — cả bốn file **đã có đủ**; sự thật mới thì ghi vào file nào, xem [README.md §1](README.md).
 
 **Cảnh báo mạnh hơn bản DB/BE: `fe/` hiện có ĐÚNG 0 file code** ([F-30](../../finding.md#f-30)).
-DB có `.sql` chạy được, BE có `be/internal/` chạy được — nên hai file `01-thiet-ke.md` kia còn
+DB có `.sql` chạy được, BE có `code/be/internal/` chạy được — nên hai file `01-thiet-ke.md` kia còn
 **lệch được với code**. File này thì không: **toàn bộ nội dung dưới đây là ý định, chưa một dòng
 nào được code kiểm chứng.** Route, cấu trúc store, tên package — tất cả đều có thể sai ngay lần
 `create-next-app` đầu tiên, và khi đó **code thắng** ([CLAUDE.md §2](../../CLAUDE.md)): mở finding,

@@ -77,7 +77,7 @@ Giò trong combo **không** nhận tuỳ chọn nhân.
 | Suất **giò** | **1 giò + 4 bánh** |
 
 Giá không đổi (bảng 4.2 vẫn đúng) — đây là **thành phần bếp**, tức thứ quyết định phiếu xuống trạm,
-không phải thứ quyết định tiền. Hệ quả: [seed.sql](../be/migrations/seed.sql) hiện chỉ khai
+không phải thứ quyết định tiền. Hệ quả: [seed.sql](../code/be/migrations/seed.sql) hiện chỉ khai
 `product_components` cho **combo**, nên suất trứng và suất giò đang **nổ thiếu 4 bánh** ⇒ [F-68](../finding.md#f-68).
 
 **Ba câu chưa có câu trả lời — cần owner chốt, đang chặn `product_components` và phiếu bếp:**

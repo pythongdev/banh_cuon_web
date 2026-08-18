@@ -90,7 +90,7 @@ RTM là thứ dễ bỏ nhất và đắt nhất khi thiếu: không có truy v�
 | Xếp ưu tiên, thứ tự làm | [task.md](../../task.md) (🔺, đường găng, `⚑n`) |
 | Assess changes / cái gì đang sai | [finding.md](../../finding.md) |
 | Truy vết yêu cầu ↔ hiện thực | mục *Đối chiếu finding → task* cuối [task.md](../../task.md) + `03-hien-trang.md` từng lane |
-| Hợp đồng giữa hai lane | `be/api/openapi.yaml`, migration + test tích hợp ([§8](../../CLAUDE.md)) |
+| Hợp đồng giữa hai lane | `code/be/api/openapi.yaml`, migration + test tích hợp ([§8](../../CLAUDE.md)) |
 
 **Ba khoảng trống thật sự chưa có nhà** — đây mới là chỗ một lane BA đáng tồn tại:
 

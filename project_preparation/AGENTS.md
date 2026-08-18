@@ -13,7 +13,7 @@ Lane này **không có compiler**: chữ sai vẫn "build xanh". Nên mỗi thay
 
 | Vừa sửa gì | Lệnh phải dán kèm |
 |---|---|
-| Một con số trong tài liệu | lệnh đếm ra đúng số đó — vd `ls be/migrations/*.up.sql \| wc -l` |
+| Một con số trong tài liệu | lệnh đếm ra đúng số đó — vd `ls code/be/migrations/*.up.sql \| wc -l` |
 | Đóng một finding giấy tờ | `grep` ra **0 hit** của thứ vừa bỏ, hoặc đúng 1 hit của thứ vừa thêm |
 | Chốt một thiết kế | `sed -n '<dòng>,<dòng>p' step.md` in ra đoạn vừa ghi + dòng task trỏ tới nó |
 | Cập nhật `status/0X` | biên nhận của **lane đó** (`make check`, `make ps`…), không phải cảm nhận |

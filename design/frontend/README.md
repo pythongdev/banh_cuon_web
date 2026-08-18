@@ -31,7 +31,7 @@ Bốn dòng dưới đây **không thuộc thư mục này**, đừng viết và
 | Đang có cái **sai ngay bây giờ** | [finding.md](../../finding.md) — phép thử finding↔task ở [§7](../../CLAUDE.md) |
 | Việc **chưa tới lượt xây** | [task.md](../../task.md) + [step.md](../../step.md) |
 | Luật áp cho **mọi lane** | [CLAUDE.md](../../CLAUDE.md) — không chép mảnh về đây |
-| Hợp đồng FE↔BE, FE↔DEVOPS | [Makefile](../../Makefile) và `be/api/openapi.yaml` (**chưa tồn tại** — `T-13` sinh ra nó) — **file của lane khác**, thấy sai thì mở finding, đừng tiện tay sửa, [§2.4](../../CLAUDE.md) |
+| Hợp đồng FE↔BE, FE↔DEVOPS | [Makefile](../../Makefile) và `code/be/api/openapi.yaml` (**chưa tồn tại** — `T-13` sinh ra nó) — **file của lane khác**, thấy sai thì mở finding, đừng tiện tay sửa, [§2.4](../../CLAUDE.md) |
 
 ## 2. Bốn file lệch nhau thì file nào thắng
 

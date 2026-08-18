@@ -41,8 +41,8 @@ Số dưới đây chụp ngày **2026-08-14**: 47 session · 108 prompt · 62 c
 
 | Phần | Đo bằng | Hiện trạng |
 |------|---------|-----------|
-| DB | `ls be/migrations/*.up.sql` | 5 migration + seed |
-| BE | `find be -type f \| wc -l` | pricing + test, store + 2 integration test, handler menu, config, Dockerfile |
+| DB | `ls code/be/migrations/*.up.sql` | 5 migration + seed |
+| BE | `find code/be -type f \| wc -l` | pricing + test, store + 2 integration test, handler menu, config, Dockerfile |
 | FE | `find fe -type f \| wc -l` | **rỗng** — `F-30`, `F-59` |
 | Deploy | `make up` | compose + Caddy có, chưa CI (`F-25`), chưa backup (`F-27`) |
 

@@ -4,14 +4,14 @@
 > Sự thật DB khác: [luật](02-luat.md) · [hiện trạng](03-hien-trang.md) · [yêu cầu khi làm việc](04-yeu-cau.md).
 
 **File này giữ *ý định thiết kế*, không giữ schema đang chạy.** Schema thật ở
-[be/migrations/](../../be/migrations/) — SQL dưới đây là bản viết gọn cho người đọc lần đầu,
+[code/be/migrations/](../../code/be/migrations/) — SQL dưới đây là bản viết gọn cho người đọc lần đầu,
 có chỗ **cố ý khác** file thật (rõ nhất: `open_key` ở mục 2.3). **Lệch ⇒ code thắng**
 ([CLAUDE.md §2](../../CLAUDE.md)): mở finding, đừng sửa `.sql` cho khớp chữ ở đây.
 
 Đọc schema đang chạy:
 
 ```bash
-grep -h 'CREATE TABLE' be/migrations/*.up.sql          # danh sách bảng
+grep -h 'CREATE TABLE' code/be/migrations/*.up.sql          # danh sách bảng
 mysql "$DSN" -e 'SHOW CREATE TABLE table_sessions\G'   # bảng thật sau mọi migration
 ```
 
@@ -41,7 +41,7 @@ staff        store_settings
 
 ## 2.2 Migration 1 — Menu
 
-`be/migrations/000001_menu.up.sql`:
+`code/be/migrations/000001_menu.up.sql`:
 
 ```sql
 CREATE TABLE categories (
@@ -136,7 +136,7 @@ CREATE TABLE product_stations (
 
 ## 2.3 Migration 2 — Bàn, phiên bàn, nhân viên
 
-`be/migrations/000002_tables_staff.up.sql`:
+`code/be/migrations/000002_tables_staff.up.sql`:
 
 ```sql
 CREATE TABLE tables (
@@ -203,16 +203,16 @@ ALTER TABLE table_sessions
 
 Test bắt buộc: mở phiên bàn 5 → chuyển `billing` → thử mở phiên thứ hai trên bàn 5 → phải lỗi duplicate key.
 Đã viết: `TestOpenKeyChanPhienThuHaiKhiBanDangBilling` trong
-[be/internal/store/session_openkey_integration_test.go](../../be/internal/store/session_openkey_integration_test.go)
+[code/be/internal/store/session_openkey_integration_test.go](../../code/be/internal/store/session_openkey_integration_test.go)
 — chạy bằng `make test-int TEST_DB_DSN=…`.
 
-> **Trong repo thật**, `open_key` được tạo *inline* ở [000002](../../be/migrations/000002_tables_staff.up.sql) với
-> bản cũ (`= 'open'`, có lỗi), rồi vá bằng [000004_fix_open_key](../../be/migrations/000004_fix_open_key.up.sql).
+> **Trong repo thật**, `open_key` được tạo *inline* ở [000002](../../code/be/migrations/000002_tables_staff.up.sql) với
+> bản cũ (`= 'open'`, có lỗi), rồi vá bằng [000004_fix_open_key](../../code/be/migrations/000004_fix_open_key.up.sql).
 > Đoạn `ALTER` ở trên là cách viết gọn cho người đọc lần đầu — muốn biết schema đang chạy thì đọc 000004.
 
 ## 2.4 Migration 3 — Đơn hàng, việc theo trạm, thanh toán
 
-`be/migrations/000003_orders.up.sql`:
+`code/be/migrations/000003_orders.up.sql`:
 
 ```sql
 CREATE TABLE orders (
@@ -358,7 +358,7 @@ CREATE TABLE store_settings (
 
 ## 2.5 Dữ liệu seed — menu thật của quán
 
-`be/migrations/seed.sql`:
+`code/be/migrations/seed.sql`:
 
 ```sql
 INSERT INTO categories (id, name, slug, sort_order) VALUES

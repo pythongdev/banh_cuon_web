@@ -2,7 +2,7 @@
 
 > **Stack:** MySQL 8.4 LTS + Go 1.26 (Gin + sqlc) + Next.js 16 (App Router, TypeScript, Tailwind 4)
 > + Docker Compose + Caddy 2.11.
-> Con số ở trên chỉ để đọc cho nhanh — **version chốt nằm ở [be/go.mod](be/go.mod) và
+> Con số ở trên chỉ để đọc cho nhanh — **version chốt nằm ở [code/be/go.mod](code/be/go.mod) và
 > [deploy/docker-compose.yml](deploy/docker-compose.yml)**; lệch thì hai file đó thắng.
 > **Phạm vi đã chốt:** xem [project_preparation/00-scope.md](project_preparation/00-scope.md).
 
@@ -125,7 +125,7 @@ mkdir -p be fe deploy docs
 
 ```
 banh_cuon_web/
-├── be/
+├── code/be/
 │   ├── cmd/server/main.go
 │   ├── internal/
 │   │   ├── config/         # đọc ENV
@@ -270,7 +270,7 @@ services:
       retries: 10
 
   be:
-    build: ../be
+    build: ../code/be
     environment:
       DB_DSN: ${DB_DSN}
       JWT_SECRET: ${JWT_SECRET}

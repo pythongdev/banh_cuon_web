@@ -66,21 +66,21 @@ row 'commit chạm code' "$(git log --format='%h' | while read -r h; do
   git show --name-only --format='' "$h" | grep -qE '\.(go|sql|ts|tsx)$' && echo x; done | wc -l | tr -d ' ') / $(git rev-list --count HEAD)"
 
 printf '\nBACKEND\n'
-row 'go' "$(awk '/^go /{print $2}' be/go.mod 2>/dev/null) (toolchain $(awk '/^toolchain /{print $2}' be/go.mod 2>/dev/null))"
+row 'go' "$(awk '/^go /{print $2}' code/be/go.mod 2>/dev/null) (toolchain $(awk '/^toolchain /{print $2}' code/be/go.mod 2>/dev/null))"
 # chỉ khối require trực tiếp đầu tiên — khối thứ hai là indirect, dài vô ích
-row 'thư viện' "$(awk '/^require \(/{n++} n==1 && /^\t/{printf "%s %s · ", $1, $2} /^\)/{if(n==1) exit}' be/go.mod 2>/dev/null | sed 's|github.com/||g; s/ · $//')"
-row 'file .go (nguồn)' "$(git ls-files 'be/*.go' | grep -vc '_test\.go$')"
-row 'file .go (test)' "$(git ls-files 'be/*.go' | grep -c '_test\.go$')"
-row 'hàm test' "$(git ls-files 'be/*_test.go' | xargs grep -h '^func Test' 2>/dev/null | wc -l | tr -d ' ')"
+row 'thư viện' "$(awk '/^require \(/{n++} n==1 && /^\t/{printf "%s %s · ", $1, $2} /^\)/{if(n==1) exit}' code/be/go.mod 2>/dev/null | sed 's|github.com/||g; s/ · $//')"
+row 'file .go (nguồn)' "$(git ls-files 'code/be/*.go' | grep -vc '_test\.go$')"
+row 'file .go (test)' "$(git ls-files 'code/be/*.go' | grep -c '_test\.go$')"
+row 'hàm test' "$(git ls-files 'code/be/*_test.go' | xargs grep -h '^func Test' 2>/dev/null | wc -l | tr -d ' ')"
 printf '  %-22s\n' 'endpoint đang đăng ký:'
-grep -rhoE '\.(GET|POST|PATCH|PUT|DELETE)\("[^"]*"' be/cmd be/internal --include='*.go' 2>/dev/null \
+grep -rhoE '\.(GET|POST|PATCH|PUT|DELETE)\("[^"]*"' code/be/cmd code/be/internal --include='*.go' 2>/dev/null \
   | sed 's/(\"/ /; s/\"$//; s/^\./    /' | sort -u
-row 'tổng endpoint' "$(grep -rhoE '\.(GET|POST|PATCH|PUT|DELETE)\("[^"]*"' be/cmd be/internal --include='*.go' 2>/dev/null | sort -u | wc -l | tr -d ' ')"
+row 'tổng endpoint' "$(grep -rhoE '\.(GET|POST|PATCH|PUT|DELETE)\("[^"]*"' code/be/cmd code/be/internal --include='*.go' 2>/dev/null | sort -u | wc -l | tr -d ' ')"
 
 printf '\nDATABASE\n'
-row 'migration (cặp up/down)' "$(git ls-files 'be/migrations/*.up.sql' | wc -l | tr -d ' ') up / $(git ls-files 'be/migrations/*.down.sql' | wc -l | tr -d ' ') down"
-row 'bảng (CREATE TABLE)' "$(git ls-files 'be/migrations/*.up.sql' | xargs grep -ch 'CREATE TABLE' 2>/dev/null | awk '{s+=$1} END{print s}')"
-row 'seed' "$(git ls-files 'be/migrations/seed.sql' | wc -l | tr -d ' ') file"
+row 'migration (cặp up/down)' "$(git ls-files 'code/be/migrations/*.up.sql' | wc -l | tr -d ' ') up / $(git ls-files 'code/be/migrations/*.down.sql' | wc -l | tr -d ' ') down"
+row 'bảng (CREATE TABLE)' "$(git ls-files 'code/be/migrations/*.up.sql' | xargs grep -ch 'CREATE TABLE' 2>/dev/null | awk '{s+=$1} END{print s}')"
+row 'seed' "$(git ls-files 'code/be/migrations/seed.sql' | wc -l | tr -d ' ') file"
 
 printf '\nFRONTEND\n'
 row 'file trong fe/' "$(git ls-files 'fe/*' | wc -l | tr -d ' ')"
@@ -130,7 +130,7 @@ rm -f /tmp/.status_links.$$
 [ "$n" = "0" ] && printf '  ✅ mọi link tài liệu đều trỏ vào file có thật và đã vào git\n'
 
 printf '\nLỆCH PHIÊN BẢN — tài liệu nói gì so với go.mod\n'
-gover=$(awk '/^go /{print $2}' be/go.mod 2>/dev/null | cut -d. -f1,2)
+gover=$(awk '/^go /{print $2}' code/be/go.mod 2>/dev/null | cut -d. -f1,2)
 lech=$(grep -rnoE 'Go 1\.[0-9]+' --include='*.md' . 2>/dev/null | grep -v "Go $gover")
 if [ -n "$lech" ]; then
   printf '  ⛔ go.mod nói Go %s, tài liệu nói khác:\n' "$gover"

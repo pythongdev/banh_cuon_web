@@ -57,7 +57,7 @@ cd deploy && docker compose --env-file ../.env down -v       # xoá sạch cả 
 ## Test
 
 ```bash
-cd be
+cd code/be
 go test ./...        # test tính giá — thuần Go, không cần database
 go build ./...
 ```
@@ -82,9 +82,9 @@ Không đặt `TEST_DB_DSN` thì các test này tự bỏ qua, `go test ./...` v
 | Combo đầy đủ (3 bánh cuốn + 1 trứng + 1 giò) | 26.000 | 30.000 | 34.000 |
 
 Giá tính theo công thức `giá chay + phụ thu nhân + phụ thu lượng nhân`, cài trong
-[be/migrations/seed.sql](be/migrations/seed.sql). Đổi giá thì sửa `base_price` và
+[code/be/migrations/seed.sql](code/be/migrations/seed.sql). Đổi giá thì sửa `base_price` và
 `price_delta` ở đó (hoặc sau này sửa trực tiếp trên trang Admin), rồi cập nhật
-bảng test trong [be/internal/menu/pricing_test.go](be/internal/menu/pricing_test.go).
+bảng test trong [code/be/internal/menu/pricing_test.go](code/be/internal/menu/pricing_test.go).
 
 ## Quy tắc không được phá
 

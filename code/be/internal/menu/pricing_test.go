@@ -6,7 +6,7 @@ import (
 )
 
 // ---------------------------------------------------------------------------
-// Fixture khớp đúng với be/migrations/seed.sql.
+// Fixture khớp đúng với code/be/migrations/seed.sql.
 // ID option cố định để test đọc dễ hiểu:
 //
 //	x1 = Chay, x2 = Thịt, x3 = Thịt + mộc nhĩ

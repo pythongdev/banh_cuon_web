@@ -51,9 +51,9 @@ export default [
 Đây là biện pháp hiệu quả nhất của cả tầng FE.
 
 ```
-be/api/openapi.yaml
+code/be/api/openapi.yaml
         │
-        │  npx openapi-typescript ../be/api/openapi.yaml -o src/lib/api-types.ts
+        │  npx openapi-typescript ../code/be/api/openapi.yaml -o src/lib/api-types.ts
         ▼
 fe/src/lib/api-types.ts   ← KHÔNG sửa tay, file sinh tự động
         │
@@ -66,7 +66,7 @@ Thêm vào `fe/package.json`:
 ```json
 {
   "scripts": {
-    "gen:api": "openapi-typescript ../be/api/openapi.yaml -o src/lib/api-types.ts",
+    "gen:api": "openapi-typescript ../code/be/api/openapi.yaml -o src/lib/api-types.ts",
     "typecheck": "tsc --noEmit"
   }
 }

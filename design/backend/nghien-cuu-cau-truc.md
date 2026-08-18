@@ -17,11 +17,11 @@
 
 ## 1. Hai câu hỏi phải trả lời
 
-1. `be/internal/` chia theo **tầng kỹ thuật** (`handler/`, `service/`, `store/`) hay theo
+1. `code/be/internal/` chia theo **tầng kỹ thuật** (`handler/`, `service/`, `store/`) hay theo
    **module nghiệp vụ** (`menu/`, `order/`, `shop/`)?
 2. Computer vision — sẽ thêm sau — chạy **trong** binary Go hay ở **tiến trình riêng**?
 
-Bối cảnh lúc quyết định, đo được chứ không ước lượng: `be/` có **9 file `.go`**, đồ thị import là
+Bối cảnh lúc quyết định, đo được chứ không ước lượng: `code/be/` có **9 file `.go`**, đồ thị import là
 `cmd/server → handler → {config, menu, store}` và `store → menu`. Tức repo đang **nửa module-first**
 (`menu/` là module thuần, không phụ thuộc ai) **nửa layer-first** (`handler/` + `store/` toàn cục).
 `T-08` sắp dựng `internal/service/` — đóng đinh vế layer-first thêm một tầng nữa.
@@ -44,7 +44,7 @@ Bối cảnh lúc quyết định, đo được chứ không ước lượng: `b
 
 **Tài liệu chính thức** — [go.dev/doc/modules/layout](https://go.dev/doc/modules/layout) — không đưa
 một cây cố định; nó cho layout **mọc dần theo kích cỡ**, qua 7 mức. Mức "server project", đúng loại
-của `be/`, chỉ nói ba điều:
+của `code/be/`, chỉ nói ba điều:
 
 ```
 go.mod        ở gốc module
@@ -52,7 +52,7 @@ internal/     TOÀN BỘ logic — đây là biên giới DUY NHẤT Go toolchai
 cmd/<binary>/ mỗi binary một thư mục
 ```
 
-**Hệ quả cho dự án này:** `be/` đã đúng khuôn chính thức ở mức thư mục gốc **từ trước**. Câu hỏi 1
+**Hệ quả cho dự án này:** `code/be/` đã đúng khuôn chính thức ở mức thư mục gốc **từ trước**. Câu hỏi 1
 không phải là "có theo chuẩn không" — không có chuẩn nào để theo — mà là **chia bên trong `internal/`
 thế nào**, thứ tài liệu chính thức cố ý không trả lời.
 

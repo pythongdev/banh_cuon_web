@@ -22,6 +22,7 @@ Lane: BE · task T-08 · nạp: design/backend/04-yeu-cau.md + 02-luat.md · bi�
 
 | Lane | Prompt nói tới | Lane sở hữu file nào | Nạp đúng gói này | Biên nhận |
 |------|----------------|----------------------|------------------|-----------|
+| **BA** | quy trình quán, luồng nghiệp vụ, vai & quyền, quy tắc nghiệp vụ, thước đo, câu hỏi cho owner | `design/BA/**` | [design/BA/04-yeu-cau.md](design/BA/04-yeu-cau.md) + đúng file sẽ sửa | **lệnh đọc lại** — 4 lệnh ở [04 §4](design/BA/04-yeu-cau.md) |
 | **DB** | bảng, cột, index, migration, seed, ràng buộc, `.sql` | `be/migrations/**`, `design/data_base/**` | [design/data_base/04-yeu-cau.md](design/data_base/04-yeu-cau.md) + file `.sql` đang chạm + [02-luat](design/data_base/02-luat.md) | `make test-int` |
 | **BE** | API, endpoint, handler, service, store, Go, transaction, auth, SSE, tính giá | `be/**` trừ `migrations/`, `design/backend/**` | [design/backend/04-yeu-cau.md](design/backend/04-yeu-cau.md) + [02-luat](design/backend/02-luat.md) + [03-hien-trang](design/backend/03-hien-trang.md) | `make check` |
 | **FE** | trang, giao diện, Next, component, giỏ hàng, màn hình trạm, QR bàn | `fe/**`, `design/frontend/**` | [design/frontend/04-yeu-cau.md](design/frontend/04-yeu-cau.md) + [02-luat](design/frontend/02-luat.md) + [01-thiet-ke](design/frontend/01-thiet-ke.md) + `be/api/openapi.yaml` | `npm run build` + `tsc --noEmit` (`make test-fe` gắn ở `T-23`) |
@@ -41,8 +42,8 @@ Bốn luật định tuyến:
 
 | Sự thật | Nhà duy nhất | Ai thắng khi lệch |
 |---------|--------------|-------------------|
-| Làm gì tiếp, theo thứ tự nào | [task.md](task.md) | task.md |
-| Vấn đề đã biết: mức, trạng thái, cách kiểm chứng | [finding.md](finding.md) | finding.md |
+| Làm gì tiếp, theo thứ tự nào | sổ task **của lane**: BA → [design/BA/task_BA.md](design/BA/task_BA.md) · lane chưa tách → [task.md](task.md) | sổ task của lane đó |
+| Vấn đề đã biết: mức, trạng thái, cách kiểm chứng | sổ finding **của lane sở hữu vùng phải sửa**: BA → [design/BA/finding_BA.md](design/BA/finding_BA.md) · lane chưa tách → [finding.md](finding.md) | sổ finding của lane đó |
 | Hệ thống **hiện** có gì | [status/](status/README.md) + code · DB: [design/data_base/03](design/data_base/03-hien-trang.md) | **code** |
 | Xây thế nào, thiết kế chi tiết | [step.md](step.md) · DB: [design/data_base/01](design/data_base/01-thiet-ke.md) · BE: [design/backend/01](design/backend/01-thiet-ke.md) · FE: [design/frontend/01](design/frontend/01-thiet-ke.md) | step.md, trừ khi code đã chạy khác ⇒ mở finding |
 | "Đúng" nghĩa là gì, định nghĩa XONG | [quality/](quality/README.md) · DB: [design/data_base/02](design/data_base/02-luat.md) · BE: [design/backend/02](design/backend/02-luat.md) · FE: [design/frontend/02](design/frontend/02-luat.md) | quality/ |
@@ -111,7 +112,7 @@ Bốn hệ quả bắt buộc:
   **Còn** ⇒ **finding**: đang có cái **sai ngay bây giờ** (hai nguồn lệch nhau, code khác thiết kế, luật tự mâu thuẫn) mà kế hoạch không nói tới nên không tự mất đi.
   **Mất** ⇒ **task**: **việc chưa tới lượt xây**, không phải lỗi. Câu mở đầu bằng *"chưa có X"* gần như luôn là task — nhà của nó là [task.md](task.md) + [step.md](step.md) (`F-65`).
 - **Hai sổ đo hai đại lượng khác nhau:** finding đo **đúng/sai**, đóng khi mệnh đề sai hết đúng và có lệnh chứng minh; task đo **xong/chưa**, đóng bằng biên nhận lane (§4).
-  Một finding đẻ ra nhiều task được; task **không bao giờ** nằm trong sổ finding, và **finding.md là sổ duy nhất** — cấm sổ thứ hai trong task.md, commit message, hay đầu file khác.
+  Một finding đẻ ra nhiều task được; task **không bao giờ** nằm trong sổ finding, và **mỗi lane đúng một sổ finding** (§2), nhà của nó là lane **phải sửa** chứ không phải lane phát hiện — cấm sổ thứ hai trong sổ task, commit message, hay đầu file khác.
 - Thấy vấn đề mới ⇒ **thêm dòng vào [finding.md](finding.md) ngay** (ID kế tiếp, ghi đúng lane ở cột *Lane*) **kèm cách sửa đề xuất** ở mục `### F-xx` —
   nêu vấn đề mà không nêu lối ra là đẩy việc ngược cho owner — rồi quay lại việc đang làm. Không sửa kèm — sửa kèm là cách `git add -A` nuốt file người khác.
 - Đóng finding cần **bằng chứng chạy được**; đóng vì hết giờ, hết chỗ, hoặc "đọc lại thấy ổn" ⇒ cấm. Bóp nhỏ finding cho vừa cái đã làm cũng cấm: khai 5 vế thì đóng 5 vế, hoặc đóng 3 và ghi 2 vế còn lại.

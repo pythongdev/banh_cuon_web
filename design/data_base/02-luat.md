@@ -5,7 +5,7 @@
 > Ngoài thư mục này: [quality/04-devops.md](../../quality/04-devops.md) (backup, CI).
 
 File này định nghĩa **"đúng" nghĩa là gì** ở tầng DB — thước đo, không phải ảnh chụp.
-Hệ thống *hiện* có gì thì đọc [03-hien-trang.md](03-hien-trang.md) và `be/migrations/`.
+Hệ thống *hiện* có gì thì đọc [03-hien-trang.md](03-hien-trang.md) và `code/be/migrations/`.
 
 DB là tầng cuối cùng còn giữ được dữ liệu đúng khi BE có bug. Mọi ràng buộc quan trọng phải nằm ở đây, không chỉ ở Go.
 
@@ -38,7 +38,7 @@ Nguyên tắc: **nếu dữ liệu sai làm hỏng tiền hoặc hỏng nghiệp
 | `NOT NULL` mặc định | tất cả | Chỉ cho `NULL` khi thật sự "chưa biết" |
 
 Cột sinh chặn 2 phiên chưa thanh toán xong trên 1 bàn — **chép nguyên văn từ
-[000004_fix_open_key.up.sql](../../be/migrations/000004_fix_open_key.up.sql)**, đây là bản duy nhất đang chạy:
+[000004_fix_open_key.up.sql](../../code/be/migrations/000004_fix_open_key.up.sql)**, đây là bản duy nhất đang chạy:
 
 ```sql
 -- table_sessions
@@ -88,7 +88,7 @@ Query trả về dòng nào là CI đỏ.
 ### Quy tắc đặt tên
 
 ```
-be/migrations/
+code/be/migrations/
   000001_menu.up.sql          000001_menu.down.sql
   000002_tables_staff.up.sql  000002_tables_staff.down.sql
   000003_orders.up.sql        000003_orders.down.sql
@@ -101,9 +101,9 @@ be/migrations/
 Chạy trên DB rỗng, ba bước:
 
 ```bash
-migrate -path be/migrations -database "$DSN" up      # lên hết
-migrate -path be/migrations -database "$DSN" down -all  # xuống hết
-migrate -path be/migrations -database "$DSN" up      # lên lại
+migrate -path code/be/migrations -database "$DSN" up      # lên hết
+migrate -path code/be/migrations -database "$DSN" down -all  # xuống hết
+migrate -path code/be/migrations -database "$DSN" up      # lên lại
 ```
 
 Bắt được: `.down.sql` viết sai, thứ tự drop foreign key sai, migration không idempotent.
@@ -111,7 +111,7 @@ Bắt được: `.down.sql` viết sai, thứ tự drop foreign key sai, migrati
 ### Test seed
 
 ```bash
-migrate ... up && mysql "$DB" < be/migrations/seed.sql
+migrate ... up && mysql "$DB" < code/be/migrations/seed.sql
 mysql "$DB" -e "SELECT COUNT(*) FROM products" | grep -q 8
 ```
 

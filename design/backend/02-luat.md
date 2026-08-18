@@ -10,7 +10,7 @@ BE là nơi giữ tiền. Frontend có thể bị sửa, DB có thể bị query
 
 ## 1. Lint — bắt lỗi trước khi chạy
 
-Tạo `be/.golangci.yml`:
+Tạo `code/be/.golangci.yml`:
 
 ```yaml
 run:
@@ -43,7 +43,7 @@ issues:
 Chạy:
 
 ```bash
-cd be && golangci-lint run
+cd code/be && golangci-lint run
 ```
 
 `errcheck` một mình sẽ bắt hết chỗ bỏ quên `err` — trong hệ thống có transaction, một `err` bị bỏ quên nghĩa là commit một transaction đã hỏng.
@@ -257,7 +257,7 @@ go tool cover -func=cover.out | grep total
 FE và BE lệch nhau là lỗi tích hợp phổ biến nhất. Chống bằng một file spec duy nhất:
 
 ```
-be/api/openapi.yaml   ← nguồn sự thật
+code/be/api/openapi.yaml   ← nguồn sự thật
    ├─→ BE: test kiểm tra response khớp schema
    └─→ FE: sinh TypeScript types (xem ../frontend/02-luat.md)
 ```

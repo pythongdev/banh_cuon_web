@@ -101,6 +101,8 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-68](#f-68) | 🟠 | **Suất trứng = 1 trứng + 4 bánh, suất giò = 1 giò + 4 bánh** (owner chốt 2026-08-14, [00-scope §4.4](project_preparation/00-scope.md)) — nhưng [seed.sql](be/migrations/seed.sql) chỉ khai `product_components` cho **combo** ⇒ gọi 1 suất trứng, bếp nhận phiếu **thiếu 4 bánh**, và không lệnh nào báo đỏ | owner+DB ⚠️ | 🔓 MỞ | Nổ việc xuống trạm đúng cho món lẻ; ví dụ nổ combo ở [design/backend/01 §3.5](design/backend/01-thiet-ke.md) | **Nạp:** [00-scope §4.4](project_preparation/00-scope.md) (3 câu chưa rõ) · [mục F-68](#f-68) · **Đã chốt:** thành phần bếp **không** đổi giá — bảng giá 4.2 giữ nguyên, chỉ `product_components` + phiếu bếp đổi · **Đóng đúng:** owner trả lời 3 câu, migration mới thêm components cho suất trứng/giò, test nổ việc: 1 suất trứng ⇒ đúng 2 dòng (`trang_banh` trứng + bánh) với **số bánh = 4** · **Bẫy:** đừng tự đoán "4 bánh luôn chay" để code chạy tiếp — đoán sai là bếp làm sai **mỗi đơn**, mà hoá đơn vẫn đúng nên rất lâu mới lộ |
 | [F-67](#f-67) | 🟡 | [project_preparation/prompt-fullstack.md](project_preparation/prompt-fullstack.md) **chép** bảng giá, schema, danh sách API và route ra khỏi nhà thật ([00-scope](project_preparation/00-scope.md) · [design/*/01](design/data_base/01-thiet-ke.md)) ⇒ nhà thứ hai, đổi giá ở seed là bản chép sai **im lặng** | NON-CODE | 🔓 MỞ | Không chặn code; chặn việc tin file đó sau lần đổi giá/schema đầu tiên | **Nạp:** [mục F-67](#f-67) (2 lệnh dò) · [CLAUDE.md §2.1](CLAUDE.md) · **Đã chốt:** chép là **cố ý** — file là bản xuất khẩu cho agent **ngoài** repo, không link được về đây; vì thế phải có lệnh dò chứ không phải lời hứa · **Đóng đúng:** một lệnh so bản chép ↔ nhà thật (giá từ [seed.sql](be/migrations/seed.sql), số bảng từ `be/migrations/*.up.sql`) nằm trong [Makefile](Makefile), chạy EXIT=0 · **Bẫy:** đừng đóng bằng cách xoá file — owner cần nó; và đừng đọc lại bằng mắt ([F-41](#f-41)) |
 | [F-66](#f-66) | 🟡 | Trần *mỗi mục ≤ 14 dòng* của [§12](CLAUDE.md) **chưa từng đúng với chính CLAUDE.md** — §1/§2/§3/§4 vượt từ trước `T-89`, và không target nào của [Makefile](Makefile) đo nó | NON-CODE | 🔓 MỞ | Không chặn code; chặn việc tin §12 khi sửa CLAUDE.md | **Nạp:** [CLAUDE.md §12](CLAUDE.md) · [mục F-66](#f-66) (lệnh `awk` + 2 vế) · **Đã chốt:** không nâng trần cho hết đỏ — chọn giữa *(a) trần áp cho văn xuôi, bảng đếm riêng* và *(b) chẻ §1/§2*, ưu tiên (a) · **Đóng đúng:** lệnh gác nằm trong [Makefile](Makefile) chạy EXIT=0, **không** phải một lượt `awk` chạy tay ([F-41](#f-41)) · **Bẫy:** đo bằng tay rồi đóng = tái phát đúng vế thứ hai |
+| [F-69](#f-69) | 🟠 | **Sổ finding tách theo lane nhưng lệnh đếm thì không**: [scripts/status.sh:92](scripts/status.sh) chỉ đọc `finding.md`, nên [design/BA/finding_BA.md](design/BA/finding_BA.md) — và mọi sổ lane tách sau này — **vô hình với `make status`**; [Makefile:6](Makefile) còn khai *"sổ finding duy nhất của repo"*, nay đã sai | DEVOPS | 🔓 MỞ | Không chặn code; chặn việc tin con số finding của `make status` | **Nạp:** [mục F-69](#f-69) · [CLAUDE.md §2](CLAUDE.md) (luật mới) · **Đã chốt:** tách sổ là quyết định của owner (2026-08-18, `T-BA-01`); finding này là **giá phải trả đã biết trước**, không phải tai nạn · **Đóng đúng:** `make status` quét cả sổ lane và tổng khớp lệnh đếm tay ở [mục F-69](#f-69); dòng khai ở `Makefile:6` sửa cùng commit · **Bẫy:** `scripts/` + `Makefile` thuộc lane DEVOPS — session BA **không** được sửa hộ (§2.4) |
+| [F-70](#f-70) | 🟡 | **4 file của 4 lane trỏ vào đường dẫn code đã chết** sau khi `be/internal/` dời sang module-first (2026-08-18, `d03abc1`): [README.md](README.md) dạy `go test ./internal/store/`, [quality/00-system-design.md](quality/00-system-design.md) + [design/data_base/01-thiet-ke.md](design/data_base/01-thiet-ke.md) trỏ `be/internal/store/…`, [status/04-devops.md](status/04-devops.md) khai `ok banhcuon/internal/store` và `be/internal/config/config.go` | NON-CODE | 🔓 MỞ | Không chặn code; chặn việc **chạy theo lệnh trong README** — nó fail ngay | **Nạp:** [mục F-70](#f-70) (1 lệnh dò) · [design/backend/01 §3.0](design/backend/01-thiet-ke.md) (đường dẫn mới) · **Đã chốt:** lane BE **không** được sửa hộ 4 file kia (§2.4) ⇒ đã chẻ thành `T-95` (DEVOPS, lệnh gác) · `T-96` (NON-CODE) · `T-97` (DB) · `T-98` (DEVOPS) · **Đóng đúng:** lệnh dò ở mục F-70 ra **rỗng** và lệnh `go test` trong README chạy thật · **Bẫy:** sửa 4 link rồi đóng là **bóp nhỏ finding** (§7) — vế thứ 5 là *chưa có lệnh nào bắt được lệch này*, đó là `T-95` |
 
 **Hai cột dành cho session mới, đọc một dòng là đủ bắt tay vào việc** — cùng bộ nhãn với
 [task.md](task.md) để hai sổ đọc giống nhau:
@@ -866,6 +868,18 @@ chứng minh lệnh không đỏ-mọi-lúc. Kịch bản dựng ca: `scratchpad
 > rồi `M design/frontend/01+02` + `?? design/frontend/README.md` — một session khác đang viết README
 > song song cho lane FE. Không file nào chồng nhau; `design/backend/README.md` **để untracked, chờ owner**.
 
+> **Ca thứ 11, đo được (2026-08-18) — lặp lại đúng cơ chế của Ca thứ 6: commit session khác nuốt trọn
+> `git mv` đang chờ của lane BE.** Session BE này (owner giao *"design/backend sang module-first"*) ghim
+> `H=0a5f267`, `S=" M CLAUDE.md / RM design/BA/* / ?? design/BA/*"`; `lsof` đếm **5** (cảnh báo, đã báo owner).
+> Trước commit, phép đo HEAD **đỏ**: HEAD đã thành `e6f8303` (*"BA: điểm lùi…"*, 12:27). `git show
+> --name-status e6f8303` cho thấy commit đó chứa `R100 be/internal/config/config.go →
+> be/internal/platform/config/config.go` — **một `git mv` của lane BE, do session này tạo ra và còn đang
+> staged**, bị cuốn vào commit nhãn BA. Không mất code; mất **quy kết**: một thay đổi BE nằm dưới message
+> của lane khác, nên `git log -- be/` không còn kể đúng ai đổi gì. Session BE không tự amend/reset (§11),
+> commit tiếp phần còn lại bằng đường dẫn tường minh để phần việc đã xanh không nằm chờ bị nuốt lần hai.
+> **Lần thứ hai cùng một cơ chế** (`git add -A` hoặc `git add <thư mục cha>` của session khác) ⇒ theo §7,
+> lặp lần thứ 3 thì bài học này phải lên thành luật ở CLAUDE.md, không nằm lại trong sổ finding.
+
 **Vế "lối thoát" đã đóng — `T-86`, 2026-08-13, commit `1260f4d`.** Chốt theo hướng **bỏ hẳn**, không
 viết thêm mệnh đề miễn trừ. Đo tại chỗ trước khi sửa: lệnh gác ra **4** trong khi `git status --short`
 **rỗng** và HEAD `ccd6985` đứng yên — tức đỏ mà **không có gì đang hỏng**, vì `lsof` đếm cả cửa sổ
@@ -1011,6 +1025,38 @@ Kiểm chứng: INSERT `product_id=99999` trả `ERROR 1452 … CONSTRAINT 'fk_i
 down ra 0).
 
 ---
+
+## F-69
+
+**Mệnh đề đang sai.** Từ 2026-08-18 mỗi lane có sổ task + sổ finding riêng ([CLAUDE.md §2](CLAUDE.md)),
+lane BA là lane đầu tiên tách ([design/BA/finding_BA.md](design/BA/finding_BA.md), 1 dòng `F-BA-01`).
+Nhưng [scripts/status.sh:92](scripts/status.sh) vẫn là `bang=$(grep '^| \[F-' finding.md)` — **một file,
+đóng cứng**. Và [Makefile:6](Makefile) khai `finding.md` là *"sổ finding duy nhất của repo"*, câu đó nay sai.
+
+**Vì sao là finding chứ không phải task.** Phép thử [§7](CLAUDE.md): chạy hết [task.md](task.md) +
+[step.md](step.md) y như nó viết — dòng này vẫn còn, vì không dòng task nào nói tới `status.sh`. Nó
+**đang** sai ngay bây giờ: chạy `make status` lúc này ra một con số finding **thiếu**, mà không có gì báo.
+
+**Hỏng thành cái gì.** Đây đúng hình dạng [F-13](#f-13): con số trong tài liệu hỏng sớm nhất và hỏng
+**im lặng**. Khác chỗ này còn tệ hơn — số không nằm trong tài liệu mà nằm trong **lệnh được dựng ra để
+thay tài liệu**. Session sau chạy `make status`, thấy tổng finding, tin là đã thấy hết, và bỏ sót đúng
+những dòng của lane vừa tách. Càng tách thêm lane thì sai số càng lớn, và không bao giờ đỏ.
+
+**Đóng đúng.** `scripts/status.sh` gom mọi sổ (`finding.md` + `design/*/finding_*.md`), in tách theo lane
+**và** một dòng tổng; đối chiếu với lệnh đếm tay dưới đây phải bằng nhau. Sửa luôn dòng khai ở `Makefile:6`
+trong cùng commit ([§10](CLAUDE.md)):
+
+```bash
+# đếm tay — số này phải khớp tổng của make status
+{ grep -h '^| \[F-' finding.md; grep -h '^| \[F-[A-Z]*-' design/*/finding_*.md 2>/dev/null; } | wc -l
+```
+
+**Bẫy.** `scripts/` và `Makefile` thuộc lane **DEVOPS**. Session tách sổ (lane BA/NON-CODE) **không được
+sửa hộ** — đó đúng là cách `git add -A` nuốt file người khác ([§2.4](CLAUDE.md), khuôn [F-50](#f-50)/[F-52](#f-52)/[F-57](#f-57)).
+Vì thế finding này mở ngay lúc tạo ra nguyên nhân, thay vì để lane DEVOPS tự phát hiện sau.
+
+---
+
 
 ## C. Backend
 
@@ -2165,3 +2211,43 @@ cho món 2,3,4 (trứng) và 5 (giò), `inherits_options` đặt theo câu trả
 
 **Bẫy:** đừng tự đoán "4 bánh luôn chay" cho code chạy tiếp. Đoán sai thì bếp làm sai **mỗi đơn**, mà tiền
 vẫn đúng nên finding này sẽ nằm im vài tháng — đúng kiểu lỗi mà [§7](CLAUDE.md) bắt phải nổi lên thay vì tự xử.
+
+### F-70
+
+**🟡 4 file của 4 lane trỏ vào đường dẫn code đã chết sau khi `be/internal/` dời sang module-first** *(2026-08-18)*
+
+Lane BE dời `be/internal/{handler,store,config}/` thành `be/internal/{menu,order,shop}/` +
+`be/internal/platform/` + `be/test/integration/` (commit `d03abc1`, chốt ở
+[design/backend/01 §3.0](design/backend/01-thiet-ke.md)). Bốn file **ngoài lane BE** còn trỏ vào
+đường dẫn cũ, và không lệnh nào của repo bắt được:
+
+```bash
+grep -rn 'be/internal/handler\|be/internal/store/\|be/internal/config/\|internal/store\b' \
+  README.md quality/ status/ design/data_base/ step.md
+```
+
+| File | Lane | Dòng sai | Task đóng |
+|---|---|---|---|
+| [README.md](README.md) | NON-CODE | dạy chạy `go test ./internal/store/ -v` — **fail ngay**, package không còn | `T-96` |
+| [quality/00-system-design.md](quality/00-system-design.md) | NON-CODE | link `be/internal/store/session_openkey_integration_test.go` | `T-96` |
+| [design/data_base/01-thiet-ke.md](design/data_base/01-thiet-ke.md) | DB | cùng link đó — nay ở `be/test/integration/session_openkey_test.go` | `T-97` |
+| [status/04-devops.md](status/04-devops.md) | DEVOPS | khai `ok banhcuon/internal/store` + `be/internal/config/config.go` | `T-98` |
+
+**Vì sao nó là finding chứ không phải task** (phép thử [§7](CLAUDE.md)): chạy hết
+[step.md](step.md) + [task.md](task.md) y như đang viết thì bốn dòng này **vẫn sai** — không kế
+hoạch nào nói tới chúng, nên chúng không tự mất đi. `make status` im lặng vì nó kiểm **đích của
+link markdown**, không kiểm **lệnh nằm trong khối ```bash** và không kiểm chuỗi đường dẫn trong văn xuôi
+(cùng hình dạng [F-62](#f-62)).
+
+**Cách sửa đề xuất.** Bốn file thuộc ba lane khác nhau, lane BE **không** được sửa hộ
+([§2.4](CLAUDE.md)) ⇒ đã chẻ theo lane ngay lúc phát hiện: `T-96` (NON-CODE) · `T-97` (DB) ·
+`T-98` (DEVOPS). Vế thứ năm — **chưa có lệnh nào bắt được lệch loại này** — là `T-95`: đưa 5 luật
+biên giới module ở [§3.0](design/backend/01-thiet-ke.md) vào `make check-arch`, cùng chỗ thì thêm
+một lệnh dò đường dẫn `be/internal/*` chết trong tài liệu.
+
+**Đóng đúng:** lệnh dò trên ra **rỗng**, lệnh `go test` trong README chạy thật, và `make check-arch`
+tồn tại + EXIT=0. Đóng khi mới sửa 4 link là **bóp nhỏ finding cho vừa cái đã làm** — đúng thứ
+[§7](CLAUDE.md) cấm.
+
+**Bẫy:** đừng sửa bằng cách xoá dòng lệnh trong README. Người mới đọc README để biết cách chạy test
+tích hợp; xoá đi là đổi một dòng sai lấy một khoảng trống, còn khó phát hiện hơn.

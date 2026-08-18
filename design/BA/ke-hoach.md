@@ -65,10 +65,10 @@ không có compiler ⇒ biên nhận là *lệnh đọc lại*, [§8](../../CLAU
 nói trước hiện trạng — **đo bằng lệnh, không chép số** ([§10](../../CLAUDE.md)), chạy từ gốc repo:
 
 ```bash
-ls be/migrations/*.up.sql            # DB đã dựng tới đâu
-find be -name '*.go' | sort          # BE có những gì
+ls code/be/migrations/*.up.sql            # DB đã dựng tới đâu
+find code/be -name '*.go' | sort          # BE có những gì
 find fe -type f | wc -l              # FE có gì chưa
-ls be/api/openapi.yaml 2>&1          # hợp đồng BE↔FE đã có chưa
+ls code/be/api/openapi.yaml 2>&1          # hợp đồng BE↔FE đã có chưa
 grep -c '🔓 MỞ' finding.md            # còn bao nhiêu chỗ đang sai
 ```
 

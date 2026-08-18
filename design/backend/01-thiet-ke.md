@@ -3,16 +3,16 @@
 > Cập nhật **2026-08-18** · Lane sở hữu: **BE** · Dời từ `step.md` Bước 3 (mục 3.1–3.8, xem `git log`).
 > Sự thật BE khác: [luật](02-luat.md) · [hiện trạng](03-hien-trang.md) · [yêu cầu khi làm việc](04-yeu-cau.md).
 
-**File này giữ *ý định thiết kế*, không giữ code đang chạy.** Code thật ở [be/](../../be/) —
+**File này giữ *ý định thiết kế*, không giữ code đang chạy.** Code thật ở [code/be/](../../code/be/) —
 mô tả dưới đây có chỗ đi trước code (rõ nhất: module `order` mới có `Quote`, chưa có `POST /orders`).
-**Lệch ⇒ code trong `be/` thắng** ([CLAUDE.md §2](../../CLAUDE.md)): mở finding, đừng sửa code cho khớp chữ ở đây.
+**Lệch ⇒ code trong `code/be/` thắng** ([CLAUDE.md §2](../../CLAUDE.md)): mở finding, đừng sửa code cho khớp chữ ở đây.
 
 Đọc code thật:
 
 ```bash
-ls be/internal/                              # các module đang có thật
-grep -rn 'func ' be/internal/menu/pricing.go # hàm tính giá đang chạy
-grep -rn 'r\.\(GET\|POST\|PATCH\|PUT\)' be/  # route đã đăng ký thật
+ls code/be/internal/                              # các module đang có thật
+grep -rn 'func ' code/be/internal/menu/pricing.go # hàm tính giá đang chạy
+grep -rn 'r\.\(GET\|POST\|PATCH\|PUT\)' code/be/  # route đã đăng ký thật
 ```
 
 ---
@@ -20,7 +20,7 @@ grep -rn 'r\.\(GET\|POST\|PATCH\|PUT\)' be/  # route đã đăng ký thật
 ### 3.0 Cấu trúc thư mục — chia theo **module**, không theo **tầng**
 
 Chốt 2026-08-18 (owner). **Bằng chứng ngoài repo + 4 phương án đã cân nhắc rồi loại:
-[nghien-cuu-cau-truc.md](nghien-cuu-cau-truc.md)** — mục này chỉ giữ luật, không giữ lý lẽ. Trước đó `be/internal/` chia theo tầng kỹ thuật
+[nghien-cuu-cau-truc.md](nghien-cuu-cau-truc.md)** — mục này chỉ giữ luật, không giữ lý lẽ. Trước đó `code/be/internal/` chia theo tầng kỹ thuật
 (`handler/`, `store/`, và sắp có `service/`); nay chia theo **module nghiệp vụ**.
 Lý do là chi phí của mỗi cách khi thêm domain thứ n:
 
@@ -31,7 +31,7 @@ Lý do là chi phí của mỗi cách khi thêm domain thứ n:
 | Thêm computer vision (§3.9) | `store/` phải biết cả đơn hàng lẫn suy luận ảnh | `vision/` là một thư mục nữa, cùng khuôn |
 
 ```
-be/
+code/be/
 ├── cmd/
 │   ├── server/main.go        composition root — nơi DUY NHẤT biết đủ mọi module
 │   └── worker/main.go        (chưa có) tiến trình nền: job CV, Telegram, cron
@@ -78,12 +78,12 @@ be/
 
 ```bash
 # 1 + 4 + 5 — cả ba phải RỖNG
-grep -rn 'type Store struct\|func NewStore' be/internal/                       # luật 1
-cd be && go list -deps ./internal/platform/... | grep 'banhcuon/internal/' | grep -v '/platform/'   # luật 4
-grep -rn 'sql.Open\|os.Getenv' be/internal/                                     # luật 5
+grep -rn 'type Store struct\|func NewStore' code/be/internal/                       # luật 1
+cd code/be && go list -deps ./internal/platform/... | grep 'banhcuon/internal/' | grep -v '/platform/'   # luật 4
+grep -rn 'sql.Open\|os.Getenv' code/be/internal/                                     # luật 5
 
 # 2 + 3 — in ra đồ thị module; mỗi cạnh phải giải thích được, và không được có chu trình
-cd be && go list -f '{{$p := .ImportPath}}{{range .Imports}}{{$p}} {{.}}
+cd code/be && go list -f '{{$p := .ImportPath}}{{range .Imports}}{{$p}} {{.}}
 {{end}}' ./internal/... | grep -E '^banhcuon/internal/\S+ banhcuon/internal/\S+$' \
  | sed -E 's#banhcuon/internal/##g' \
  | awk '{split($1,a,"/"); split($2,b,"/"); if (a[1]!=b[1]) print a[1]" -> "b[1]}' | sort -u
@@ -101,7 +101,7 @@ cd be && go list -f '{{$p := .ImportPath}}{{range .Imports}}{{$p}} {{.}}
 ### 3.1 Khởi tạo
 
 ```bash
-cd be
+cd code/be
 go mod init banhcuon
 go get github.com/gin-gonic/gin github.com/go-sql-driver/mysql \
        github.com/golang-jwt/jwt/v5 golang.org/x/crypto/bcrypt \
@@ -316,26 +316,26 @@ nó nhận ảnh, trả kết quả, và có thể bị xoá đi dựng lại b�
 **số nơi giữ sự thật**.
 
 ```
-be/internal/vision/              module trong monolith — job, kết quả, chính sách nghiệp vụ
+code/be/internal/vision/              module trong monolith — job, kết quả, chính sách nghiệp vụ
   vision.go     Job, Result, Detection
   service.go    tạo job, nhận kết quả, phát sự kiện xuống SSE (§3.7)
   store.go      bảng job + kết quả (kiểu store KHÔNG xuất khẩu, như mọi module)
   http.go       POST /api/v1/vision/jobs · GET /api/v1/vision/jobs/:id
   port.go       type Inferencer interface { Infer(ctx, ImageRef) (Result, error) }
 
-be/internal/platform/inference/  adapter — thứ DUY NHẤT biết server CV tồn tại
+code/be/internal/platform/inference/  adapter — thứ DUY NHẤT biết server CV tồn tại
   client.go     gọi cv-service qua HTTP/gRPC
   fake.go       adapter giả: test chạy được mà không cần model, không cần GPU
 
-be/cmd/worker/main.go            tiến trình nền: lấy job pending → Infer → ghi kết quả
+code/be/cmd/worker/main.go            tiến trình nền: lấy job pending → Infer → ghi kết quả
 
 cv/                              THƯ MỤC RIÊNG, Python, Dockerfile riêng, không nằm trong go.mod
   server.py, models/*.onnx, requirements.txt
 ```
 
-**Luật cứng: `be/` không bao giờ import thư viện computer vision nào.** Module `vision` chỉ biết
+**Luật cứng: `code/be/` không bao giờ import thư viện computer vision nào.** Module `vision` chỉ biết
 `Inferencer`. Sau này muốn đổi từ Python service sang chạy thẳng trong Go = thay **một adapter**,
-không chạm dòng nghiệp vụ nào. Kiểm: `grep -rn 'gocv\|opencv\|onnxruntime' be/` phải rỗng.
+không chạm dòng nghiệp vụ nào. Kiểm: `grep -rn 'gocv\|opencv\|onnxruntime' code/be/` phải rỗng.
 
 **Bốn quyết định đi kèm:**
 

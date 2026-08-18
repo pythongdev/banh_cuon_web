@@ -11,7 +11,7 @@ Một tính năng chỉ được coi là xong khi **tất cả** đúng:
 - [ ] `make check` xanh
 - [ ] Nếu động vào DB: có `.up.sql` **và** `.down.sql`, `make db-test` xanh
 - [ ] Có ít nhất 1 test happy path + 1 test case lỗi
-- [ ] Nếu thêm/sửa endpoint: đã cập nhật `be/api/openapi.yaml`, FE đã `npm run gen:api`
+- [ ] Nếu thêm/sửa endpoint: đã cập nhật `code/be/api/openapi.yaml`, FE đã `npm run gen:api`
 - [ ] Nếu có UI: đã thử ở 360px (điện thoại khách) và 768px (tablet quán)
 - [ ] Mọi lỗi hiện ra bằng tiếng Việt, kèm hành động cụ thể — không hiện mã lỗi thô
 - [ ] Log đủ để debug khi lỗi ở quán: có `request_id`, có `order_id` hoặc `session_id`

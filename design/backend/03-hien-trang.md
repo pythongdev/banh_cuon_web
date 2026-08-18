@@ -1,9 +1,9 @@
 # 03 — Hiện trạng Backend (Go + Gin)
 
 > Cập nhật **2026-08-18** · Lane sở hữu: **BE** · Dời từ `status/02-backend.md` (`git log --follow`).
-> Nguồn sự thật: [be/](../../be/) — **code thắng file này khi lệch** ([CLAUDE.md §2](../../CLAUDE.md)).
+> Nguồn sự thật: [code/be/](../../code/be/) — **code thắng file này khi lệch** ([CLAUDE.md §2](../../CLAUDE.md)).
 > Sự thật BE khác: [thiết kế](01-thiet-ke.md) · [luật](02-luat.md) · [yêu cầu khi làm việc](04-yeu-cau.md).
-> **Không ghi số ở đây** — phiên bản stack, số file, số hàm test đều derive được: `be/go.mod` là nhà,
+> **Không ghi số ở đây** — phiên bản stack, số file, số hàm test đều derive được: `code/be/go.mod` là nhà,
 > `make status` mục *BACKEND* in ra khi cần (§10, [F-40](../../finding.md#f-40) đã trả giá đúng chỗ này).
 
 **Tóm tắt: ~20%.** Phần *khó nhất về nghiệp vụ* (công thức giá) đã xong và có test dày.
@@ -14,10 +14,10 @@ Phần *nhiều việc nhất* (đặt đơn, POS, auth, admin) chưa bắt đ�
 ### Cấu trúc — file nào làm gì
 
 Số file / số dòng đếm bằng lệnh, không chép vào đây ([F-13](../../finding.md#f-13)):
-`make status` mục *BACKEND*, hoặc `git ls-files 'be/**/*.go' | xargs wc -l`.
+`make status` mục *BACKEND*, hoặc `git ls-files 'code/be/**/*.go' | xargs wc -l`.
 
 ```
-be/
+code/be/
 ├── cmd/server/main.go              composition root: CORS, /healthz, wiring, graceful shutdown
 ├── internal/
 │   ├── platform/config/config.go   đọc env, validate, ép múi giờ VN
@@ -39,7 +39,7 @@ menu -> platform      order -> menu      order -> platform      shop -> platform
 ```
 
 `order -> menu` là cạnh nghiệp vụ **duy nhất**, một chiều. `order` không import `shop`: thứ nó cần
-ở đó đã thu lại thành interface `order.Shop` trong [port.go](../../be/internal/order/port.go).
+ở đó đã thu lại thành interface `order.Shop` trong [port.go](../../code/be/internal/order/port.go).
 
 ### Endpoint đang chạy — mỗi module tự đăng ký route của nó (`Register`)
 
@@ -57,10 +57,10 @@ Danh sách đăng ký thật: `make status` mục *BACKEND* (`endpoint đang đ�
 
 ### `CalcItemPrice` — trái tim hệ thống, đã hoàn chỉnh
 
-[pricing.go:60](../../be/internal/menu/pricing.go#L60). Công thức `unit = base_price + Σ price_delta`.
+[pricing.go:60](../../code/be/internal/menu/pricing.go#L60). Công thức `unit = base_price + Σ price_delta`.
 Đã xử lý đúng các ca khó:
 
-- **Nhóm "Lượng nhân" chỉ áp dụng khi nhân ≠ Chay** ([groupApplicable:171](../../be/internal/menu/pricing.go#L171)).
+- **Nhóm "Lượng nhân" chỉ áp dụng khi nhân ≠ Chay** ([groupApplicable:171](../../code/be/internal/menu/pricing.go#L171)).
   Chọn "chay + nhiều nhân" bị **từ chối thẳng**, không âm thầm bỏ qua — đúng, vì bỏ qua
   sẽ đẩy phiếu mâu thuẫn xuống bếp.
 - Option trùng lặp không cộng hai lần; option không thuộc món → 400.
@@ -77,21 +77,21 @@ make check   → build → vet → lint → test, EXIT=0
 ```
 
 Lint đã bật từ 2026-08-11 ([T-03](../../task.md), đóng [F-24](../../finding.md#f-24)):
-[be/.golangci.yml](../../be/.golangci.yml) schema v2, `0 issues.`
+[code/be/.golangci.yml](../../code/be/.golangci.yml) schema v2, `0 issues.`
 Đếm test bằng lệnh, đừng chép số vào đây ([F-13](../../finding.md#f-13)):
-`make status` mục *BACKEND* (`hàm test`), hoặc `cd be && go test ./... -v 2>&1 | grep -c '^=== RUN'`.
+`make status` mục *BACKEND* (`hàm test`), hoặc `cd code/be && go test ./... -v 2>&1 | grep -c '^=== RUN'`.
 
-- [pricing_test.go](../../be/internal/menu/pricing_test.go) — phần lớn số case nằm ở đây,
+- [pricing_test.go](../../code/be/internal/menu/pricing_test.go) — phần lớn số case nằm ở đây,
   gồm `TestBangGiaChinhThuc` đối chiếu **bảng giá thật của quán**.
-- Test tích hợp trong [menu/store_integration_test.go](../../be/internal/menu/store_integration_test.go):
+- Test tích hợp trong [menu/store_integration_test.go](../../code/be/internal/menu/store_integration_test.go):
   `TestBangGiaTuDatabase` đọc giá thẳng từ MySQL → bắt được cả lỗi ở tầng seed/nạp dữ liệu.
   Tự skip khi không có `TEST_DB_DSN`, nên `go test ./...` vẫn chạy offline.
 
 ### Chi tiết làm tốt, đáng giữ
 
-- [platform/db](../../be/internal/platform/db/db.go) retry 15 lần × 2s — chịu được việc backend khởi động trước MySQL trong compose.
+- [platform/db](../../code/be/internal/platform/db/db.go) retry 15 lần × 2s — chịu được việc backend khởi động trước MySQL trong compose.
 - Graceful shutdown 15s: đơn đang xử lý chạy xong mới thoát.
-- [platform/config/config.go:50-58](../../be/internal/platform/config/config.go#L50-L58): ở `production` **bắt buộc**
+- [platform/config/config.go:50-58](../../code/be/internal/platform/config/config.go#L50-L58): ở `production` **bắt buộc**
   `JWT_SECRET ≥ 32 ký tự` và **cấm `CORS_ORIGINS = "*"`** — fail fast lúc khởi động.
 - `time.Local = cfg.Location` set ngay đầu `run()`, mọi so sánh giờ chạy ở giờ VN.
 

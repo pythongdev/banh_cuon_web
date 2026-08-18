@@ -19,21 +19,21 @@ DSN ?= mysql://root:root@tcp(localhost:3306)/banhcuon
 check: lint test-be test-fe
 
 lint:
-	cd be && golangci-lint run
+	cd code/be && golangci-lint run
 	cd fe && npm run lint
 
 test-be:
-	cd be && go test ./... -race -cover
+	cd code/be && go test ./... -race -cover
 
 test-fe:
 	cd fe && npm run typecheck && npm test
 
 ## Migration up → down → up → seed → assert
 db-test:
-	migrate -path be/migrations -database "$(DSN)" up
-	migrate -path be/migrations -database "$(DSN)" down -all
-	migrate -path be/migrations -database "$(DSN)" up
-	mysql banhcuon < be/migrations/seed.sql
+	migrate -path code/be/migrations -database "$(DSN)" up
+	migrate -path code/be/migrations -database "$(DSN)" down -all
+	migrate -path code/be/migrations -database "$(DSN)" up
+	mysql banhcuon < code/be/migrations/seed.sql
 	mysql banhcuon -N -e "SELECT COUNT(*) FROM products" | grep -qx 8
 
 e2e:
@@ -112,18 +112,18 @@ jobs:
 
       - name: Kiểm tra mọi .up.sql có .down.sql
         run: |
-          for f in be/migrations/*.up.sql; do
+          for f in code/be/migrations/*.up.sql; do
             [ -f "${f%.up.sql}.down.sql" ] || { echo "Thiếu down cho $f"; exit 1; }
           done
 
       - uses: golangci/golangci-lint-action@v6
-        with: { working-directory: be }
+        with: { working-directory: code/be }
 
-      - run: cd be && go test ./... -race -coverprofile=cover.out
+      - run: cd code/be && go test ./... -race -coverprofile=cover.out
 
       - name: Coverage service/ ≥ 80%
         run: |
-          cd be
+          cd code/be
           P=$(go tool cover -func=cover.out | grep -E 'service/.*total|total:' | tail -1 | awk '{print $3}' | tr -d '%')
           echo "coverage: $P%"
           awk -v p="$P" 'BEGIN { exit (p >= 80) ? 0 : 1 }'

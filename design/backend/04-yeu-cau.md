@@ -1,11 +1,11 @@
 # 04 — Yêu cầu khi làm việc với Backend (AGENTS.md của lane BE)
 
-> Cập nhật **2026-08-18** · Lane sở hữu: **BE** · Dời từ `be/AGENTS.md` (`git log --follow`).
+> Cập nhật **2026-08-18** · Lane sở hữu: **BE** · Dời từ `code/be/AGENTS.md` (`git log --follow`).
 > Luật chung ở [/CLAUDE.md](../../CLAUDE.md) — không chép về đây.
 > Sự thật BE khác: [thiết kế](01-thiet-ke.md) · [luật/thước](02-luat.md) · [hiện trạng](03-hien-trang.md).
 > Lane DB có file riêng: [design/data_base/04-yeu-cau.md](../data_base/04-yeu-cau.md).
 
-**Chạm bất kỳ file nào trong `be/` thì nạp file này trước.** Nó là gói bắt buộc của lane BE
+**Chạm bất kỳ file nào trong `code/be/` thì nạp file này trước.** Nó là gói bắt buộc của lane BE
 ở [CLAUDE.md §1](../../CLAUDE.md).
 
 ## Biên nhận của lane này
@@ -37,9 +37,9 @@ chưa nằm trong `make check` (target đó thuộc lane DevOps) — chạy tay 
 6. **Lỗi trả cho người dùng bằng tiếng Việt**, kèm mã lỗi ổn định cho FE.
 7. **Test đồng thời chạy `-race`** cho mọi thứ hai người có thể bấm cùng lúc: mở phiên bàn,
    xong task ở trạm, bấm đúp đặt đơn, checkout hai lần.
-8. Thêm/đổi endpoint ⇒ cập nhật `be/api/openapi.yaml` cùng commit (file sinh ở `T-13`) — FE sinh type từ đó.
-9. **`be/` không import thư viện computer vision nào** ([01-thiet-ke.md §3.9](01-thiet-ke.md)): CV chạy ở
-   server Python riêng, monolith chỉ biết một interface. Kiểm: `grep -rn 'gocv\|opencv\|onnxruntime' be/` rỗng.
+8. Thêm/đổi endpoint ⇒ cập nhật `code/be/api/openapi.yaml` cùng commit (file sinh ở `T-13`) — FE sinh type từ đó.
+9. **`code/be/` không import thư viện computer vision nào** ([01-thiet-ke.md §3.9](01-thiet-ke.md)): CV chạy ở
+   server Python riêng, monolith chỉ biết một interface. Kiểm: `grep -rn 'gocv\|opencv\|onnxruntime' code/be/` rỗng.
 
 ## Bẫy đã trả giá
 

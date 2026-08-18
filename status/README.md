@@ -25,7 +25,7 @@ còn tự bắt hai lỗi mà trước đây không lệnh nào bắt:
 - **lời khai sai** — link trong `.md` trỏ vào file không tồn tại, hoặc có trên đĩa mà
   chưa vào git (đúng hình dạng [F-01](../finding.md#f-01)/[F-35](../finding.md#f-35):
   finding ghi ✅ ĐÓNG trong khi bản vá còn untracked, clone sạch là mất);
-- **lệch phiên bản** — `Go 1.xx` trong tài liệu so với `be/go.mod`.
+- **lệch phiên bản** — `Go 1.xx` trong tài liệu so với `code/be/go.mod`.
 
 ## Bốn file trạng thái giữ cái gì
 

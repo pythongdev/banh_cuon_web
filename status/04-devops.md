@@ -1,6 +1,6 @@
 # Trạng thái — DevOps
 
-> Cập nhật 2026-08-12 · Nguồn: [deploy/](../deploy/), [be/Dockerfile](../be/Dockerfile), [Makefile](../Makefile), [be/.golangci.yml](../be/.golangci.yml)
+> Cập nhật 2026-08-12 · Nguồn: [deploy/](../deploy/), [code/be/Dockerfile](../code/be/Dockerfile), [Makefile](../Makefile), [code/be/.golangci.yml](../code/be/.golangci.yml)
 
 **Tóm tắt: ~45%.** Môi trường dev bằng Docker chạy được ngay, và **cổng chất lượng đã tồn tại
 thật** — `make check` chạy build → vet → lint → test. Phần *production* (CI, Caddy, backup,
@@ -14,7 +14,7 @@ rollback) vẫn chưa có gì.
 ### Lịch sử git — [F-22](../finding.md#f-22) ✅
 
 7 commit trên `master`, message có tiền tố lane + mã task + finding đã đóng
-(`BE/T-03: be/.golangci.yml + sửa hết cảnh báo, gắn lint vào make check`).
+(`BE/T-03: code/be/.golangci.yml + sửa hết cảnh báo, gắn lint vào make check`).
 Commit gốc `b5a7e21` có message `sdfg` — **không rewrite**, đó là gốc lịch sử.
 
 > ⚠️ **Chưa có remote.** Cả 7 commit nằm trên đúng một ổ cứng ⇒ về mặt chống mất dữ liệu
@@ -26,10 +26,10 @@ Commit gốc `b5a7e21` có message `sdfg` — **không rewrite**, đó là gốc
 
 ```
 $ make check
-cd be && go build ./...
-cd be && go vet ./...
-cd be && golangci-lint run      → 0 issues.
-cd be && go test ./... -race    → ok banhcuon/internal/menu, ok banhcuon/internal/store
+cd code/be && go build ./...
+cd code/be && go vet ./...
+cd code/be && golangci-lint run      → 0 issues.
+cd code/be && go test ./... -race    → ok banhcuon/internal/menu, ok banhcuon/internal/store
 ```
 
 `check = build → vet → lint → test`. Hai bước còn thiếu sẽ gắn thêm vào đúng target này,
@@ -41,7 +41,7 @@ không dính lỗi cổng ở mục [Lỗi lệch cần sửa](#lỗi-lệch-c�
 
 ### Lint — [F-24](../finding.md#f-24) ✅
 
-[be/.golangci.yml](../be/.golangci.yml) schema v2 (golangci-lint ≥ 2.0), **10 linter**:
+[code/be/.golangci.yml](../code/be/.golangci.yml) schema v2 (golangci-lint ≥ 2.0), **10 linter**:
 5 bộ `standard` (`errcheck`, `govet`, `ineffassign`, `staticcheck`, `unused`) + `gosec`,
 `sqlclosecheck`, `rowserrcheck`, `bodyclose`, `contextcheck`. Toàn bộ code hiện sạch: `0 issues.`
 
@@ -62,15 +62,15 @@ Hai lựa chọn cấu hình đáng giữ:
 | `mysql` | MySQL 8.4 LTS | `utf8mb4_unicode_ci`, `--default-time-zone=+07:00`, healthcheck `mysqladmin ping` 5s×20 |
 | `migrate` | migrate/migrate v4.19.1 | chạy rồi thoát, `restart: on-failure` phòng MySQL chưa sẵn sàng |
 | `seed` | nạp thực đơn | để trong `profiles: ["tools"]` → **không tự chạy**, phải gọi tay. Đúng: seed không nên chạy lại mỗi lần up |
-| `be` | build từ `../be` | `depends_on` cả `service_healthy` (mysql) lẫn `service_completed_successfully` (migrate) |
+| `be` | build từ `../code/be` | `depends_on` cả `service_healthy` (mysql) lẫn `service_completed_successfully` (migrate) |
 
 Volume `mysql_data` và `uploads_data` tách riêng — `down` không mất dữ liệu, `down -v` mới xoá.
 
-### Dockerfile backend — [be/Dockerfile](../be/Dockerfile)
+### Dockerfile backend — [code/be/Dockerfile](../code/be/Dockerfile)
 
 Multi-stage, và làm đúng gần hết các điểm quan trọng:
 - build `golang:1.26-alpine` → runtime `alpine:3.24`, chỉ copy binary. Cả hai đều là alpine 3.24,
-  và `golang:1.26-alpine` khớp `toolchain go1.26.5` khai trong [be/go.mod](../be/go.mod).
+  và `golang:1.26-alpine` khớp `toolchain go1.26.5` khai trong [code/be/go.mod](../code/be/go.mod).
 - `CGO_ENABLED=0 -trimpath -ldflags="-s -w"` → binary tĩnh, nhỏ.
 - **Chạy bằng user không phải root** (`adduser -D -u 10001 app`).
 - `tzdata` cài ở cả hai stage + `ENV TZ=Asia/Ho_Chi_Minh`.
@@ -81,7 +81,7 @@ Multi-stage, và làm đúng gần hết các điểm quan trọng:
 - [.env.example](../.env.example) đầy đủ, có comment tiếng Việt, `.env` đã nằm trong `.gitignore`.
 - Cổng host tách khỏi cổng container (`MYSQL_HOST_PORT`/`BE_HOST_PORT`/`FE_HOST_PORT`)
   → chạy song song với project khác được.
-- [config.go](../be/internal/config/config.go) **fail fast ở production**: thiếu `DB_DSN`,
+- [config.go](../code/be/internal/config/config.go) **fail fast ở production**: thiếu `DB_DSN`,
   `JWT_SECRET` < 32 ký tự, hoặc `CORS_ORIGINS = "*"` → server không khởi động.
 
 ### Healthcheck
@@ -96,7 +96,7 @@ Docker healthcheck gọi nó mỗi 10s.
 | **CI GitHub Actions** | [quality/04-devops.md §3](../quality/04-devops.md) | Không có gì chặn code hỏng vào nhánh chính. `make check` đã sẵn sàng để CI gọi — chỉ thiếu chỗ chạy nó tự động |
 | **Pre-commit hook** | [quality/04-devops.md §2](../quality/04-devops.md) | — |
 | **Test migration `up → down → up → seed`** | [quality/04-devops.md](../quality/04-devops.md) | File `.down.sql` đã viết nhưng **chưa từng chạy thử** — rollback migration là thao tác lúc 7h sáng đang cháy |
-| **Log có cấu trúc + `request_id`** | [quality/04-devops.md §4](../quality/04-devops.md) | Logger hiện là plaintext ([main.go:120](../be/cmd/server/main.go#L120)); không truy được một request qua nhiều dòng log |
+| **Log có cấu trúc + `request_id`** | [quality/04-devops.md §4](../quality/04-devops.md) | Logger hiện là plaintext ([main.go:120](../code/be/cmd/server/main.go#L120)); không truy được một request qua nhiều dòng log |
 | **Xoay vòng log** | [quality/04-devops.md §4b](../quality/04-devops.md) | Log ăn hết ổ VPS |
 | **Caddyfile** | [step.md §6.4](../step.md) | Chưa có HTTPS, chưa có reverse proxy |
 | **`docker-compose.prod.yml`** | [step.md §6.5](../step.md) | Chưa deploy được |

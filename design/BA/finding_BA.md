@@ -13,7 +13,7 @@ Hai câu hỏi, phải trả lời **có** cả hai:
    dòng này còn không? **Còn** ⇒ finding. **Mất** ⇒ task, về [task_BA.md](task_BA.md).
    Câu mở đầu bằng *"chưa có X"* gần như luôn là task ([F-65](../../finding.md#f-65)).
 2. **Lane BA là lane phải sửa?** Nhà của một finding là **sổ của lane sở hữu vùng phải sửa**, không phải
-   lane phát hiện ra nó. Sai lệch trong `be/migrations/` ⇒ sổ lane DB; trong `00-scope.md` ⇒ sổ chung.
+   lane phát hiện ra nó. Sai lệch trong `code/be/migrations/` ⇒ sổ lane DB; trong `00-scope.md` ⇒ sổ chung.
    Finding chạm 2 lane ⇒ **sống ở sổ của lane phải sửa**, lane kia chỉ **đặt link** — không mở dòng thứ hai.
 
 **ID:** `F-BA-xx`, đánh số tăng dần trong file này, độc lập với `F-xx` của sổ chung. Số kế tiếp:

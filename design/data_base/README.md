@@ -6,7 +6,7 @@
 > bốn file cạnh đây, và mỗi file đã tự link sang ba file kia — chép lại ở đây là đẻ nhà thứ hai
 > ([CLAUDE.md §2.1](../../CLAUDE.md)). Nó giữ đúng ba thứ chưa có nhà ở đâu khác: **một câu mới thì
 > viết vào file nào** (§1), **lệch nhau thì ai thắng** (§2), **lệnh chứng minh bốn file còn khớp
-> `be/migrations/`** (§3).
+> `code/be/migrations/`** (§3).
 >
 > Muốn bắt tay vào việc thì đừng đọc file này — gói nạp bắt buộc của lane DB là
 > [04-yeu-cau.md](04-yeu-cau.md) ([CLAUDE.md §1](../../CLAUDE.md)).
@@ -24,7 +24,7 @@ cả bốn nhà: *`orders` sẽ có cột `channel`* (01) · *`channel` phải l
 |---|---------------------|-----|---------------|
 | 1 | **Sẽ** có bảng/cột/quan hệ nào, vì sao mô hình như vậy | [01-thiet-ke.md](01-thiet-ke.md) | Câu mở đầu bằng *"sẽ có…"* / *"gồm…"*, giải thích **ý định** |
 | 2 | Thế nào là **đúng** ở tầng DB, quy được về một ràng buộc hoặc một lệnh | [02-luat.md](02-luat.md) | Có **ngưỡng**, kiểu dữ liệu bắt buộc, hoặc tên ràng buộc |
-| 3 | **Đang** có gì trong `be/migrations/`, đang thiếu gì | [03-hien-trang.md](03-hien-trang.md) | Kiểm được bằng lệnh chạy trên repo **hôm nay** |
+| 3 | **Đang** có gì trong `code/be/migrations/`, đang thiếu gì | [03-hien-trang.md](03-hien-trang.md) | Kiểm được bằng lệnh chạy trên repo **hôm nay** |
 | 4 | Session DB phải biết gì **trước khi** chạm `.sql` | [04-yeu-cau.md](04-yeu-cau.md) | Nói với **agent**, không nói về schema |
 
 Hai dòng cùng "có" ⇒ câu văn đang trộn hai sự thật: **chẻ ra**, đừng chép vào cả hai
@@ -36,7 +36,7 @@ Không dòng nào "có" ⇒ nó không phải sự thật của thư mục này:
 
 | Thứ đang định viết | Nhà thật | Lane sở hữu |
 |--------------------|----------|-------------|
-| Query, transaction, struct Go đọc/ghi bảng | [design/backend/](../backend/01-thiet-ke.md) + `be/` | BE |
+| Query, transaction, struct Go đọc/ghi bảng | [design/backend/](../backend/01-thiet-ke.md) + `code/be/` | BE |
 | Lệnh chạy MySQL, `test-int`, backup, cổng | [Makefile](../../Makefile) + [deploy/](../../deploy/) | DEVOPS |
 | Giá món, menu, phạm vi đã chốt | [00-scope.md](../../project_preparation/00-scope.md) | NON-CODE |
 | Cái đang **sai ngay bây giờ** | [finding.md](../../finding.md) — phép thử finding↔task ở [§7](../../CLAUDE.md) | lane ghi ở cột *Lane* |
@@ -49,12 +49,12 @@ Chạm file của lane khác — kể cả một dòng — là việc của lane
 ## 2. Lệch nhau thì ai thắng
 
 Thư mục này khác `design/backend/` và `design/frontend/` ở một điểm quyết định: **sự thật của nó đã
-chạy thật**. `be/migrations/` không phải kế hoạch, nó là schema đang sống trong MySQL. Nên ở đây
+chạy thật**. `code/be/migrations/` không phải kế hoạch, nó là schema đang sống trong MySQL. Nên ở đây
 [CLAUDE.md §2](../../CLAUDE.md) (*code thắng tài liệu*) không phải luật dự phòng — nó là luật thường trực.
 
 | Cặp lệch | Ai thắng | Vì sao |
 |---|---|---|
-| Bất kỳ file nào ở đây **vs** `be/migrations/` | **migration** | Schema đang chạy. Sửa `.sql` cho khớp chữ ở đây là **cấm** — mở [finding](../../finding.md) |
+| Bất kỳ file nào ở đây **vs** `code/be/migrations/` | **migration** | Schema đang chạy. Sửa `.sql` cho khớp chữ ở đây là **cấm** — mở [finding](../../finding.md) |
 | **01 vs migration** | migration, **trừ chỗ 01 cố ý khác** | 01 viết gọn cho người đọc lần đầu; chỗ cố ý khác được khai ngay trong header của nó (rõ nhất `open_key`, mục 2.3). **Lệch cố ý không phải bug** — "dọn cho khớp" là cách `F-01`/`F-10` quay lại |
 | **02 vs migration** | **cả hai, ở hai câu hỏi khác nhau** | 02 nói *phải thế nào*, migration nói *đang thế nào*. Chúng lệch ⇒ đó là **finding**, không phải chỗ để chọn bên (mẫu: [F-11](../../finding.md#f-11), [F-45](../../finding.md#f-45)) |
 | **03 vs migration** | **migration** | 03 là ảnh chụp; ảnh cũ đi trong im lặng, `.sql` thì không |
@@ -84,7 +84,7 @@ grep -ohE '\]\([^)]+\)' design/data_base/0*.md | sed -E 's/^\]\(//; s/\)$//; s/#
 grep -nE '~?[0-9] ?%|[0-9]+ (bảng|migration|index|cột|test)' design/data_base/0*.md
 
 # D. Chốt chặn — danh sách bảng thật, nguồn thắng mọi dòng trong thư mục này
-grep -hoiE 'CREATE TABLE( IF NOT EXISTS)? `?[a-z_]+`?' be/migrations/*.up.sql |
+grep -hoiE 'CREATE TABLE( IF NOT EXISTS)? `?[a-z_]+`?' code/be/migrations/*.up.sql |
   awk '{print $NF}' | tr -d '`' | sort
 ```
 
@@ -94,4 +94,4 @@ là lệnh tự bắt mình và luôn ra kết quả giả — đúng cái bẫy
 **Vì sao bốn phép này, không phải bốn phép khác.** Bốn file ở đây được viết khi schema đã chạy, nên
 chúng không hỏng vì "chưa có code" — chúng hỏng vì **migration thứ N+1 ra đời mà chữ không biết**.
 Phép **D** là thứ duy nhất đọc thẳng `.sql`; ngày nó ra tên bảng mà [03-hien-trang.md](03-hien-trang.md)
-không nhắc, **03 mất quyền được tin sẵn** và phải viết lại từ `be/migrations/`.
+không nhắc, **03 mất quyền được tin sẵn** và phải viết lại từ `code/be/migrations/`.

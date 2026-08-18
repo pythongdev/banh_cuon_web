@@ -23,7 +23,7 @@ Ba hệ quả:
 | [04-devops.md](04-devops.md) | DevOps | Makefile, CI, log có cấu trúc, healthcheck, rollback, diễn tập restore |
 | [05-checklist.md](05-checklist.md) | Toàn bộ | Định nghĩa "xong", checklist trước deploy, checklist sau sự cố |
 | [finding_guiline.md](finding_guiline.md) | Quy trình | Khuôn **sổ finding cho dự án sau**: cửa vào (finding hay task), 7 cột, 5 luật đóng, 4 phép đo sức khoẻ sổ |
-| [task_guiline.md](task_guiline.md) | Quy trình | Khuôn **bảng task cho dự án sau**: 8 cột lõi + 3 cột cho owner, cột nào phải bỏ, 5 phép đo sức khoẻ bảng, 10 bài học, **khi nào tách sổ theo lane** |
+| [task_guiline.md](task_guiline.md) | Quy trình | Khuôn **bảng task cho dự án sau**: 8 cột lõi + 3 cột cho owner, cột nào phải bỏ, 5 phép đo sức khoẻ bảng, 10 bài học, **khi nào tách sổ theo pha/lane** |
 | [06-lich-su-du-an.md](06-lich-su-du-an.md) | Quy trình | Dòng thời gian 6 giai đoạn (dựng lại từ transcript) + **giải phẫu sổ finding theo nguyên nhân** — cái nào là bệnh, cái nào là giá phải trả cho §2.4 |
 
 ## Áp dụng khi nào — khớp lộ trình 8 tuần

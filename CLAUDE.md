@@ -42,8 +42,8 @@ Bốn luật định tuyến:
 
 | Sự thật | Nhà duy nhất | Ai thắng khi lệch |
 |---------|--------------|-------------------|
-| Làm gì tiếp, theo thứ tự nào | sổ task **của lane**: BA → [design/BA/task_BA.md](design/BA/task_BA.md) · lane chưa tách → [task.md](task.md) | sổ task của lane đó |
-| Vấn đề đã biết: mức, trạng thái, cách kiểm chứng | sổ finding **của lane sở hữu vùng phải sửa**: BA → [design/BA/finding_BA.md](design/BA/finding_BA.md) · lane chưa tách → [finding.md](finding.md) | sổ finding của lane đó |
+| Làm gì tiếp, theo thứ tự nào | **Mỗi pha một sổ task riêng** (6 pha: [prompt-fullstack §7](project_preparation/prompt-fullstack.md)); sổ đã có: `ls design/*/task_*.md`. Pha chưa tách **và** việc không thuộc pha nào → [task.md](task.md) | sổ task của pha đó |
+| Vấn đề đã biết: mức, trạng thái, cách kiểm chứng | **Mỗi pha một sổ finding riêng**; sổ đã có: `ls design/*/finding_*.md`. Nhà là pha **phải sửa**, không phải pha phát hiện. Pha chưa tách → [finding.md](finding.md) | sổ finding của pha đó |
 | Hệ thống **hiện** có gì | [status/](status/README.md) + code · DB: [design/data_base/03](design/data_base/03-hien-trang.md) | **code** |
 | Xây thế nào, thiết kế chi tiết | [step.md](step.md) · DB: [design/data_base/01](design/data_base/01-thiet-ke.md) · BE: [design/backend/01](design/backend/01-thiet-ke.md) · FE: [design/frontend/01](design/frontend/01-thiet-ke.md) | step.md, trừ khi code đã chạy khác ⇒ mở finding |
 | "Đúng" nghĩa là gì, định nghĩa XONG | [quality/](quality/README.md) · DB: [design/data_base/02](design/data_base/02-luat.md) · BE: [design/backend/02](design/backend/02-luat.md) · FE: [design/frontend/02](design/frontend/02-luat.md) | quality/ |
@@ -112,7 +112,7 @@ Bốn hệ quả bắt buộc:
   **Còn** ⇒ **finding**: đang có cái **sai ngay bây giờ** (hai nguồn lệch nhau, code khác thiết kế, luật tự mâu thuẫn) mà kế hoạch không nói tới nên không tự mất đi.
   **Mất** ⇒ **task**: **việc chưa tới lượt xây**, không phải lỗi. Câu mở đầu bằng *"chưa có X"* gần như luôn là task — nhà của nó là [task.md](task.md) + [step.md](step.md) (`F-65`).
 - **Hai sổ đo hai đại lượng khác nhau:** finding đo **đúng/sai**, đóng khi mệnh đề sai hết đúng và có lệnh chứng minh; task đo **xong/chưa**, đóng bằng biên nhận lane (§4).
-  Một finding đẻ ra nhiều task được; task **không bao giờ** nằm trong sổ finding, và **mỗi lane đúng một sổ finding** (§2), nhà của nó là lane **phải sửa** chứ không phải lane phát hiện — cấm sổ thứ hai trong sổ task, commit message, hay đầu file khác.
+  Một finding đẻ ra nhiều task được; task **không bao giờ** nằm trong sổ finding, và **mỗi pha đúng một sổ finding** (§2), nhà của nó là pha **phải sửa** chứ không phải pha phát hiện — cấm sổ thứ hai trong sổ task, commit message, hay đầu file khác.
 - Thấy vấn đề mới ⇒ **thêm dòng vào [finding.md](finding.md) ngay** (ID kế tiếp, ghi đúng lane ở cột *Lane*) **kèm cách sửa đề xuất** ở mục `### F-xx` —
   nêu vấn đề mà không nêu lối ra là đẩy việc ngược cho owner — rồi quay lại việc đang làm. Không sửa kèm — sửa kèm là cách `git add -A` nuốt file người khác.
 - Đóng finding cần **bằng chứng chạy được**; đóng vì hết giờ, hết chỗ, hoặc "đọc lại thấy ổn" ⇒ cấm. Bóp nhỏ finding cho vừa cái đã làm cũng cấm: khai 5 vế thì đóng 5 vế, hoặc đóng 3 và ghi 2 vế còn lại.

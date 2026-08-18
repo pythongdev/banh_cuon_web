@@ -188,29 +188,34 @@ và `git log --oneline | wc -l`). Đổi lại là mỗi thay đổi đều có
 điểm lùi, có biên nhận, và không lane nào âm thầm sửa file lane khác. Dự án một người, một tuần, một lane
 thì 3 cột đầu là đủ — dựng cả 8 cột lúc đó chỉ tạo ra sổ sách để bảo trì.
 
-## 8. Khi một lane tách sổ task riêng
+## 8. Khi tách sổ task riêng — chọn **một** trục rồi giữ nguyên
 
-Dự án này bắt đầu bằng **một** bảng rồi mới tách: lane BA và lane FE mỗi lane một sổ
-`design/<lane>/task_<LANE>.md`, lane chưa tách vẫn dùng `task.md`. Tách khi đủ **cả ba** dấu hiệu —
-đủ một, hai thì chưa, vì hai sổ là hai chỗ để quên:
+Trước hết chọn **trục tách**, và chỉ một: theo **pha** (`BA → System design → DB → BE → FE → Deploy`)
+hay theo **lane** (ai sở hữu file nào). Hai trục gần trùng nhau nên rất dễ dùng lẫn — và lúc đó một
+dòng có hai nhà hợp lệ, tức không có nhà nào. Dự án này bắt đầu bằng **một** bảng, tách lẻ theo lane
+(BA, FE), rồi **2026-08-19 owner chốt cứng: mỗi pha một sổ task + một sổ finding** — trục là **pha**,
+áp dụng cho dòng mới; dòng cũ ở lại sổ chung tới khi có task dời ([CLAUDE.md §2](../CLAUDE.md)).
 
-- Lệnh *"làm gì tiếp"* của lane phải lọc qua dòng của lane khác mới ra dòng của mình.
-- Lane có **biên nhận khác hẳn** (lane giấy tờ nghiệm thu bằng lệnh đọc lại, không bằng CI).
-- Lane có **người đọc riêng**: owner nghiệm thu lane đó bằng mắt, cần 3 cột ở §1 mà lane code không cần.
+Dự án sau chọn trục nào cũng được. Ba dấu hiệu dưới đây là lúc trục ấy **bắt đầu trả tiền** — chưa có
+dấu hiệu nào mà đã tách thì hai sổ chỉ là hai chỗ để quên:
+
+- Lệnh *"làm gì tiếp"* của một nhóm phải lọc qua dòng của nhóm khác mới ra dòng của mình.
+- Nhóm có **biên nhận khác hẳn** (nhóm giấy tờ nghiệm thu bằng lệnh đọc lại, không bằng CI).
+- Nhóm có **người đọc riêng**: owner nghiệm thu bằng mắt, cần 3 cột ở §1 mà nhóm code không cần.
 
 Tách thì bốn thứ gãy **cùng lúc**, và phải sửa hết ngay trong commit tách — sửa sau là quãng thời gian
 sổ mới vô hình với mọi lệnh:
 
 | Gãy ở đâu | Sửa thế nào |
 |---|---|
-| Mã task hai sổ đụng nhau (hai session cấp trùng số) | Sổ tách mang **tiền tố lane** + một lệnh in *số kế tiếp* ngay đầu sổ. Dòng dời sang giữ **mã cũ trong ngoặc** (§3.8) |
-| Lệnh *"làm gì tiếp"* và mọi phép đo chỉ dò sổ cũ | Nhận **danh sách sổ** `task.md design/*/task_*.md` (§4, §5) |
+| Mã task hai sổ đụng nhau (hai session cấp trùng số) | Sổ tách mang **tiền tố của trục** (`T-BA-`, `T-FE-`, `T-DB-`…) + một lệnh in *số kế tiếp* ngay đầu sổ. Dòng dời sang giữ **mã cũ trong ngoặc** (§3.8) |
+| Lệnh *"làm gì tiếp"* và mọi phép đo chỉ dò sổ cũ | Nhận **danh sách sổ** `task.md design/*/task_*.md` (§4, §5) — và mở rộng glob ngay khi có sổ nằm ngoài `design/` (ví dụ `deploy/`), nếu không sổ mới vô hình |
 | Đường găng đi xuyên hai sổ | Đường găng vẫn là **một dòng ở một nơi** (sổ chung), viết thẳng mã của sổ nào cũng được; lệnh dò dòng chưa xong phải `grep` cả hai sổ |
 | Nửa số dòng của lane ở lại sổ cũ | Mục ***Ranh giới với /task.md*** ngay đầu sổ mới: **dòng nào không dời, vì sao, ai được dời** — dời dòng đang nằm ở sổ khác là sửa file lane khác (§2.4 của [CLAUDE.md](../CLAUDE.md)); nửa vời thì hai sổ cùng giữ một sự thật |
 
 Ba luật đi kèm, cái nào cũng đã trả tiền ở dự án này:
 
-1. **Sổ của lane ≠ file của lane.** Dòng nằm ở sổ BA mà sửa `design/backend/` thì session làm nó khai lane
+1. **Sổ của pha ≠ file của lane.** Dòng nằm ở sổ BA mà sửa `design/backend/` thì session làm nó khai lane
    **BE** và chạy biên nhận BE. *Việc* thuộc lane nghiệp vụ, *file* thuộc lane sở hữu — hai vế khác nhau,
    và dòng chạm 2 lane vẫn phải chẻ (§3.1). Sổ nào cũng phải liệt kê thẳng những dòng rơi vào ca này.
 2. **Biên nhận vay phải khai là vay.** Lane chưa có lệnh thật (FE chưa có `package.json` ⇒ chưa có
@@ -220,6 +225,7 @@ Ba luật đi kèm, cái nào cũng đã trả tiền ở dự án này:
    và bảng ấy chỉ được phép tồn tại vì có phép đo 4 (§5) giữ nó. Nhớ sửa luôn **lệnh đếm của `make status`**:
    sổ tách mà lệnh đếm không tách theo thì sổ mới vô hình với báo cáo ([F-69](../finding.md#f-69)).
 
-**Cái giá của việc tách, nói thẳng:** một sổ thì đọc một chỗ; ba sổ thì mọi lệnh phải học glob, mọi dòng
-chạm lane khác phải khai lại lane, và bảng *Ranh giới* phải được nuôi. Đổi lại: lane giấy tờ được cột riêng
-cho owner, lane code không phải cuộn qua chúng. Dự án một người, một lane thì **đừng tách** — 3 cột ở §7 là đủ.
+**Cái giá của việc tách, nói thẳng:** một sổ thì đọc một chỗ; sáu sổ thì mọi lệnh phải học glob, mọi dòng
+chạm lane khác phải khai lại lane, và bảng *Ranh giới* phải được nuôi ở từng sổ. Đổi lại: pha giấy tờ được
+cột riêng cho owner, pha code không phải cuộn qua chúng, và mỗi pha đóng/mở sổ theo nhịp của mình.
+Dự án một người, một pha thì **đừng tách** — 3 cột ở §7 là đủ.

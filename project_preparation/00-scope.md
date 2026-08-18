@@ -1,4 +1,4 @@
-# Phạm vi MVP — Bánh cuốn Bà Thanh Cao Bằng (chốt 2026-08-10)
+# Phạm vi MVP — Bánh cuốn Bà Thanh Cao Bằng (chốt 2026-08-10 · bổ sung §4.4 ngày 2026-08-14)
 
 ## 1. Thông tin quán
 
@@ -67,6 +67,27 @@ Giò không có tuỳ chọn nhân, giá cố định 9.000đ/chiếc.
 
 Mỗi combo = **3 bánh cuốn + 1 trứng + 1 giò**, khác nhau ở loại trứng (chín / tái / vàng).
 Giò trong combo **không** nhận tuỳ chọn nhân.
+
+### 4.4 Thành phần một suất món lẻ (owner chốt 2026-08-14)
+
+| Suất bán | Bếp phải làm ra |
+|---|---|
+| Suất **bánh cuốn** | bánh cuốn |
+| Suất **trứng** (chín / tái / vàng) | **1 trứng + 4 bánh** |
+| Suất **giò** | **1 giò + 4 bánh** |
+
+Giá không đổi (bảng 4.2 vẫn đúng) — đây là **thành phần bếp**, tức thứ quyết định phiếu xuống trạm,
+không phải thứ quyết định tiền. Hệ quả: [seed.sql](../be/migrations/seed.sql) hiện chỉ khai
+`product_components` cho **combo**, nên suất trứng và suất giò đang **nổ thiếu 4 bánh** ⇒ [F-68](../finding.md#f-68).
+
+**Ba câu chưa có câu trả lời — cần owner chốt, đang chặn `product_components` và phiếu bếp:**
+
+1. 4 bánh trong suất trứng / suất giò có nhận tuỳ chọn **nhân** không, hay luôn chay?
+   (4.2 đang ghi *"Giò không có tuỳ chọn nhân"* — câu đó nói về **giò**, chưa nói về 4 bánh đi kèm.)
+2. "3 bánh cuốn" trong combo là 3 **suất** hay 3 **cái**?
+3. Thành phần "1 trứng" / "1 giò" của combo là **cả suất** (kèm 4 bánh) hay chỉ quả trứng / chiếc giò?
+   Nếu là cả suất thì một combo có 3 + 4 + 4 phần bánh, và ví dụ nổ combo ở
+   [design/backend/01 §3.5](../design/backend/01-thiet-ke.md) đang sai.
 
 ## 5. Nhân viên & trạm làm việc
 

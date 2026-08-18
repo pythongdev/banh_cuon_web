@@ -1,7 +1,7 @@
 # 02 — Luật Frontend (Next.js 16 + TypeScript)
 
-> Cập nhật **2026-08-12** · Lane sở hữu: **FE** · Dời từ `quality/03-frontend.md` (`git log --follow`).
-> Sự thật FE khác: [thiết kế](01-thiet-ke.md) · [hiện trạng](03-hien-trang.md) · [yêu cầu khi làm việc](04-yeu-cau.md) — 03 và 04 chưa tạo (lane FE), link đặt trước.
+> Cập nhật **2026-08-14** · Lane sở hữu: **FE** · Dời từ `quality/03-frontend.md` (`git log --follow`).
+> Sự thật FE khác: [thiết kế](01-thiet-ke.md) · [hiện trạng](03-hien-trang.md) · [yêu cầu khi làm việc](04-yeu-cau.md) — cả bốn đã có đủ; ghi vào file nào xem [README.md §1](README.md).
 > Ngoài thư mục này: [design/backend/02-luat.md](../backend/02-luat.md) (hợp đồng API) · [quality/04-devops.md](../../quality/04-devops.md)
 
 FE của hệ thống này phục vụ **ba loại người dùng trên ba loại thiết bị khác nhau**. Chất lượng không chỉ là "không lỗi JS" — mà là nhân viên bấm trúng nút khi tay dính bột, và khách quét QR trên 4G yếu vẫn đặt được món.

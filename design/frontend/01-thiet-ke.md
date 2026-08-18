@@ -1,8 +1,8 @@
 # 01 — Thiết kế Frontend (Next.js + App Router)
 
-> Cập nhật **2026-08-12** · Lane sở hữu: **FE** · Dời từ `step.md` Bước 4 (mục 4.1–4.5, xem `git log`).
+> Cập nhật **2026-08-14** · Lane sở hữu: **FE** · Dời từ `step.md` Bước 4 (mục 4.1–4.5, xem `git log`).
 > Sự thật FE khác: [luật](02-luat.md) · [hiện trạng](03-hien-trang.md) · [yêu cầu khi làm việc](04-yeu-cau.md)
-> — 03 và 04 **chưa tạo** (việc lane FE, xem [task.md](../../task.md)), link đặt trước theo khuôn `design/data_base/`.
+> — cả bốn file **đã có đủ**; sự thật mới thì ghi vào file nào, xem [README.md §1](README.md).
 
 **Cảnh báo mạnh hơn bản DB/BE: `fe/` hiện có ĐÚNG 0 file code** ([F-30](../../finding.md#f-30)).
 DB có `.sql` chạy được, BE có `be/internal/` chạy được — nên hai file `01-thiet-ke.md` kia còn
@@ -14,7 +14,7 @@ nào được code kiểm chứng.** Route, cấu trúc store, tên package — 
 Đo lại con số đó, đừng tin câu trên:
 
 ```bash
-ls fe/                                          # hiện: đúng 1 file (AGENTS.md), không phải mã nguồn
+git ls-files fe/ | wc -l                        # hiện: 0 — `fe/` trống trơn trong git sau T-76
 find fe \( -name '*.ts' -o -name '*.tsx' \) | wc -l   # hiện: 0
 ```
 

@@ -98,6 +98,8 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | owner | 🔓 MỞ | Trang thanh toán VietQR | **Nạp:** — **không lane nào tự đóng được**, phải chờ owner cấp 5 mẩu · **Đóng đúng:** đã nhập qua Admin › Cài đặt và trang thanh toán sinh QR **quét được bằng app ngân hàng thật** · **Bẫy:** chỉ STK chặn thật; 4 mẩu còn lại không chặn code, đừng lấy chúng làm cớ dừng việc |
 | [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | NON-CODE | ✅ ĐÓNG | — | — |
 | [F-65](#f-65) | 🟡 | Sổ này gánh **hai việc**: ~23/64 dòng là *"chưa có X"* — nợ xây dựng, không phải lỗi ⇒ không bao giờ đóng được, kéo cột MỞ lên 43 và làm sổ mất khả năng báo động | NON-CODE | 🔓 MỞ *(vế định nghĩa ✅ 2026-08-14, `T-89`)* | Đọc đúng mức khẩn của sổ | **Nạp:** [quality/06-lich-su-du-an.md §3.1](quality/06-lich-su-du-an.md) (phân loại + lệnh đếm) · [CLAUDE.md §7](CLAUDE.md) (phép thử) · **Đóng đúng:** mỗi dòng `nợ` đã có dòng task tương ứng và bị gỡ khỏi bảng này, lệnh đếm ở [mục F-65](#f-65) giảm về ≤ 5 · **Bẫy:** đừng xoá dòng khi chưa có task nhận — làm thế là mất việc, không phải dọn sổ |
+| [F-68](#f-68) | 🟠 | **Suất trứng = 1 trứng + 4 bánh, suất giò = 1 giò + 4 bánh** (owner chốt 2026-08-14, [00-scope §4.4](project_preparation/00-scope.md)) — nhưng [seed.sql](be/migrations/seed.sql) chỉ khai `product_components` cho **combo** ⇒ gọi 1 suất trứng, bếp nhận phiếu **thiếu 4 bánh**, và không lệnh nào báo đỏ | owner+DB ⚠️ | 🔓 MỞ | Nổ việc xuống trạm đúng cho món lẻ; ví dụ nổ combo ở [design/backend/01 §3.5](design/backend/01-thiet-ke.md) | **Nạp:** [00-scope §4.4](project_preparation/00-scope.md) (3 câu chưa rõ) · [mục F-68](#f-68) · **Đã chốt:** thành phần bếp **không** đổi giá — bảng giá 4.2 giữ nguyên, chỉ `product_components` + phiếu bếp đổi · **Đóng đúng:** owner trả lời 3 câu, migration mới thêm components cho suất trứng/giò, test nổ việc: 1 suất trứng ⇒ đúng 2 dòng (`trang_banh` trứng + bánh) với **số bánh = 4** · **Bẫy:** đừng tự đoán "4 bánh luôn chay" để code chạy tiếp — đoán sai là bếp làm sai **mỗi đơn**, mà hoá đơn vẫn đúng nên rất lâu mới lộ |
+| [F-67](#f-67) | 🟡 | [project_preparation/prompt-fullstack.md](project_preparation/prompt-fullstack.md) **chép** bảng giá, schema, danh sách API và route ra khỏi nhà thật ([00-scope](project_preparation/00-scope.md) · [design/*/01](design/data_base/01-thiet-ke.md)) ⇒ nhà thứ hai, đổi giá ở seed là bản chép sai **im lặng** | NON-CODE | 🔓 MỞ | Không chặn code; chặn việc tin file đó sau lần đổi giá/schema đầu tiên | **Nạp:** [mục F-67](#f-67) (2 lệnh dò) · [CLAUDE.md §2.1](CLAUDE.md) · **Đã chốt:** chép là **cố ý** — file là bản xuất khẩu cho agent **ngoài** repo, không link được về đây; vì thế phải có lệnh dò chứ không phải lời hứa · **Đóng đúng:** một lệnh so bản chép ↔ nhà thật (giá từ [seed.sql](be/migrations/seed.sql), số bảng từ `be/migrations/*.up.sql`) nằm trong [Makefile](Makefile), chạy EXIT=0 · **Bẫy:** đừng đóng bằng cách xoá file — owner cần nó; và đừng đọc lại bằng mắt ([F-41](#f-41)) |
 | [F-66](#f-66) | 🟡 | Trần *mỗi mục ≤ 14 dòng* của [§12](CLAUDE.md) **chưa từng đúng với chính CLAUDE.md** — §1/§2/§3/§4 vượt từ trước `T-89`, và không target nào của [Makefile](Makefile) đo nó | NON-CODE | 🔓 MỞ | Không chặn code; chặn việc tin §12 khi sửa CLAUDE.md | **Nạp:** [CLAUDE.md §12](CLAUDE.md) · [mục F-66](#f-66) (lệnh `awk` + 2 vế) · **Đã chốt:** không nâng trần cho hết đỏ — chọn giữa *(a) trần áp cho văn xuôi, bảng đếm riêng* và *(b) chẻ §1/§2*, ưu tiên (a) · **Đóng đúng:** lệnh gác nằm trong [Makefile](Makefile) chạy EXIT=0, **không** phải một lượt `awk` chạy tay ([F-41](#f-41)) · **Bẫy:** đo bằng tay rồi đóng = tái phát đúng vế thứ hai |
 
 **Hai cột dành cho session mới, đọc một dòng là đủ bắt tay vào việc** — cùng bộ nhãn với
@@ -856,6 +858,13 @@ chứng minh lệnh không đỏ-mọi-lúc. Kịch bản dựng ca: `scratchpad
 > `?? quality/prompt_guiline copy.md` (mtime 06:32). Hai file không chồng lên nhau nên deliverable không
 > hỏng, nhưng đây là **ca đầu tiên cả hai phép đo của luật mới cùng bắt được** — luật `T-86` chạy đúng.
 > **Cửa sổ 10 commit đếm từ `1260f4d` đứt ở commit thứ 3** (`7278089`, `77e692c`, `0b81508`), đếm lại từ đầu.
+>
+> **Ca thứ 10, đo được (2026-08-14) — hai session làm *cùng một việc* cho hai lane, phát hiện trước khi
+> commit.** Session BE này (owner giao *"make README.md cho design/backend"*) ghim `H=0fdedd6`,
+> `S=" M CLAUDE.md / M finding.md"`; `lsof` đếm **10** (cảnh báo). Trước commit, **cả hai phép đo cùng đỏ**:
+> HEAD đã là `7796f49` (`T-89`, lane NON-CODE, 16:30) và `git status --short` mọc `M task.md` (16:26:41),
+> rồi `M design/frontend/01+02` + `?? design/frontend/README.md` — một session khác đang viết README
+> song song cho lane FE. Không file nào chồng nhau; `design/backend/README.md` **để untracked, chờ owner**.
 
 **Vế "lối thoát" đã đóng — `T-86`, 2026-08-13, commit `1260f4d`.** Chốt theo hướng **bỏ hẳn**, không
 viết thêm mệnh đề miễn trừ. Đo tại chỗ trước khi sửa: lệnh gác ra **4** trong khi `git status --short`
@@ -2090,3 +2099,69 @@ CLAUDE.md hiện tại, **và** lệnh `awk` ở trên ra rỗng theo đúng ngh
 **Bẫy:** đừng nâng trần lên 26 cho "hết đỏ" — trần 14 là thứ giữ file này đọc được trong một màn hình; nâng
 trần là bỏ luật chứ không phải sửa luật. Và đừng đóng bằng một lượt `awk` chạy tay: chính việc *chỉ đo khi
 nhớ ra* là vế thứ hai của finding này ([F-41](#f-41): biên nhận kiểu allowlist).
+
+### F-67
+
+**🟡 `project_preparation/prompt-fullstack.md` là bản chép có chủ đích của bảng giá + schema + API — nhà thứ
+hai, sẽ trôi im lặng** *(mở ngay lúc tạo file, 2026-08-14)*
+
+File được owner đặt làm **prompt bàn giao cho agent ngoài repo**: agent đó không mở được
+`design/data_base/01-thiet-ke.md`, nên link không thay được nội dung — đây là ngoại lệ hiếm mà §2.1 không
+cứu được bằng con trỏ. Đổi lại, nó nhận đúng bệnh mà §2.1 sinh ra để chống: đổi `price_delta` trong
+[seed.sql](be/migrations/seed.sql) hoặc thêm một migration, bản chép **vẫn xanh** vì không lệnh nào đọc nó.
+
+Hai lệnh dò tối thiểu (chạy tay được ngay, nhưng chạy tay không đóng được finding này):
+
+```sh
+grep -c '^CREATE TABLE' be/migrations/*.up.sql            # tổng phải khớp con số "16 bảng" ở §3.5
+grep -oE '[0-9]+\.000' project_preparation/prompt-fullstack.md | sort -u   # đối chiếu với seed.sql
+```
+
+**Cách sửa đề xuất:** thêm target `check-prompt` vào [Makefile](Makefile) so ba mẩu đếm được — số bảng, tập
+giá, danh sách route đã đăng ký — giữa bản chép và nhà thật; lệch ⇒ EXIT≠0. Ba mẩu đó đúng là ba thứ
+[§10](CLAUDE.md) gọi là *con số hỏng sớm nhất*. Phần văn xuôi (luồng nghiệp vụ, nguyên tắc giao diện) không
+đo được thì chấp nhận, nhưng phải ghi rõ trong header của file là **chỉ số liệu mới có lệnh gác**.
+
+**Đóng đúng:** `make check-prompt` EXIT=0 trên bản hiện tại, **và** thử nghịch một lần — sửa một giá trong
+`seed.sql` ⇒ lệnh phải đỏ, hoàn tác ⇒ xanh (đỏ-trước-xanh-sau, [CLAUDE.md §3](CLAUDE.md)).
+
+**Bẫy:** đừng đóng bằng cách xoá file — owner cần một prompt tự đứng được. Và đừng đóng bằng "đã đọc lại
+thấy khớp": đúng cái đó là [F-41](#f-41) — biên nhận kiểu allowlist, chỉ đúng vào ngày người ta nhớ ra.
+
+### F-68
+
+**🟠 Thành phần suất món lẻ vừa được owner chốt, `seed.sql` chưa biết — bếp nhận phiếu thiếu 4 bánh mỗi suất
+trứng / giò** *(owner bổ sung khi rà [prompt-fullstack.md](project_preparation/prompt-fullstack.md), 2026-08-14)*
+
+Sự thật mới, nhà của nó là [00-scope §4.4](project_preparation/00-scope.md):
+**suất trứng = 1 trứng + 4 bánh · suất giò = 1 giò + 4 bánh**. Đây là **thành phần bếp**, không phải giá —
+bảng giá 4.2 không đổi một đồng nào.
+
+Vì sao nó là finding chứ không phải task (phép thử [§7](CLAUDE.md)): chạy hết kế hoạch hiện tại **y như nó
+viết**, `seed.sql` vẫn chỉ có `product_components` cho 3 combo, và `service` vẫn nổ việc theo đúng bảng đó
+⇒ dòng này **còn nguyên**. Nó đang sai ngay bây giờ, không phải việc chưa tới lượt.
+
+```sh
+grep -c 'INSERT INTO product_components' be/migrations/seed.sql   # có khai
+grep -A4 'INSERT INTO product_components' be/migrations/seed.sql  # chỉ combo 6,7,8 — không có món 2,3,4,5
+```
+
+Thứ làm finding này đắt hơn vẻ ngoài của nó: **hoá đơn vẫn đúng**. Khách trả 8.000đ cho suất trứng như
+thường lệ, doanh thu khớp sổ giấy, mọi query đối chiếu bất biến ở [quality/00 §1](quality/00-system-design.md)
+ra 0 dòng — chỉ có **đĩa bưng ra bàn là thiếu**. Không tầng biên nhận nào của dự án bắt được loại lỗi này;
+nó chỉ lộ ra khi khách phàn nàn.
+
+**Còn chặn ở người, không ở code:** [00-scope §4.4](project_preparation/00-scope.md) đang treo 3 câu hỏi
+(4 bánh đi kèm có nhận nhân không · "3 bánh cuốn" trong combo là suất hay cái · thành phần combo là cả suất
+hay chỉ quả trứng/chiếc giò). Câu 2 và 3 quyết định luôn ví dụ nổ combo ở
+[design/backend/01 §3.5](design/backend/01-thiet-ke.md) đúng hay sai.
+
+**Cách sửa đề xuất:** owner trả lời 3 câu → migration mới (`00000X_components_mon_le`) thêm `product_components`
+cho món 2,3,4 (trứng) và 5 (giò), `inherits_options` đặt theo câu trả lời số 1 → cập nhật ví dụ nổ việc ở
+`design/backend/01` **trong cùng commit** ([§10](CLAUDE.md)).
+
+**Đóng đúng:** test nổ việc chạy thật — gọi **1 suất trứng tái** ⇒ sinh đúng các dòng `order_tasks` có
+**số bánh = 4**; gọi **1 suất giò** ⇒ có 4 bánh. Đỏ trên seed hiện tại, xanh sau migration (dán cả hai output).
+
+**Bẫy:** đừng tự đoán "4 bánh luôn chay" cho code chạy tiếp. Đoán sai thì bếp làm sai **mỗi đơn**, mà tiền
+vẫn đúng nên finding này sẽ nằm im vài tháng — đúng kiểu lỗi mà [§7](CLAUDE.md) bắt phải nổi lên thay vì tự xử.

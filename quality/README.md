@@ -16,7 +16,7 @@ Ba hệ quả:
 
 | File | Phần | Nội dung chính |
 |------|------|----------------|
-| [00-system-design.md](00-system-design.md) | Thiết kế | Bất biến của hệ thống, ràng buộc kiến trúc, múi giờ, ADR, **4 lỗ hổng thiết kế đã tìm thấy** |
+| **↗ [design/system_design/01-thiet-ke.md](../design/system_design/01-thiet-ke.md)** | Thiết kế | Bất biến của hệ thống, ràng buộc kiến trúc, múi giờ, ADR, **4 lỗ hổng thiết kế đã tìm thấy** — **đã dời khỏi thư mục này 2026-08-19**, về nhà của pha 1 (System design) |
 | **↗ [design/data_base/02-luat.md](../design/data_base/02-luat.md)** | DB | Kỷ luật migration, ràng buộc ở DB, tiền là số nguyên, backup phải restore được — **đã dời khỏi thư mục này 2026-08-12**, cùng nhà với thiết kế/hiện trạng/yêu cầu DB |
 | **↗ [design/backend/02-luat.md](../design/backend/02-luat.md)** | BE (Go) | golangci-lint, 3 tầng test, test đồng thời, hợp đồng API — **đã dời khỏi thư mục này 2026-08-12**, cùng nhà với thiết kế BE |
 | **↗ [design/frontend/02-luat.md](../design/frontend/02-luat.md)** | FE (Next.js) | TypeScript strict, types sinh từ OpenAPI, 3 luồng E2E, test trên thiết bị quán — **đã dời khỏi thư mục này 2026-08-12**, cùng nhà với thiết kế FE |
@@ -32,7 +32,7 @@ Ba hệ quả:
 
 | Tuần | Việc của `step.md` | Lớp chất lượng thêm vào | File |
 |------|--------------------|--------------------------|------|
-| **0** | Trước khi viết migration đầu tiên | Rà thiết kế: 4 lỗ hổng — **2 đã vá**, còn `session.total` cache (4.2) và 3 việc trong scope chưa thiết kế (4.4) | [00](00-system-design.md) |
+| **0** | Trước khi viết migration đầu tiên | Rà thiết kế: 4 lỗ hổng — **2 đã vá**, còn `session.total` cache (4.2) và 3 việc trong scope chưa thiết kế (4.4) | [design/system_design/01](../design/system_design/01-thiet-ke.md) |
 | 1 | Thiết kế DB, migration, seed | `Makefile`, CI chạy migration up→down→up | [02-luat](../design/data_base/02-luat.md), [04](04-devops.md) |
 | 2 | `pricing.go` + API menu | golangci-lint, 11 test giá, coverage gate cho `service/` | [02-luat](../design/backend/02-luat.md) |
 | 3 | Đặt món, phiên bàn, nổ combo | Integration test với MySQL thật | [02-luat](../design/backend/02-luat.md) |

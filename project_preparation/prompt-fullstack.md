@@ -1,6 +1,6 @@
 # Prompt bàn giao — lập kế hoạch full-stack "Bánh cuốn Bà Thanh Cao Bằng"
 
-> Cập nhật **2026-08-14** · Lane sở hữu: **NON-CODE** · Khuôn: [quality/prompt_guiline.md](../quality/prompt_guiline.md) (5 vế).
+> Cập nhật **2026-08-19** · Lane sở hữu: **NON-CODE** · Khuôn: [quality/prompt_guiline.md](../quality/prompt_guiline.md) (5 vế).
 >
 > **Đầu ra của prompt này là KẾ HOẠCH, không phải code.** Bảo một AI "làm luôn cả dự án" là cách chắc
 > chắn nhất để nhận về 40 file không ai rà. Prompt này bắt nó trả lời trước hai câu khó nhất —
@@ -9,7 +9,7 @@
 > **File này là bản xuất khẩu, không phải nhà của sự thật nào.** Mọi con số có nhà thật trong repo,
 > lệch ⇒ **nhà thật thắng** ([CLAUDE.md §2](../CLAUDE.md)): phạm vi & giá [00-scope.md](00-scope.md) ·
 > schema [design/data_base/01](../design/data_base/01-thiet-ke.md) · API [design/backend/01](../design/backend/01-thiet-ke.md) ·
-> route [design/frontend/01](../design/frontend/01-thiet-ke.md) · bất biến [quality/00](../quality/00-system-design.md) ·
+> route [design/frontend/01](../design/frontend/01-thiet-ke.md) · bất biến [design/system_design/01](../design/system_design/01-thiet-ke.md) ·
 > định nghĩa XONG [quality/05](../quality/05-checklist.md). Là bản chép nên nó **sẽ trôi** — rủi ro ghi ở [F-67](../finding.md#f-67).
 
 **Cách dùng.** Agent **đã** ở trong repo này ⇒ đừng dùng file này, dùng [CLAUDE.md](../CLAUDE.md).

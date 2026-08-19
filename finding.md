@@ -98,11 +98,19 @@ Session gốc: **S1** chốt phạm vi MVP · **S2** dựng `quality/` + rà so�
 | [F-32](#f-32) | 🟢 | 5 mẩu dữ liệu thật còn thiếu (STK, ảnh món, logo, địa chỉ, domain) | owner | 🔓 MỞ | Trang thanh toán VietQR | **Nạp:** — **không lane nào tự đóng được**, phải chờ owner cấp 5 mẩu · **Đóng đúng:** đã nhập qua Admin › Cài đặt và trang thanh toán sinh QR **quét được bằng app ngân hàng thật** · **Bẫy:** chỉ STK chặn thật; 4 mẩu còn lại không chặn code, đừng lấy chúng làm cớ dừng việc |
 | [F-04](#f-04) | 🟡 | Sơ đồ ER vẽ thiếu đường `payments → orders` | NON-CODE | ✅ ĐÓNG | — | — |
 | [F-65](#f-65) | 🟡 | Sổ này gánh **hai việc**: ~23/64 dòng là *"chưa có X"* — nợ xây dựng, không phải lỗi ⇒ không bao giờ đóng được, kéo cột MỞ lên 43 và làm sổ mất khả năng báo động | NON-CODE | 🔓 MỞ *(vế định nghĩa ✅ 2026-08-14, `T-89`)* | Đọc đúng mức khẩn của sổ | **Nạp:** [quality/06-lich-su-du-an.md §3.1](quality/06-lich-su-du-an.md) (phân loại + lệnh đếm) · [CLAUDE.md §7](CLAUDE.md) (phép thử) · **Đóng đúng:** mỗi dòng `nợ` đã có dòng task tương ứng và bị gỡ khỏi bảng này, lệnh đếm ở [mục F-65](#f-65) giảm về ≤ 5 · **Bẫy:** đừng xoá dòng khi chưa có task nhận — làm thế là mất việc, không phải dọn sổ |
-| [F-68](#f-68) | 🟠 | **Suất trứng = 1 trứng + 4 bánh, suất giò = 1 giò + 4 bánh** (owner chốt 2026-08-14, [00-scope §4.4](project_preparation/00-scope.md)) — nhưng [seed.sql](code/be/migrations/seed.sql) chỉ khai `product_components` cho **combo** ⇒ gọi 1 suất trứng, bếp nhận phiếu **thiếu 4 bánh**, và không lệnh nào báo đỏ | owner+DB ⚠️ | 🔓 MỞ | Nổ việc xuống trạm đúng cho món lẻ; ví dụ nổ combo ở [design/backend/01 §3.5](design/backend/01-thiet-ke.md) | **Nạp:** [00-scope §4.4](project_preparation/00-scope.md) (3 câu chưa rõ) · [mục F-68](#f-68) · **Đã chốt:** thành phần bếp **không** đổi giá — bảng giá 4.2 giữ nguyên, chỉ `product_components` + phiếu bếp đổi · **Đóng đúng:** owner trả lời 3 câu, migration mới thêm components cho suất trứng/giò, test nổ việc: 1 suất trứng ⇒ đúng 2 dòng (`trang_banh` trứng + bánh) với **số bánh = 4** · **Bẫy:** đừng tự đoán "4 bánh luôn chay" để code chạy tiếp — đoán sai là bếp làm sai **mỗi đơn**, mà hoá đơn vẫn đúng nên rất lâu mới lộ |
+| [F-68](#f-68) | 🟠 | **Suất trứng = 1 trứng + 4 bánh, suất giò = 1 giò + 4 bánh** (owner chốt 2026-08-14, [00-scope §4.4](project_preparation/00-scope.md)) — nhưng [seed.sql](code/be/migrations/seed.sql) chỉ khai `product_components` cho **combo** ⇒ gọi 1 suất trứng, bếp nhận phiếu **thiếu 4 bánh**, và không lệnh nào báo đỏ | DB | 🔓 MỞ (đã đóng vế người) | Nổ việc xuống trạm đúng cho món lẻ; ví dụ nổ combo ở [design/backend/01 §3.5](design/backend/01-thiet-ke.md) **đúng như đang viết** | **Nạp:** [00-scope §4.4](project_preparation/00-scope.md) (bảng thành phần, owner chốt 2026-08-19) · [mục F-68](#f-68) · **Đã chốt:** thành phần bếp **không** đổi giá — bảng giá 4.2 giữ nguyên, chỉ `product_components` + phiếu bếp đổi · **Đóng đúng:** ~~owner trả lời 3 câu~~ (xong `T-BA-02` 2026-08-19), migration mới thêm components cho suất trứng/giò, test nổ việc: 1 suất trứng ⇒ đúng 2 dòng (`trang_banh` trứng + bánh) với **số bánh = 4** · **Bẫy:** đừng tự đoán "4 bánh luôn chay" để code chạy tiếp — đoán sai là bếp làm sai **mỗi đơn**, mà hoá đơn vẫn đúng nên rất lâu mới lộ |
 | [F-67](#f-67) | 🟡 | [project_preparation/prompt-fullstack.md](project_preparation/prompt-fullstack.md) **chép** bảng giá, schema, danh sách API và route ra khỏi nhà thật ([00-scope](project_preparation/00-scope.md) · [design/*/01](design/data_base/01-thiet-ke.md)) ⇒ nhà thứ hai, đổi giá ở seed là bản chép sai **im lặng** | NON-CODE | 🔓 MỞ | Không chặn code; chặn việc tin file đó sau lần đổi giá/schema đầu tiên | **Nạp:** [mục F-67](#f-67) (2 lệnh dò) · [CLAUDE.md §2.1](CLAUDE.md) · **Đã chốt:** chép là **cố ý** — file là bản xuất khẩu cho agent **ngoài** repo, không link được về đây; vì thế phải có lệnh dò chứ không phải lời hứa · **Đóng đúng:** một lệnh so bản chép ↔ nhà thật (giá từ [seed.sql](code/be/migrations/seed.sql), số bảng từ `code/be/migrations/*.up.sql`) nằm trong [Makefile](Makefile), chạy EXIT=0 · **Bẫy:** đừng đóng bằng cách xoá file — owner cần nó; và đừng đọc lại bằng mắt ([F-41](#f-41)) |
 | [F-66](#f-66) | 🟡 | Trần *mỗi mục ≤ 14 dòng* của [§12](CLAUDE.md) **chưa từng đúng với chính CLAUDE.md** — §1/§2/§3/§4 vượt từ trước `T-89`, và không target nào của [Makefile](Makefile) đo nó | NON-CODE | 🔓 MỞ | Không chặn code; chặn việc tin §12 khi sửa CLAUDE.md | **Nạp:** [CLAUDE.md §12](CLAUDE.md) · [mục F-66](#f-66) (lệnh `awk` + 2 vế) · **Đã chốt:** không nâng trần cho hết đỏ — chọn giữa *(a) trần áp cho văn xuôi, bảng đếm riêng* và *(b) chẻ §1/§2*, ưu tiên (a) · **Đóng đúng:** lệnh gác nằm trong [Makefile](Makefile) chạy EXIT=0, **không** phải một lượt `awk` chạy tay ([F-41](#f-41)) · **Bẫy:** đo bằng tay rồi đóng = tái phát đúng vế thứ hai |
 | [F-69](#f-69) | 🟠 | **Sổ finding tách theo lane nhưng lệnh đếm thì không**: [scripts/status.sh:92](scripts/status.sh) chỉ đọc `finding.md`, nên [design/BA/finding_BA.md](design/BA/finding_BA.md) — và mọi sổ lane tách sau này — **vô hình với `make status`**; [Makefile:6](Makefile) còn khai *"sổ finding duy nhất của repo"*, nay đã sai | DEVOPS | 🔓 MỞ | Không chặn code; chặn việc tin con số finding của `make status` | **Nạp:** [mục F-69](#f-69) · [CLAUDE.md §2](CLAUDE.md) (luật mới) · **Đã chốt:** tách sổ là quyết định của owner (2026-08-18, `T-BA-01`); finding này là **giá phải trả đã biết trước**, không phải tai nạn · **Đóng đúng:** `make status` quét cả sổ lane và tổng khớp lệnh đếm tay ở [mục F-69](#f-69); dòng khai ở `Makefile:6` sửa cùng commit · **Bẫy:** `scripts/` + `Makefile` thuộc lane DEVOPS — session BA **không** được sửa hộ (§2.4) |
 | [F-70](#f-70) | 🟡 | **4 file của 4 lane trỏ vào đường dẫn code đã chết** sau khi `code/be/internal/` dời sang module-first (2026-08-18, `d03abc1`): [README.md](README.md) dạy `go test ./internal/store/`, [quality/00-system-design.md](quality/00-system-design.md) + [design/data_base/01-thiet-ke.md](design/data_base/01-thiet-ke.md) trỏ `code/be/internal/store/…`, [status/04-devops.md](status/04-devops.md) khai `ok banhcuon/internal/store` và `code/be/internal/config/config.go` | NON-CODE | 🔓 MỞ | Không chặn code; chặn việc **chạy theo lệnh trong README** — nó fail ngay | **Nạp:** [mục F-70](#f-70) (1 lệnh dò) · [design/backend/01 §3.0](design/backend/01-thiet-ke.md) (đường dẫn mới) · **Đã chốt:** lane BE **không** được sửa hộ 4 file kia (§2.4) ⇒ đã chẻ thành `T-95` (DEVOPS, lệnh gác) · `T-96` (NON-CODE) · `T-97` (DB) · `T-98` (DEVOPS) · **Đóng đúng:** lệnh dò ở mục F-70 ra **rỗng** và lệnh `go test` trong README chạy thật · **Bẫy:** sửa 4 link rồi đóng là **bóp nhỏ finding** (§7) — vế thứ 5 là *chưa có lệnh nào bắt được lệch này*, đó là `T-95` |
+| [F-71](#f-71) | 🔴 | **`sed` hàng loạt `be/` → `code/be/` chạy đè lên `finding.md`, sửa cả bằng chứng git đã trích dẫn** — Ca 11 của [F-42](#f-42) trích `git show --name-status e6f8303` ra `R100 be/internal/config/config.go`, nay thành `code/be/…`, tức **commit đó chưa bao giờ nói thế**. Sổ finding mất đúng thứ nó tồn tại để giữ: bằng chứng đọc lại được | NON-CODE | 🔓 MỞ | Ghi sổ trung thực | **Nạp:** [mục F-71](#f-71) · **Đóng đúng:** mọi chuỗi trong **khối trích dẫn/bằng chứng** trả về nguyên văn lúc đo, **và** có lệnh gác phân biệt *link sống* với *trích dẫn lịch sử* · **Bẫy:** cấm sed ngược — nó đụng cả link đúng ra phải đổi |
+| [F-72](#f-72) | 🔴 | **`qr_token` của 11 bàn sinh bằng `REPLACE(UUID(),'-','')`** ([seed.sql:123](code/be/migrations/seed.sql)) — `UUID()` của MySQL là **v1: thời gian + MAC**, tài liệu MySQL ghi thẳng *"not necessarily unguessable or unpredictable"*. 11 bàn seed trong **một câu lệnh** ⇒ chung 12 ký tự MAC, chỉ khác vài ký tự timestamp ⇒ **có 1 token là suy ra 10 token còn lại** | DB | 🔓 MỞ | Chặn chạy thật: khách đoán token bàn khác để gọi món và xem hoá đơn | **Nạp:** [mục F-72](#f-72) · [nghien-cuu §2.1](design/data_base/nghien-cuu.md) · **Đã chốt:** [01-thiet-ke §2.5](design/data_base/01-thiet-ke.md) **đã** có comment *"qr_token phải RANDOM"* — tức đã biết, nhưng comment không phải ràng buộc · **Đóng đúng:** seed dùng `HEX(RANDOM_BYTES(16))` **và** có đường xoay token khi lộ · **Bẫy:** đổi seed mà không xoay token của 11 bàn đã in QR = chưa đóng |
+| [F-73](#f-73) | 🔴 | **`utf8mb4_unicode_ci` cho cả 16 bảng** trong khi MySQL 8.4 manual cảnh báo đích danh: *"`_xxx_unicode_ci` collations have only partial support for the UCA… combining marks are not fully supported. **This affects languages such as Vietnamese**"*. Nó bám UCA **4.0.0 (2003)**; MySQL 8 có `utf8mb4_vi_0900_ai_ci`. Kèm theo: `pin_hash`/`password_hash` đang nằm dưới collation **case-insensitive** | DB | 🔓 MỞ | Chặn: sắp xếp tên món sai tiếng Việt; `UNIQUE` chạy dưới luật so sánh lỏng hơn ta tưởng | **Nạp:** [mục F-73](#f-73) · [nghien-cuu §2.2](design/data_base/nghien-cuu.md) · **Đã chốt:** `utf8mb4` (charset) là **đúng**, không bàn lại — sai nằm ở **collation**, [02-luat §1](design/data_base/02-luat.md) đang gộp hai thứ làm một · **Đóng đúng:** collation chia theo **vai trò cột** (văn bản người đọc / định danh máy đọc / hash), không một collation cho tất cả · **Bẫy:** hoãn tới khi có dữ liệu thật thì `CONVERT TO CHARACTER SET` thành rebuild bảng + rebuild mọi index |
+| [F-74](#f-74) | 🟠 | **Ba nơi dạy dùng cột `products.is_active` — cột đó không tồn tại.** [02-luat §7](design/data_base/02-luat.md), [03-hien-trang](design/data_base/03-hien-trang.md), và comment trong [000005](code/be/migrations/000005_order_constraints.up.sql) đều ghi *"món ngừng bán dùng `is_active`"*; `CREATE TABLE products` chỉ có `is_available` | DB | 🔓 MỞ | Chặn: luật chống xoá cứng món đang trỏ vào cột không có | **Nạp:** [mục F-74](#f-74) · [nghien-cuu §2.9 + §4.1](design/data_base/nghien-cuu.md) · **Đã chốt:** *chưa* — đây là finding cần **owner quyết** giữa (a) thêm cột thật, (b) sửa chữ thành `is_available` · **Đóng đúng:** (a) đúng hơn vì "hết món hôm nay" và "ngừng bán" là **hai khái niệm khác nhau**, gộp một cột thì bật lại "hết món" sẽ làm món đã bỏ menu sống lại · **Bẫy:** sửa 3 dòng chữ rồi đóng = bỏ mất vế thiết kế |
+| [F-75](#f-75) | 🟠 | **`design/data_base` lệch `code/be/migrations` ở 2 chỗ đọc được bằng lệnh**: (a) [01-thiet-ke:159](design/data_base/01-thiet-ke.md) ghi `pin_code`, migration là `pin_hash`; (b) [03-hien-trang:69](design/data_base/03-hien-trang.md) ghi *"Seed `tables` — chưa có bàn nào, chưa sinh `qr_token`"* trong khi [seed.sql](code/be/migrations/seed.sql) insert **đủ 11 bàn** | DB | 🔓 MỞ | Chặn việc tin `03-hien-trang` khi lập kế hoạch | **Nạp:** [mục F-75](#f-75) · **Đã chốt:** vế *"chưa seed `staff`"* của cùng bảng đó **đúng** (`grep -c 'INSERT INTO staff'` = 0) — chỉ 2 chỗ trên sai · **Đóng đúng:** cả 2 vế, kèm lệnh đọc lại · **Bẫy:** vế (b) **che mất [F-72](#f-72)** — ai đọc tài liệu tưởng token chưa sinh nên chưa cần lo, trong khi seed đang sinh token yếu |
+| [F-76](#f-76) | 🟠 | **`TEST_DB_DSN` mẫu thiếu `loc=` ⇒ test đọc `TIMESTAMP` lệch đúng 7 tiếng so với production.** [testdb.go:7](code/be/internal/platform/testdb/testdb.go) ghi `?parseTime=true&charset=utf8mb4`; [.env.example:9](.env.example) có `&loc=Asia%2FHo_Chi_Minh`. `go-sql-driver` mặc định `loc=UTC`, server chạy `--default-time-zone=+07:00` | BE | 🔓 MỞ | Chặn: test đầu tiên kiểm luật giờ bán 6h–11h sẽ đỏ — hoặc **xanh nhầm** | **Nạp:** [mục F-76](#f-76) · [nghien-cuu §4.4](design/data_base/nghien-cuu.md) · **Đã chốt:** `+07:00` cố định ở compose là **đúng** (VN không có DST từ 1975), sai chỉ nằm ở DSN của test · **Đóng đúng:** sửa cả `testdb.go` lẫn `TEST_DB_DSN` mẫu ở [Makefile](Makefile), **và** có 1 test so mốc giờ tuyệt đối · **Bẫy:** chưa cháy vì chưa test nào so giờ — sửa chữ mà không thêm test thì lần sau vẫn không ai bắt được |
+| [F-77](#f-77) | 🟠 | **Luật "Lượng nhân chỉ hiện khi nhân ≠ Chay" chỉ được mô tả một nửa trong dữ liệu.** `depends_on_option_id` là **một** FK nên chỉ trỏ được `thit`, không trỏ nổi tập {`thit`,`thit_mocnhi`}; [seed.sql:78-80](code/be/migrations/seed.sql) tự khai cột này là *"gợi ý cho FE"* và đẩy nửa còn lại sang `service/pricing.go` — **đường dẫn đã chết** sau module-first, file thật là [code/be/internal/menu/pricing.go](code/be/internal/menu/pricing.go) | DB | 🔓 MỞ | Chặn: [prompt-fullstack §4.6](project_preparation/prompt-fullstack.md) coi *"Chay + Nhiều nhân phải bị TỪ CHỐI"* là vi phạm phải làm lại | **Nạp:** [mục F-77](#f-77) · [nghien-cuu §2.5](design/data_base/nghien-cuu.md) · **Đã chốt:** vỡ đúng câu mở đầu [02-luat](design/data_base/02-luat.md): *"mọi ràng buộc quan trọng phải nằm ở DB, không chỉ ở Go"* · **Đóng đúng:** bảng `option_group_dependencies` (N:N, ngữ nghĩa ANY) — **hoặc** tối thiểu 1 test đóng đinh **cả hai** vế `(chay,nhieu)` bị từ chối *và* `(thit_mocnhi,nhieu)` được nhận · **Bẫy:** chỉ sửa đường dẫn trong comment rồi đóng = bỏ mất vế mô hình |
+| [F-78](#f-78) | 🟡 | **[02-luat §3](design/data_base/02-luat.md) khai sẵn query `information_schema` chặn cột tiền kiểu float và ghi "thêm vào CI" — không target `make` nào gọi nó** (`grep -c information_schema Makefile` = **0**). Luật tiền-là-số-nguyên hiện chỉ được gác bằng thói quen | DB | 🔓 MỞ | Không chặn code; chặn việc tin rằng luật tiền đang được gác | **Nạp:** [mục F-78](#f-78) · **Đã chốt:** hiện **chưa** cột tiền nào sai — finding đo *chỗ hở của lệnh gác*, không đo dữ liệu sai · **Đóng đúng:** query nằm trong một target `make` chạy EXIT≠0 khi có dòng trả về ([F-41](#f-41): chạy tay không tính) · **Bẫy:** cùng họ [F-66](#f-66)/[F-69](#f-69) — luật viết ra mà không lệnh nào đo |
 
 **Hai cột dành cho session mới, đọc một dòng là đủ bắt tay vào việc** — cùng bộ nhãn với
 [task.md](task.md) để hai sổ đọc giống nhau:
@@ -894,6 +902,23 @@ chứng minh lệnh không đỏ-mọi-lúc. Kịch bản dựng ca: `scratchpad
 > Kèm theo, cùng lượt đó có một **sed hàng loạt `be/` → `code/be/` chạy đè lên `finding.md`** đang mở: nó
 > sửa cả **bằng chứng git đã trích dẫn** trong Ca 11 (`R100 be/internal/config/config.go` → `code/be/…`),
 > tức viết lại một sự thật lịch sử để cho khớp cây hiện tại. Đó là hỏng nặng hơn link chết: xem `F-71`.
+
+> **Ca thứ 13, đo được (2026-08-19) — phép đo đỏ mà KHÔNG mất quy kết, ca đầu tiên thuộc loại này.**
+> Session NON-CODE (owner giao `T-BA-02`) ghim `H=46c4c39`, `S` = 5 dòng (`RM quality/00-system-design.md
+> → design/system_design/01-thiet-ke.md`, `M finding.md`, `M project_preparation/prompt-fullstack.md`,
+> `M quality/README.md`, `M task.md`); `lsof` đếm **6** (cảnh báo, đã báo owner). Trước commit đầu tiên,
+> `H` đỏ: HEAD nhảy `46c4c39` → `2c6fd9b` (*"NON-CODE/bước 1: git mv quality/00-system-design.md →
+> design/system_design/01-thiet-ke.md, mở T-106"*). Khác cả ba ca 6/11/12 ở đúng một điểm đo được:
+> `git show 2c6fd9b --name-status` chỉ có 4 đường dẫn của **chính** session kia — **không** có
+> `project_preparation/00-scope.md`, tức commit đó dùng đường dẫn tường minh và **không nuốt** việc của
+> session này. Đây là bằng chứng đầu tiên rằng phép đo ở §11 bắt được cả va chạm **vô hại**, đúng như
+> `T-86` dự liệu khi hạ `lsof` xuống mức cảnh báo. Session này dừng, ghi dòng này, báo owner, rồi commit
+> tiếp bằng đường dẫn tường minh (`06aa0a9`, `afc470f`, `a215039`).
+> **Chỗ suýt hỏng, đáng giữ lại:** lúc ĐỊNH VỊ, `project_preparation/prompt-fullstack.md` — một trong hai
+> file `T-BA-02` phải sửa — đang **bẩn** và có `mtime` cách đó 2 phút. Session này sửa file **sạch**
+> (`00-scope.md`) trước và hoãn file bẩn lại; 3 phút sau session kia commit `2c6fd9b` cuốn theo đúng file
+> đó. Sửa theo thứ tự ngược lại thì đây đã là Ca 6/11/12 lần thứ tư. **Luật rút ra: trong một session,
+> làm file sạch trước, file đang bẩn của session khác sau — và chỉ sau khi nó đã được commit.**
 
 **Vế "lối thoát" đã đóng — `T-86`, 2026-08-13, commit `1260f4d`.** Chốt theo hướng **bỏ hẳn**, không
 viết thêm mệnh đề miễn trừ. Đo tại chỗ trước khi sửa: lệnh gác ra **4** trong khi `git status --short`
@@ -2212,10 +2237,18 @@ thường lệ, doanh thu khớp sổ giấy, mọi query đối chiếu bất b
 ra 0 dòng — chỉ có **đĩa bưng ra bàn là thiếu**. Không tầng biên nhận nào của dự án bắt được loại lỗi này;
 nó chỉ lộ ra khi khách phàn nàn.
 
-**Còn chặn ở người, không ở code:** [00-scope §4.4](project_preparation/00-scope.md) đang treo 3 câu hỏi
-(4 bánh đi kèm có nhận nhân không · "3 bánh cuốn" trong combo là suất hay cái · thành phần combo là cả suất
-hay chỉ quả trứng/chiếc giò). Câu 2 và 3 quyết định luôn ví dụ nổ combo ở
-[design/backend/01 §3.5](design/backend/01-thiet-ke.md) đúng hay sai.
+**Vế người đã đóng — `T-BA-02`, 2026-08-19, commit `06aa0a9` + `afc470f`.** Owner chốt cả 3 câu, bảng
+thành phần đầy đủ nay nằm ở [00-scope §4.4](project_preparation/00-scope.md):
+**(1)** 4 cái bánh đi kèm suất trứng / suất giò **có** nhận tuỳ chọn nhân, mặc định **nhân thịt, lượng
+thường**; giò vẫn không nhận nhân. **(2)** "3 bánh cuốn" trong combo là **3 cái**, không phải 3 suất.
+**(3)** "1 trứng" / "1 giò" của combo là **chỉ quả trứng và chiếc giò** — combo có **5 phần** (3+1+1),
+không phải 3+4+4 ⇒ ví dụ nổ combo ở [design/backend/01 §3.5](design/backend/01-thiet-ke.md) và
+[prompt-fullstack §9.4](project_preparation/prompt-fullstack.md) **đúng như đang viết**, không phải tính lại.
+
+**Phần còn lại của finding này (vẫn 🔓 MỞ, lane DB):** `seed.sql` vẫn chỉ khai `product_components` cho 3
+combo ⇒ suất trứng và suất giò vẫn nổ **thiếu 4 bánh**. Đóng nốt ở `T-94`: migration thêm components cho
+món 2,3,4 (1 trứng + 4 bánh) và món 5 (1 giò + 4 bánh), `inherits_options` = **TRUE** cho 4 cái bánh đi
+kèm (theo câu 1) và **FALSE** cho giò. Đóng vì "owner đã trả lời" là **bóp nhỏ finding** ([§7](CLAUDE.md)).
 
 **Cách sửa đề xuất:** owner trả lời 3 câu → migration mới (`00000X_components_mon_le`) thêm `product_components`
 cho món 2,3,4 (trứng) và 5 (giò), `inherits_options` đặt theo câu trả lời số 1 → cập nhật ví dụ nổ việc ở
@@ -2266,3 +2299,356 @@ tồn tại + EXIT=0. Đóng khi mới sửa 4 link là **bóp nhỏ finding cho
 
 **Bẫy:** đừng sửa bằng cách xoá dòng lệnh trong README. Người mới đọc README để biết cách chạy test
 tích hợp; xoá đi là đổi một dòng sai lấy một khoảng trống, còn khó phát hiện hơn.
+
+### F-71
+
+**🔴 `sed` hàng loạt viết lại bằng chứng lịch sử trong sổ finding** *(2026-08-18)*
+
+**Mệnh đề đang sai.** Commit `3b99610` dời `be/` → `code/be/` (75 file). Cùng lượt đó một lượt thay
+chuỗi hàng loạt chạy qua `finding.md`, đổi **mọi** `be/` thành `code/be/` — kể cả chỗ không phải link
+mà là **nguyên văn output của lệnh đã chạy**. Đo được tại [F-42](#f-42) Ca thứ 11:
+
+```
+git show --name-status --format= e6f8303 | grep config.go
+→ R100  be/internal/config/config.go   be/internal/platform/config/config.go     ← git nói
+văn bản trong sổ: R100 code/be/internal/config/config.go → code/be/…             ← sổ khai
+```
+
+`e6f8303` có trước cuộc dời nên **không thể** chứa `code/be/`. Sổ đang khai một điều lệnh git bác bỏ.
+
+**Vì sao là finding chứ không phải task.** Phép thử [§7](CLAUDE.md): chạy hết [task.md](task.md) +
+[step.md](step.md) y như đã viết thì dòng này **vẫn còn** — không task nào nói tới nó. Nó đang sai ngay bây giờ.
+
+**Hỏng thành cái gì.** Nặng hơn link chết một bậc. Link chết thì `make status` bắt được và người đọc
+biết là hỏng. Cái này **trông vẫn đúng**: session sau đọc Ca 11, đi tìm `code/be/…` trong `e6f8303`,
+không thấy, rồi kết luận sai rằng bản ghi bịa. Sổ finding chỉ có một tài sản — **bằng chứng đọc lại
+được** — và lượt sed vừa rồi tiêu đúng tài sản đó. Cùng họ [F-13](#f-13) nhưng tệ hơn: đây là bằng
+chứng, không phải con số trang trí.
+
+**Cách sửa đề xuất.**
+1. Đọc lại từng khối mã và từng chuỗi dạng output lệnh trong `finding.md`, trả về nguyên văn lúc đo.
+   **Cấm sed ngược** — nó sẽ đụng cả những link *đúng ra phải* đổi.
+2. Chốt quy ước phân biệt hai loại chuỗi để lượt dời thư mục sau không giẫm lại: **link sống** (đổi
+   được, phải đổi) vs **trích dẫn lịch sử** (bất biến). Rẻ nhất: trích dẫn lịch sử luôn nằm trong khối
+   mã hoặc sau `>`; công cụ dời đường dẫn bỏ qua hai vùng đó.
+3. Gắn lệnh gác vào `make check-docs` (`T-92`): mỗi `<SHA>` được trích trong `finding.md` phải kể đúng
+   chuyện `git show --name-status <SHA>` kể; lệch ⇒ đỏ.
+
+**Kiểm chứng khi đóng.**
+
+```bash
+git show --name-status --format= e6f8303 | grep config.go     # phải ra be/ , không phải code/be/
+grep -c 'R100 code/be/internal/config/config.go' finding.md   # phải = 0
+```
+
+**Gốc chung với [F-42](#f-42).** Cả hai là hậu quả của **nhiều session cùng một cây làm việc**: F-42 đo
+phần *commit nuốt việc*, F-71 đo phần *nội dung bị viết đè*. Lượt sed này không session nào khai, không
+lệnh nào chặn, và nó chạy qua **file của mọi lane** cùng lúc — vi phạm [§2.4](CLAUDE.md) ở quy mô toàn repo.
+
+---
+
+### F-72
+
+**🔴 `qr_token` 11 bàn sinh bằng `UUID()` — token đoán được** *(2026-08-19)*
+
+**Mệnh đề đang sai.** [seed.sql:122-133](code/be/migrations/seed.sql) sinh token QR của cả 11 bàn bằng
+`REPLACE(UUID(), '-', '')`. `UUID()` của MySQL trả **UUID version 1** = timestamp + MAC address, không
+phải số ngẫu nhiên. Tài liệu MySQL nói thẳng: *"Although UUID() values are intended to be unique, they
+are not necessarily unguessable or unpredictable. If unpredictability is required, UUID values should be
+generated some other way."*
+
+11 bàn được seed **trong cùng một câu `INSERT`**, cách nhau vài chục micro giây ⇒ 11 token **chung 12 ký
+tự MAC**, chỉ khác vài ký tự cuối của phần timestamp.
+
+**Vì sao là finding chứ không phải task.** Phép thử [§7](CLAUDE.md): chạy hết [task.md](task.md) +
+[step.md](step.md) y như đã viết thì dòng `REPLACE(UUID(), …)` vẫn nằm đó — không task nào nói tới nó.
+
+**Hỏng thành cái gì.** Đúng bằng thứ mà [01-thiet-ke §2.3](design/data_base/01-thiet-ke.md) sợ khi chọn
+`CHAR(32)` random thay vì số bàn: khách ngồi ăn một lần, nhìn URL trên điện thoại mình, **suy ra token
+của 10 bàn còn lại** ⇒ gọi món ghi nợ vào hoá đơn bàn khác (`POST t/:token/orders`) và đọc hoá đơn bàn
+khác (`GET t/:token/bill`).
+
+**Nghịch lý phải ghi lại.** [01-thiet-ke §2.5](design/data_base/01-thiet-ke.md) **đã có** comment
+`-- qr_token phải RANDOM — dùng lệnh create-tables ở mục 3.6 để sinh`. Tức là **đã biết**. Nhưng file
+`.sql` vẫn để `UUID()` làm đường mặc định, và đường mặc định là đường sẽ được chạy.
+**Cảnh báo bằng comment không phải là ràng buộc** — cùng bài học với [F-78](#f-78).
+
+**Cách sửa đề xuất.**
+
+1. `seed.sql` dùng CSPRNG có sẵn của MySQL 8: `LOWER(HEX(RANDOM_BYTES(16)))` → 32 ký tự hex, vừa `CHAR(32)`.
+2. Đổi cột sang `CHAR(32) CHARACTER SET ascii COLLATE ascii_bin` (gộp cùng lượt với [F-73](#f-73), vì cả hai
+   đều là `ALTER` rebuild — làm một lần khi bảng còn trống).
+3. Thêm đường **xoay token**: cột `qr_token_rotated_at` + `POST admin/tables/:id/rotate-qr`. Không có đường
+   xoay thì lộ một lần là hỏng vĩnh viễn.
+
+**Kiểm chứng khi đóng.**
+
+```bash
+grep -c 'UUID()' code/be/migrations/seed.sql          # phải = 0
+# sau khi seed: 11 token không được chung tiền tố dài
+mysql "$DSN" -e "SELECT qr_token FROM tables" | cut -c1-12 | sort -u | wc -l   # phải = 11
+```
+
+---
+
+### F-73
+
+**🔴 `utf8mb4_unicode_ci` cho cả 16 bảng — MySQL nêu đích danh tiếng Việt** *(2026-08-19)*
+
+**Mệnh đề đang sai.** [02-luat §1](design/data_base/02-luat.md) nâng `utf8mb4_unicode_ci` thành **"quy tắc
+bất di bất dịch"** với lý do *"`utf8` (3 byte) làm hỏng tiếng Việt và emoji"*. Lý do đúng về **charset**,
+nhưng kết luận về **collation** thì lệch — hai thứ đang bị gộp làm một:
+
+| | Bộ ký tự (charset) | Cách so sánh/sắp xếp (collation) |
+|---|---|---|
+| Vấn đề thật | `utf8` 3 byte làm hỏng emoji | `_unicode_ci` hỗ trợ UCA **một phần** |
+| Dự án chọn | `utf8mb4` ✅ **đúng, không bàn lại** | `utf8mb4_unicode_ci` ❌ **lệch** |
+
+Tài liệu MySQL 8.4 cảnh báo trực tiếp:
+
+```
+"The _xxx_unicode_ci collations have only partial support for the Unicode Collation
+ Algorithm. Some characters are not supported, and combining marks are not fully
+ supported. This affects languages such as Vietnamese, Yoruba, and Navajo."
+```
+
+`utf8mb4_unicode_ci` bám **UCA 4.0.0 (2003)**. Mặc định của MySQL 8 là `utf8mb4_0900_ai_ci` (UCA 9.0.0),
+và MySQL 8 còn có collation riêng cho tiếng Việt: `utf8mb4_vi_0900_ai_ci`.
+
+**Hỏng thành cái gì.**
+
+1. **Sắp xếp menu sai thứ tự tiếng Việt** — `ă â đ ê ô ơ ư` là **chữ cái riêng**, không phải "a có dấu".
+2. **`UNIQUE` chạy dưới luật so sánh lỏng hơn ta tưởng** — `products.slug`, `orders.code`, `staff.username`,
+   `tables.qr_token`, `tables.name`. Với cột định danh, luật đúng là **so từng byte**.
+3. **Cột hash là bẫy đặt sẵn.** `pin_hash CHAR(60)` và `password_hash VARCHAR(255)` đang nằm dưới collation
+   **case-insensitive**. Code Go hiện so bằng `bcrypt.CompareHashAndPassword` nên chưa lộ — nhưng cột vẫn
+   chờ session sau viết một câu `WHERE pin_hash = ?`.
+
+**Cách sửa đề xuất** — chia theo **vai trò cột**, không dùng một collation cho tất cả:
+
+| Loại cột | Ví dụ | Nên dùng | Vì sao |
+|---|---|---|---|
+| Văn bản người đọc | `products.name`, `description`, `full_name`, `label` | `utf8mb4_vi_0900_ai_ci` | sắp đúng tiếng Việt; `_ai` cho phép gõ "banh cuon" ra "bánh cuốn" — **là tính năng ở đây** |
+| Định danh máy đọc | `slug`, `code`, `qr_token`, `username` | `ascii_bin` | so từng byte; index gọn hơn nhiều |
+| Hash | `password_hash`, `pin_hash` | `ascii_bin` | bcrypt là ASCII, **phân biệt hoa/thường bắt buộc** |
+
+**Bẫy về thời điểm.** `ALTER TABLE … CONVERT TO CHARACTER SET` là **rebuild bảng + rebuild mọi index**.
+Bảng còn trống ⇒ gần như miễn phí. Có 6 tháng đơn hàng rồi ⇒ phải chạy sau 11h, có backup, và khoá bảng.
+Chi phí của việc hoãn tăng theo từng ngày có dữ liệu thật.
+
+**Kiểm chứng khi đóng.**
+
+```bash
+# 0 cột định danh/hash còn nằm dưới collation _ci
+mysql "$DSN" -N -e "SELECT COUNT(*) FROM information_schema.columns
+  WHERE table_schema=DATABASE()
+    AND column_name IN ('slug','code','qr_token','username','password_hash','pin_hash')
+    AND collation_name LIKE '%\_ci';"    # phải = 0
+```
+
+---
+
+### F-74
+
+**🟠 Ba nơi dạy dùng `products.is_active` — cột đó không tồn tại** *(2026-08-19)*
+
+**Mệnh đề đang sai.** `CREATE TABLE products` chỉ có `is_available`, `is_featured`, `is_combo` —
+**không có `is_active`**. Nhưng ba nơi đều dạy dùng nó:
+
+```bash
+sed -n '/CREATE TABLE products/,/^)/p' code/be/migrations/000001_menu.up.sql | grep -c is_active
+# → 0
+grep -rn 'is_active' design/data_base/02-luat.md design/data_base/03-hien-trang.md \
+   code/be/migrations/000005_order_constraints.up.sql
+# → 3 hit, cả 3 đều khuyên "món ngừng bán dùng is_active, không DELETE"
+```
+
+**Hỏng thành cái gì.** Luật chống xoá cứng món — thứ giữ cho đơn cũ không mất tên món — đang trỏ vào
+một cột không có. Session nào làm theo sẽ viết `UPDATE products SET is_active = FALSE` và nhận lỗi SQL.
+
+**Vế thứ hai, quan trọng hơn: hai khái niệm đang bị gộp vào một cột.**
+
+| | Nghĩa | Ai bật/tắt | Tần suất |
+|---|---|---|---|
+| "Hết món hôm nay" | tạm hết nguyên liệu, mai bán lại | nhân viên quầy, giữa giờ bán | vài lần/tuần |
+| "Ngừng bán" | bỏ khỏi menu, đơn cũ vẫn phải đọc được | chủ quán | vài lần/năm |
+
+Gộp một cột ⇒ sáng mai nhân viên bật lại "hết món" là **món đã bỏ menu sống lại** trên web khách.
+
+**Cách sửa đề xuất.** Thêm `is_active BOOLEAN NOT NULL DEFAULT TRUE` (soft delete thật), giữ
+`is_available` cho "hết hôm nay". Menu khách lọc `is_active = TRUE`; badge "Hết" bật theo
+`is_available = FALSE`. Đây là **quyết định của owner** — phương án (b) "sửa 3 dòng chữ thành
+`is_available`" rẻ hơn nhưng bỏ mất vế thiết kế trên.
+
+**Kiểm chứng khi đóng.**
+
+```bash
+grep -c 'is_active' code/be/migrations/*.up.sql       # ≥ 1 nếu chọn (a)
+grep -rn 'is_active' design/data_base/                 # mọi hit khớp cột thật
+```
+
+**Bẫy.** Sửa 3 dòng chữ rồi đóng là **bóp nhỏ finding** ([§7](CLAUDE.md)) — vế thứ hai là *một cột đang
+gánh hai nghĩa*, và vế đó không tự mất đi khi sửa chữ.
+
+---
+
+### F-75
+
+**🟠 `design/data_base` lệch `code/be/migrations` ở 2 chỗ đọc được bằng lệnh** *(2026-08-19)*
+
+**Mệnh đề đang sai.** Hai chỗ, cùng một nguyên nhân (tài liệu chép rồi trôi — [§2.1](CLAUDE.md)):
+
+| # | Tài liệu khai | Code thật | Lệnh |
+|---|---|---|---|
+| a | [01-thiet-ke:159](design/data_base/01-thiet-ke.md) — `pin_code CHAR(60)` | [000002:18](code/be/migrations/000002_tables_staff.up.sql) — `pin_hash CHAR(60)` | `grep -n 'pin_' …` |
+| b | [03-hien-trang:69](design/data_base/03-hien-trang.md) — *"Seed `tables` — chưa có bàn nào, chưa sinh `qr_token`"* | [seed.sql:122-133](code/be/migrations/seed.sql) insert **đủ 11 bàn** | `grep -c "REPLACE(UUID()" …` → **11** |
+
+Vế (a): **code đúng hơn** — tên `pin_hash` nói thật rằng đây là bcrypt chứ không phải PIN trần.
+
+**Hỏng thành cái gì.** Vế (b) nguy hơn một lỗi chính tả: nó **che mất [F-72](#f-72)**. Ai đọc
+`03-hien-trang` sẽ tưởng token chưa sinh nên chưa cần lo bảo mật, trong khi seed **đang sinh token yếu**.
+Tài liệu không chỉ sai — nó sai theo hướng làm người đọc yên tâm.
+
+**Đã kiểm vế còn lại của cùng bảng đó.** *"Seed `staff` — chưa có tài khoản chủ quán"* là **đúng**:
+
+```bash
+grep -c 'INSERT INTO staff' code/be/migrations/seed.sql   # → 0
+```
+
+**Cách sửa đề xuất.** Sửa (a) thành `pin_hash`; sửa (b) thành *"đã seed 11 bàn, nhưng `qr_token` sinh
+bằng `UUID()` — xem [F-72](#f-72)"*. Cả hai trong **cùng một commit** với dòng `Cập nhật` mới ([§10](CLAUDE.md)).
+
+**Kiểm chứng khi đóng.**
+
+```bash
+grep -c 'pin_code' design/data_base/01-thiet-ke.md          # phải = 0
+grep -n 'chưa có bàn nào' design/data_base/03-hien-trang.md # phải rỗng
+```
+
+---
+
+### F-76
+
+**🟠 `TEST_DB_DSN` mẫu thiếu `loc=` — test đọc `TIMESTAMP` lệch đúng 7 tiếng** *(2026-08-19)*
+
+**Mệnh đề đang sai.**
+
+| Nơi | DSN |
+|---|---|
+| [.env.example:9](.env.example) | `…?parseTime=true&charset=utf8mb4&loc=Asia%2FHo_Chi_Minh` ✅ |
+| [testdb.go:7](code/be/internal/platform/testdb/testdb.go) | `…?parseTime=true&charset=utf8mb4` ❌ **thiếu `loc`** |
+
+`go-sql-driver/mysql` mặc định `loc=UTC`. Server chạy `--default-time-zone=+07:00`
+([docker-compose.yml:23](deploy/docker-compose.yml)) ⇒ cùng một hàng `TIMESTAMP`, production đọc ra
+`06:30 +07`, test đọc ra `06:30 UTC`. **Lệch đúng 7 tiếng** — đúng con số mà
+[prompt-fullstack §4.7](project_preparation/prompt-fullstack.md) cảnh báo.
+
+**Vì sao chưa cháy.** Chưa có test nào so mốc thời gian tuyệt đối. Nhưng test **đầu tiên** kiểm luật giờ
+bán 6h–11h sẽ đỏ — hoặc tệ hơn, **xanh nhầm** — mà không ai đoán được vì sao.
+
+**Ghi nhận phần làm đúng.** `--default-time-zone=+07:00` (offset cố định thay vì `Asia/Ho_Chi_Minh`) là
+lựa chọn **đúng**, không phải ẩu: Việt Nam không có DST từ 1975, nên offset cố định là tương đương *và*
+không phụ thuộc bảng timezone của MySQL (thứ phải nạp bằng `mysql_tzinfo_to_sql`, thiếu thì
+`CONVERT_TZ()` âm thầm trả `NULL`). Sai chỉ nằm ở DSN của test.
+
+**Cách sửa đề xuất.** Thêm `&loc=Asia%2FHo_Chi_Minh` vào dòng ví dụ trong `testdb.go` **và** vào
+`TEST_DB_DSN` mẫu ở [Makefile:18](Makefile). Kèm **một test** so mốc giờ tuyệt đối, nếu không thì lần
+sau vẫn không lệnh nào bắt được.
+
+**Kiểm chứng khi đóng.**
+
+```bash
+grep -c 'loc=Asia' code/be/internal/platform/testdb/testdb.go Makefile   # cả hai ≥ 1
+make test-int TEST_DB_DSN='…'   # test so giờ xanh
+```
+
+---
+
+### F-77
+
+**🟠 Luật "Lượng nhân chỉ hiện khi nhân ≠ Chay" chỉ nằm một nửa trong dữ liệu** *(2026-08-19)*
+
+**Mệnh đề đang sai.** `product_option_groups.depends_on_option_id` là **một** khoá ngoại ⇒ trỏ được
+**đúng một** option. Luật thật của quán là *"hiện khi nhân **≠ Chay**"* — phụ thuộc vào **tập**
+{`thit`, `thit_mocnhi`}. Chính [seed.sql:78-80](code/be/migrations/seed.sql) viết ra chỗ hụt:
+
+```
+-- depends_on_option_id trỏ tới option 'Thịt' của cùng món (gợi ý cho FE).
+-- Luật đầy đủ "chỉ áp dụng khi nhân != chay" nằm ở service/pricing.go,
+-- vì nhóm này phải hiện với CẢ 'Thịt' lẫn 'Thịt + mộc nhĩ'.
+```
+
+Hai vấn đề trong ba dòng đó:
+
+1. **"gợi ý cho FE"** — một cột trong DB tự nhận mình chỉ là gợi ý, đúng lúc
+   [02-luat](design/data_base/02-luat.md) mở đầu bằng *"DB là tầng cuối cùng còn giữ được dữ liệu đúng khi
+   BE có bug. Mọi ràng buộc quan trọng phải nằm ở đây, không chỉ ở Go."*
+2. **`service/pricing.go` không còn tồn tại** sau lần chuyển module-first (`9b4b883`). File thật là
+   [code/be/internal/menu/pricing.go](code/be/internal/menu/pricing.go). Con trỏ duy nhất từ dữ liệu tới
+   nửa luật còn lại **đang trỏ vào chỗ trống** — cùng họ [F-70](#f-70).
+
+**Hỏng thành cái gì.** [prompt-fullstack §4.6](project_preparation/prompt-fullstack.md) xếp
+*"chọn `Chay` + `Nhiều nhân` phải bị TỪ CHỐI"* vào loại **vi phạm là làm lại**, với lý do nghiệp vụ: bếp
+nhận phiếu mâu thuẫn là hỏng món. Luật đó hiện được bảo vệ bằng **một dòng comment trong file `.sql`**.
+Ai sửa seed mà không đọc code Go sẽ thấy `depends_on_option_id` trỏ `thit` và tưởng đó là toàn bộ luật.
+
+**Cách sửa đề xuất.**
+
+```sql
+CREATE TABLE option_group_dependencies (
+  group_id            BIGINT UNSIGNED NOT NULL,   -- nhóm 'Lượng nhân'
+  required_option_id  BIGINT UNSIGNED NOT NULL,   -- 'thit' HOẶC 'thit_mocnhi'
+  PRIMARY KEY (group_id, required_option_id)
+);
+-- nhóm hiện khi ÍT NHẤT MỘT required_option được chọn; không dòng nào = luôn hiện
+```
+
+Thêm loại nhân thứ 4 sau này chỉ là **một dòng**, không phải sửa code Go.
+
+**Rẻ hơn nếu chưa muốn đổi schema:** ít nhất viết **một test** đóng đinh **cả hai** vế — `(chay, nhieu)`
+bị từ chối **và** `(thit_mocnhi, nhieu)` được chấp nhận.
+
+**Kiểm chứng khi đóng.**
+
+```bash
+grep -n 'service/pricing.go' code/be/migrations/seed.sql   # phải rỗng
+cd code/be && go test ./internal/menu/ -run 'Nhan|LuongNhan' -v   # cả 2 vế xanh
+```
+
+**Bẫy.** Chỉ sửa đường dẫn trong comment rồi đóng = bỏ mất vế mô hình (vế 1).
+
+---
+
+### F-78
+
+**🟡 Luật "tiền là số nguyên" có query gác nhưng không lệnh nào chạy nó** *(2026-08-19)*
+
+**Mệnh đề đang sai.** [02-luat §3](design/data_base/02-luat.md) viết sẵn query `information_schema` bắt
+mọi cột `%price%`/`%total%`/`%amount%`/`%fee%` không thuộc kiểu nguyên, kèm câu *"Query trả về dòng nào là
+CI đỏ"* và *"thêm vào CI, chạy trên DB sau migration"*. Nhưng:
+
+```bash
+grep -c 'information_schema' Makefile    # → 0
+```
+
+Không target `make` nào gọi nó. [CI gọi lại `make`](CLAUDE.md) ([§2](CLAUDE.md)) ⇒ query này **chưa bao
+giờ chạy**.
+
+**Đây đo cái gì.** Đo **chỗ hở của lệnh gác**, không đo dữ liệu sai — hiện **chưa cột tiền nào sai**
+(`base_price`, `price_delta`, `unit_price`, `line_total`, `total`, `amount` đều `INT`/`INT UNSIGNED`).
+Finding vẫn hợp lệ theo [§7](CLAUDE.md): mệnh đề *"luật này đang được gác"* là **sai ngay bây giờ**.
+
+**Hỏng thành cái gì.** Cùng họ [F-66](#f-66) và [F-69](#f-69): luật viết ra mà không lệnh nào đo thì nó
+là ý kiến, không phải luật. Migration thứ 6 thêm một cột `DECIMAL` sẽ đi lọt trong im lặng.
+
+**Cách sửa đề xuất.** Một target trong [Makefile](Makefile) chạy query và trả EXIT≠0 khi có dòng, gắn vào
+`make check`. Nên gộp cùng lượt với `make check-docs` của `T-92`.
+
+**Kiểm chứng khi đóng.**
+
+```bash
+grep -c 'information_schema' Makefile     # ≥ 1
+# cố tình thêm 1 cột DECIMAL vào DB test ⇒ target phải đỏ
+```
+
+**Bẫy.** Chạy tay một lượt rồi đóng = tái phát ([F-41](#f-41)): lệnh gác phải nằm trong `make`.

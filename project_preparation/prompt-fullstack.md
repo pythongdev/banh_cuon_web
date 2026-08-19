@@ -78,23 +78,19 @@ Combo phụ thu **×4** vì có 4 phần nhận nhân. Loại nhân (thịt hay 
 | Ăn kèm | Giò | — | **9.000** | — |
 | Combo | Đầy đủ trứng chín / tái / vàng | 26.000 | **30.000** | 34.000 |
 
-**Một "suất" gồm những gì** — đây là thứ bếp làm, khác với thứ khách trả tiền:
+**Một "suất" gồm những gì** — đây là thứ bếp làm, khác với thứ khách trả tiền. Nhà thật của bảng này là
+[00-scope §4.4](00-scope.md); ba câu từng treo ở đây **owner đã chốt ngày 2026-08-19**:
 
-| Suất bán | Gồm |
-|---|---|
-| Suất **bánh cuốn** | bánh cuốn |
-| Suất **trứng** (chín / tái / vàng) | **1 trứng + 4 bánh** |
-| Suất **giò** | **1 giò + 4 bánh** |
-| **Combo "Đầy đủ"** | 3 bánh cuốn + 1 trứng + 1 giò |
+| Suất bán | Bếp làm ra | Phần **nhận** tuỳ chọn nhân |
+|---|---|---|
+| Suất **bánh cuốn** | 1 cái bánh cuốn | cái bánh đó |
+| Suất **trứng** (chín / tái / vàng) | **1 quả trứng + 4 cái bánh cuốn** | 4 cái bánh **và** quả trứng |
+| Suất **giò** | **1 chiếc giò + 4 cái bánh cuốn** | 4 cái bánh (giò **không** nhận nhân) |
+| **Combo "Đầy đủ"** | **3 cái bánh cuốn + 1 quả trứng + 1 chiếc giò** | 3 cái bánh **và** quả trứng |
 
-> ⚠️ **Ba câu chưa rõ — pha 0 (BA) phải chốt trước khi ai chạm tới DB.** Không được tự đoán im lặng;
-> chưa hỏi được thì ghi thành `GIẢ ĐỊNH:` và đánh dấu **rủi ro cao**:
-> 1. 4 bánh trong suất trứng / suất giò có nhận tuỳ chọn nhân không, hay luôn chay?
-> 2. "3 bánh cuốn" trong combo là 3 **suất** hay 3 **cái**?
-> 3. Thành phần "1 trứng" / "1 giò" của combo là **cả suất** (kèm 4 bánh) hay chỉ quả trứng / chiếc giò?
->
-> Ba câu này quyết định bảng thành phần món và **phiếu in xuống bếp**. Trả lời sai ⇒ mỗi đơn bếp
-> làm thiếu hoặc thừa bánh, và không lệnh nào trong hệ thống báo đỏ.
+Một dòng đơn chọn **một** loại nhân + **một** lượng nhân, áp cho mọi phần nhận nhân của suất đó;
+mặc định là **nhân thịt, lượng thường**. Phụ thu vẫn theo bảng trên (món lẻ ×1, combo ×4) — **không**
+nhân theo số phần bếp làm.
 
 ### 3.3 Luồng ăn tại bàn (chiếm phần lớn doanh thu — vẽ được luồng này rồi mới thiết kế)
 
@@ -398,8 +394,9 @@ Bếp phải thấy:
 ```
 
 Số lượng = `số combo × số thành phần`. Bếp không bao giờ được thấy một dòng "Combo ×2" mơ hồ.
-**Lưu ý:** số bánh ở đây tính theo cách hiểu cũ; sau khi pha 0 trả lời 3 câu ở §3.2, bảng này có thể phải
-tính lại — nếu phải tính lại thì **sửa ví dụ này trước**, vì mọi pha sau đều tham chiếu tới nó.
+**Số bánh ở đây đã đối chiếu với thành phần owner chốt 2026-08-19** ([00-scope §4.4](00-scope.md)):
+combo = **3 cái** bánh cuốn + 1 quả trứng + 1 chiếc giò ⇒ 2 combo ra **6 cái bánh**, đúng như bảng trên.
+Mọi pha sau đều tham chiếu ví dụ này, nên thành phần đổi thì **sửa ví dụ này trước**.
 
 ## §10 Cách tư duy trước mỗi pha
 

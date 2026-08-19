@@ -1,6 +1,7 @@
-# 04 — Chất lượng DevOps (Docker + CI + VPS)
+# 02 — Luật DevOps (Docker + CI + VPS)
 
-> Liên quan: [step.md — Bước 5, 6, 7](../step.md), [design/data_base/02-luat.md](../design/data_base/02-luat.md)
+> Cập nhật **2026-08-19** · Lane sở hữu: **DEVOPS** · Dời từ `quality/04-devops.md` (`git log --follow`).
+> Liên quan: [step.md — Bước 5, 6, 7](../../step.md) · [design/data_base/02-luat.md](../data_base/02-luat.md)
 
 Mục tiêu không phải "hạ tầng đẹp". Mục tiêu là: **7h30 sáng quán đông, có sự cố, bạn biết trong 1 phút và quay lại bản cũ trong 30 giây.**
 

@@ -93,17 +93,17 @@ Docker healthcheck gọi nó mỗi 10s.
 | Việc | Yêu cầu ở | Hệ quả khi thiếu |
 |---|---|---|
 | **Remote git** | — | 7 commit nằm cùng một ổ cứng ⇒ ổ hỏng là mất sạch. Phần còn nợ của [F-22](../finding.md#f-22) |
-| **CI GitHub Actions** | [quality/04-devops.md §3](../quality/04-devops.md) | Không có gì chặn code hỏng vào nhánh chính. `make check` đã sẵn sàng để CI gọi — chỉ thiếu chỗ chạy nó tự động |
-| **Pre-commit hook** | [quality/04-devops.md §2](../quality/04-devops.md) | — |
-| **Test migration `up → down → up → seed`** | [quality/04-devops.md](../quality/04-devops.md) | File `.down.sql` đã viết nhưng **chưa từng chạy thử** — rollback migration là thao tác lúc 7h sáng đang cháy |
-| **Log có cấu trúc + `request_id`** | [quality/04-devops.md §4](../quality/04-devops.md) | Logger hiện là plaintext ([main.go:120](../code/be/cmd/server/main.go#L120)); không truy được một request qua nhiều dòng log |
-| **Xoay vòng log** | [quality/04-devops.md §4b](../quality/04-devops.md) | Log ăn hết ổ VPS |
+| **CI GitHub Actions** | [design/devops/02-luat.md §3](../design/devops/02-luat.md) | Không có gì chặn code hỏng vào nhánh chính. `make check` đã sẵn sàng để CI gọi — chỉ thiếu chỗ chạy nó tự động |
+| **Pre-commit hook** | [design/devops/02-luat.md §2](../design/devops/02-luat.md) | — |
+| **Test migration `up → down → up → seed`** | [design/devops/02-luat.md](../design/devops/02-luat.md) | File `.down.sql` đã viết nhưng **chưa từng chạy thử** — rollback migration là thao tác lúc 7h sáng đang cháy |
+| **Log có cấu trúc + `request_id`** | [design/devops/02-luat.md §4](../design/devops/02-luat.md) | Logger hiện là plaintext ([main.go:120](../code/be/cmd/server/main.go#L120)); không truy được một request qua nhiều dòng log |
+| **Xoay vòng log** | [design/devops/02-luat.md §4b](../design/devops/02-luat.md) | Log ăn hết ổ VPS |
 | **Caddyfile** | [step.md §6.4](../step.md) | Chưa có HTTPS, chưa có reverse proxy |
 | **`docker-compose.prod.yml`** | [step.md §6.5](../step.md) | Chưa deploy được |
 | **Service `fe` trong compose** | — | `FE_HOST_PORT` khai báo rồi nhưng không có service dùng |
 | **Script backup + diễn tập restore** | [step.md §6.7](../step.md), [design/data_base/02-luat.md](../design/data_base/02-luat.md) | Backup chưa restore thử = chưa có backup |
-| **Tag image theo git SHA + rollback 30s** | [quality/04-devops.md §6](../quality/04-devops.md) | Đang build tại chỗ, không rollback được |
-| **Báo động ra điện thoại** | [quality/04-devops.md §5c](../quality/04-devops.md) | `TELEGRAM_*` đã có trong env, chưa có code |
+| **Tag image theo git SHA + rollback 30s** | [design/devops/02-luat.md §6](../design/devops/02-luat.md) | Đang build tại chỗ, không rollback được |
+| **Báo động ra điện thoại** | [design/devops/02-luat.md §5c](../design/devops/02-luat.md) | `TELEGRAM_*` đã có trong env, chưa có code |
 
 ## Lỗi lệch cần sửa
 

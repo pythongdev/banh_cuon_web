@@ -1,7 +1,7 @@
 # AGENTS.md — lane DevOps
 
-> Cập nhật **2026-08-10**. Luật chung ở [/CLAUDE.md](../CLAUDE.md) — không chép về đây.
-> Thước: [quality/04-devops.md](../quality/04-devops.md) · Ảnh chụp: [status/04-devops.md](../status/04-devops.md)
+> Cập nhật **2026-08-19**. Luật chung ở [/CLAUDE.md](../CLAUDE.md) — không chép về đây.
+> Thước: [design/devops/02-luat.md](../design/devops/02-luat.md) · Ảnh chụp: [status/04-devops.md](../status/04-devops.md)
 >
 > Lane này **sở hữu cả file gốc repo**: [Makefile](../Makefile) · `.env` / `.env.example` ·
 > [README.md](../README.md) §Chạy thử. Lane khác cần lệnh mới ⇒ mở task cho lane này, đừng tự thêm target.

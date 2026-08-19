@@ -1,4 +1,4 @@
-# Makefile — cổng chất lượng duy nhất của repo (xem quality/04-devops.md §1).
+# Makefile — cổng chất lượng duy nhất của repo (xem design/devops/02-luat.md §1).
 #
 # Chỉ cần nhớ một lệnh:  make check
 #

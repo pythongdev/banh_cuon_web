@@ -130,7 +130,8 @@ grep -c '^| \*\*T-\|^| ~~\*\*T-' task.md design/*/task_*.md          # 1. số d
 grep -h '^| \*\*T-\|^| ~~\*\*T-' task.md design/*/task_*.md \
   | grep -c '⚠️+'                                                    # 2. task 2 lane — phải là 0 (§9)
 awk -F'|' '/^\| (~~)?\*\*T-/ && NF < 9 { print FILENAME":"FNR }' task.md   # 3. dòng thiếu cột bắt buộc
-awk 'p2 ~ /^\|/ && p1 == "" && /^\|/ { print FILENAME":"FNR }
+awk 'p2 ~ /^\|/ && p1=="" && /^\|/ { h=FILENAME":"FNR; getline n
+       if (n !~ /^\|[-: |]+\|$/) print h; p2=p1; p1=n; next }
      { p2=p1; p1=$0 }' task.md design/*/task_*.md                    # 5. dòng trống cắt bảng làm hai
 for f in $(grep '^| \[F-' finding.md | grep -v '✅ ĐÓNG' | grep -o 'F-[0-9]*' | sort -u); do
   grep -q "finding.md#$(echo $f | tr 'A-Z' 'a-z'))" task.md design/*/task_*.md || echo "BỎ RƠI: $f"
@@ -144,7 +145,9 @@ cho mọi sổ là ra hàng chục dương tính giả rồi không ai nhìn ph�
 Phép đo 4 quan trọng nhất và hay bị hiểu ngược: ra tên finding là **lỗi của sổ task**, không phải của sổ finding.
 Phép đo 5 là thứ rẻ nhất mà không dự án nào nghĩ tới cho tới lần đầu bị cắn: **một dòng trống giữa bảng markdown
 cắt bảng làm hai**, mọi hàng sau nó rơi ra ngoài khi render, và **không lệnh nào đỏ** — owner đọc thấy nửa bảng
-mà tưởng đó là cả bảng ([F-BA-02](../design/BA/finding_BA.md#f-ba-02)).
+mà tưởng đó là cả bảng ([F-BA-02](../design/BA/finding_BA.md#f-ba-02)). Nó phải **bỏ qua** ca hợp lệ duy nhất —
+hai bảng khác nhau nằm liền nhau, cách đúng một dòng trống — nhận ra bằng dòng ngăn `|---|` của bảng mới;
+thiếu vế đó thì phép đo kêu oan ở mọi file có 2 bảng cạnh nhau, và một phép đo kêu oan là một phép đo bị tắt.
 Cả năm lệnh thay cho một bảng đối chiếu 32 dòng chép tay đã bỏ (`T-49`).
 
 ## 6. Mười bài học đã trả tiền để biết
